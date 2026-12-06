@@ -1,4 +1,4 @@
-name: ECS simulator
+name: Homeostasis Simulator
 on:
   push:
     branches: [main]
