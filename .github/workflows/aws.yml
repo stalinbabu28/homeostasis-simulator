@@ -35,7 +35,7 @@ jobs:
           done
   infrastructure:
     needs: test
-    if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feature/aws' && (needs.test.result == 'success' || inputs.operation == 'destroy') }}
+    if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feature/aws' && (needs.test.result == 'success') }}
     environment: production
     concurrency: homeostasis-aws-production
     runs-on: ubuntu-latest
