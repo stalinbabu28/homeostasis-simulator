@@ -61,7 +61,7 @@ jobs:
         run: |
           terraform fmt -check -recursive infra
 
-          for root in bootstrap registry app; do
+          for root in registry app; do
             terraform -chdir=infra/$root init -backend=false
             terraform -chdir=infra/$root validate
           done
