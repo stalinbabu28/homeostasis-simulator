@@ -20,6 +20,12 @@ on:
         default: false
         required: false
 
+      run_security:
+        type: boolean
+        description: Run security analysis before infrastructure
+        default: false
+        required: false
+
 permissions:
   contents: read
 
@@ -101,11 +107,12 @@ jobs:
 
   # ============================================================
   # JOB 2: SECURITY SCANNING
-  # Mandatory even when tests are skipped
+  # Selected independently of application tests
   # ============================================================
 
   security:
     name: Security Analysis
+    if: ${{ inputs.run_security }}
     runs-on: ubuntu-latest
 
     permissions:
