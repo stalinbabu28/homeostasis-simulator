@@ -1,0 +1,8 @@
+FROM node:22-alpine
+WORKDIR /app
+COPY web ./web
+COPY docs/WEB_MODEL_CONTRACT.md ./docs/WEB_MODEL_CONTRACT.md
+ENV HOMEOSIM_HOST=0.0.0.0 HOMEOSIM_PORT=8080
+USER node
+EXPOSE 8080
+CMD ["node", "web/server.js"]

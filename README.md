@@ -1,72 +1,54 @@
-# HomeoSim
+# Homeostasis Simulator
 
-HomeoSim is an educational, deterministic Multi-Agent Systems simulation of simplified human physiological homeostasis during exercise in the heat. Five organ-system agents (respiratory, cardiovascular, metabolic, renal, nervous) observe the body through noisy, partial sensors and compete for one coupled resource, the blood flow the heart can share. The project compares six coordination modes of increasing capability and checks safety with signal temporal logic (STL).
+Run `node web/server.js` from the repository root and open `http://127.0.0.1:8080`. Run `npm test` from `web`. Live runs execute in a browser worker. The public website also includes saved studies.
 
-All model values and equations are illustrative educational-model assumptions. This is not a medical device and makes no clinical claims.
+## AWS deployment
 
-## Research question
+The [GitHub Actions workflow](.github/workflows/aws.yml) deploys the Node image to ECS Express Mode and the Python explanation image to Lambda in **us-east-1**. Cognito handles sign-in. API Gateway validates access tokens, and Lambda requires the `Explainers` group before invoking Bedrock. DynamoDB enforces five requests per user per calendar minute. The public client configuration contains only the API URL, login domain and client ID.
 
-When organ-system agents share a limited blood-flow budget during exercise in the heat, how much do communication (shared estimates), negotiation of the budget, planning ahead with safety constraints and reasoning about uncertainty improve safety, compared with organs that act on their own?
+### One-time account setup
 
-## Coordination modes
+Use an AWS profile with permission to create the state bucket, GitHub OIDC provider, deployment role, and its policy. Check your identity with `aws sts get-caller-identity`. The account needs a default VPC with public subnets in at least two Availability Zones in us-east-1 and access to the Bedrock model `amazon.nova-lite-v1:0`. The state bucket name **terraform-homeo** must be available globally or already owned by this account.
 
-| Mode | What the agents do |
-|---|---|
-| Passive | No control (baseline) |
-| Independent | Each organ reacts on its own |
-| Communicating | Consensus estimation: organs share readings but do not negotiate blood flow |
-| Cooperating | Consensus plus hub-based ADMM allocation of the blood budget (server-worker, not peer-to-peer) |
-| Predictive | Local model predictive control with STL constraints |
-| Knowledge-aware | Predictive control plus an epistemic guard and an information query |
+1. From the repository root, run `terraform -chdir=infra/bootstrap init`, then `terraform -chdir=infra/bootstrap plan`. For a fresh account run `terraform -chdir=infra/bootstrap apply`. If your account already owns this dedicated bucket, first import it using `terraform -chdir=infra/bootstrap import aws_s3_bucket.state terraform-homeo` and review the proposed changes. If the account already has GitHub's OIDC provider, set `TF_VAR_existing_github_provider_arn` before planning. If bootstrapping previously completed, reconnect to its existing remote state as described below before planning.
+2. In `infra/bootstrap/backend.generated.tf` place the following block. Run `terraform -chdir=infra/bootstrap init -migrate-state` and confirm the state copy. Verify with `terraform -chdir=infra/bootstrap state list`. On a fresh checkout of an already bootstrapped account, create this file first and use ordinary `terraform init` in that directory. Keep local state backups private.
 
-## Run
-
-Requirements: Node.js (version 22 was used). No npm packages are needed.
-
-```
-node web/server.js        # or: npm --prefix web start
+```hcl
+terraform {
+  backend "s3" {
+    bucket       = "terraform-homeo"
+    key          = "bootstrap/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
 ```
 
-Open <http://127.0.0.1:8080/> over HTTP (file URLs are not supported). The fast modes run live in the browser; the predictive modes play saved runs from `web/v3/demo/`.
+3. In the GitHub repository create environment **production**, restrict it to branch **main**, and configure two environment variables. Set `AWS_DEPLOY_ROLE_ARN` to the output of `terraform -chdir=infra/bootstrap output -raw deployment_role`, and `BUDGET_ALERT_EMAIL` to your billing alert recipient. The bootstrap trust policy is for `stalinbabu28/homeostasis-simulator`. Review the generated deployment permissions before applying in a shared AWS account. The bootstrap accepts a custom deployment policy ARN.
 
+### Operate from GitHub Actions
+
+Pushes to main run the tests. To manage AWS, select **Actions → ECS simulator → Run workflow**, select **main**, and choose an operation.
+
+| Operation | Result |
+| --- | --- |
+| `plan` | Shows proposed changes to ECR and the application using the selected commit. |
+| `apply` | Creates ECR repositories, builds missing Linux/amd64 images with immutable commit tags, deploys the application, checks its public URL and anonymous API protection, and prints the URL in the job summary. Rerun after a partial failure. |
+| `destroy` | Deletes the application, Cognito accounts, rate-limit data, logs, budget and both ECR repositories with their images. Keeps the bootstrap role and S3 state for recreation. |
+
+The two application states use S3 native locks under `homeosim/registry.tfstate` and `homeosim/app.tfstate`. GitHub serializes infrastructure runs. The bucket has public access blocked, encryption and version history. If an older SAM stack was deployed separately, it has a separate lifecycle.
+
+ECS tasks, the managed load balancer, public IPv4 addresses, storage and requests can incur charges while deployed. The account-wide budget sends an alert at 80% of USD 20 per month. Destroy the application when the demo is over.
+
+### Enable explanations
+
+Invite a user in the deployed Cognito user pool and add the user to **Explainers**. The Terraform application output `user_pool_id` identifies the pool. Open the public simulator, select a live or saved run and click **Explain this run**. Check the returned numbers against that run. Use a new sign-in after changing group membership.
+
+### Local container build
+
+```sh
+docker build -t homeosim-web .
+docker run --rm -p 127.0.0.1:8080:8080 homeosim-web
+docker build --platform linux/amd64 --provenance=false -t homeosim-explainer aws/function
 ```
-npm --prefix web test     # full test suite (266 tests)
-```
-
-## Repository layout
-
-| Path | Contents |
-|---|---|
-| `web/` | The application: server, UI, and the engines |
-| `web/v3/` | Current engine: environment dynamics, consensus estimation, ADMM allocation, MPC and QP solver, epistemic guard, studies, UI |
-| `web/` (other folders) | v2.1 engine reused by v3 (message bus, STL monitor, charts, contracts) and its experiment generators |
-| `web/tests/` | Browser-engine test suite (`node --test`) |
-| `docs/V3_MODEL_CONTRACT.md` | Source of truth for equations, units, observations, actions and constraints |
-| `docs/V3_PROGRESS.md` | Decisions and per-milestone progress log |
-| `docs/WEB_MODEL_CONTRACT.md` | v2.1 model contract; also served by the app at `/methods.md` |
-| `docs/report/` | LaTeX final report (`main.tex`, `sections/`, `figures/`) |
-| `results/v3/` | Saved v3 studies (`study_01`, `study_01_h1b`, `study_01_h1b_diag`) and validation/milestone checks |
-| `results/final_experiments/`, `results/agent_failure/`, `results/browser_v2.1_*` | Saved v2.1 engine studies |
-
-## Reproduce the study
-
-All commands run from the repository root. Generators refuse to overwrite saved results.
-
-```
-node web/v3/experiments/study.js all --out study_01 --workers 6
-node web/v3/experiments/study.js all --preset h1b --out study_01_h1b --workers 6
-node web/v3/experiments/study.js all --spec web/v3/experiments/h1b_diag_spec.json --out study_01_h1b_diag
-node web/v3/experiments/study.js report --out study_01 --regenerate --h1b study_01_h1b --h1b-diag study_01_h1b_diag
-```
-
-Per-run JSON, the aggregate, the generated `summary.md` and the figures are written to `results/v3/<out>/`. Validation runs: `node web/v3/tools/p_check.js` and `p2_check.js`. For a console comparison of the v2.1 engine: `node web/experiments/cli.js conflict 900`.
-
-## Report
-
-`docs/report/main.tex` (sections in `docs/report/sections/`). Build with `tectonic main.tex`, `latexmk -pdf main.tex`, or on Overleaf (pdfLaTeX). Every number in the report is traced to a saved result in the appendix on number provenance.
-
-## Scope and honesty notes
-
-- Randomness uses a seeded PRNG; the same seed reproduces identical output.
-- "Distributed" algorithms are described as implemented: ADMM allocation is hub-based, not peer-to-peer.
-- Thresholds, gains and parameters are assumptions unless the contract cites a source.

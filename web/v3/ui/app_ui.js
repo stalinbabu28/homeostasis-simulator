@@ -9,6 +9,7 @@ import {glossaryPage} from './glossary.js';
 import {modeById, situationById, STANDARD_SITUATION, runOptions} from './modes.js';
 import {narrate, indexAt} from './narration.js';
 import {verdict} from './verdict.js';
+import {explain} from './explain.js';
 import {bodySvg, statusLights, bigNumbers} from './bodyview.js';
 import {plot, key, COLORS} from './plot.js';
 
@@ -22,6 +23,12 @@ const state = {
   index: null, cache: {}, ui: {}, study: null,
 };
 let container = null, currentPage = null, raf = null;
+let explanation = '', explainRequest = null;
+function clearExplanation() {
+  explainRequest?.abort();
+  explainRequest = null;
+  explanation = '';
+}
 
 // ---- Computing runs ---------------------------------------------------------------------------------------------
 async function loadIndex() {
@@ -51,8 +58,10 @@ const cmpKey = c => JSON.stringify([c.a, c.b, c.settings]);
 const prepare = run => { if (run && !run._narration) Object.defineProperty(run, '_narration', {value: narrate(run), enumerable: false}); return run; };
 
 async function computeSim() {
+  const requestedKey = simKey(state.sim);
+  clearExplanation();
   const s = state.sim; s.busy = true; s.error = null; stop(); refresh();
-  try { s.run = prepare(await runFor(s.mode, s.settings, s.adv)); s.key = simKey(s); state.play.t = 0; }
+  try { s.run = prepare(await runFor(s.mode, s.settings, s.adv)); s.key = requestedKey; state.play.t = 0; }
   catch (e) { s.error = `Could not run this: ${e.message}`; }
   s.busy = false; refresh();
 }
@@ -134,7 +143,7 @@ function body(page) {
   if (page.id === 'simulate') {
     const stale = s.run && s.key !== simKey(s);
     const shell = simulateShell(s, {playing: p.playing, speed: p.speed, busy: s.busy, stale, tEnd: s.run?.trajectory.t.at(-1) ?? 0, exercise: exerciseOf(s.run)});
-    return shell;
+    return shell + (s.run && !s.busy && !stale && !s.error ? `<section class="panel"><button type="button" id="explain-run" ${explainRequest ? 'disabled' : ''}>Explain this run</button><p role="status">${esc(explanation)}</p></section>` : '');
   }
   if (page.id === 'compare') {
     const stale = c.runs && c.key !== cmpKey(c);
@@ -171,7 +180,22 @@ function fillDynamic(page) {
 
 function bind(page) {
   const $ = id => document.getElementById(id), s = state.sim, c = state.cmp;
-  const changed = () => { stop(); refresh(); };
+  const changed = () => { clearExplanation(); stop(); refresh(); };
+  if ($('explain-run')) $('explain-run').onclick = async () => {
+    const request = new AbortController();
+    explainRequest = request;
+    explanation = 'Requesting explanation…';
+    const pending = explain(s.run, request.signal);
+    refresh();
+    try {
+      const answer = await pending;
+      if (request === explainRequest) explanation = answer;
+    } catch (error) {
+      if (request === explainRequest) explanation = error.message;
+    } finally {
+      if (request === explainRequest) { explainRequest = null; refresh(); }
+    }
+  };
   // Simulate selections.
   for (const b of container.querySelectorAll('[data-situation]')) b.onclick = () => { s.settings = {...situationById(b.dataset.situation).settings}; changed(); };
   for (const b of container.querySelectorAll('[data-mode]')) b.onclick = () => { s.mode = b.dataset.mode; if (!modeById(s.mode).live) { s.settings = STD(); s.adv = ADV(); } changed(); };

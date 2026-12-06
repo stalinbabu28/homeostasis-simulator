@@ -24,3 +24,8 @@ Thumbs.db
 
 # M7 study per-run files (~1–3 MB each); reproducible with node web/v3/experiments/study.js (see docs/V3_PROGRESS.md, M7)
 results/v3/study_*/runs/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+infra/bootstrap/backend.generated.tf

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Simulator sign-in</title>
+<p>Completing simulator sign-in…</p>
+<script>
+if (window.opener) {
+  window.opener.postMessage({type: 'simulator-login', query: location.search}, location.origin);
+} else {
+  document.querySelector('p').textContent = 'Open the simulator and select Explain this run to sign in.';
+}
+history.replaceState(null, '', location.pathname);
+</script></html>

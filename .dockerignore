@@ -1,0 +1,6 @@
+**
+!web/
+!web/**
+web/tests/
+!docs/
+!docs/WEB_MODEL_CONTRACT.md
