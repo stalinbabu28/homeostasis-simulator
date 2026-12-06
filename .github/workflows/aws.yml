@@ -15,7 +15,7 @@ on:
           - plan
           - apply
           - destroy
-        default: plan
+        default: apply
         required: true
 
       run_tests:
@@ -29,7 +29,7 @@ permissions:
 
 jobs:
   test:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_tests }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests }}
     runs-on: ubuntu-latest
 
     steps:
@@ -66,7 +66,7 @@ jobs:
             terraform -chdir=infra/$root validate
           done
 
-  infrastructure:
+  plan:
     needs: test
     if: >-
       ${{
@@ -74,8 +74,9 @@ jobs:
         github.ref == 'refs/heads/feature/aws' &&
         (needs.test.result == 'success' || needs.test.result == 'skipped')
       }}
+    outputs:
+      artifact_id: ${{ steps.saved.outputs.artifact-id }}
     environment: production
-    concurrency: homeostasis-aws-production
     runs-on: ubuntu-latest
 
     permissions:
@@ -118,16 +119,95 @@ jobs:
               -backend-config=key=homeosim/$root.tfstate
           done
 
-      - name: Preview registry and application
-        if: env.OPERATION == 'plan'
+
+      - name: Generate plans for review
         run: |
-          terraform -chdir=infra/registry plan
-          terraform -chdir=infra/app plan
+          flags=()
+          if [[ "$OPERATION" == destroy ]]; then flags+=(-destroy); fi
+          for root in registry app; do
+            terraform -chdir=infra/$root plan -no-color "${flags[@]}" -out=review.tfplan
+          done
+
+      - name: Save reviewed plans
+        id: saved
+        if: env.OPERATION != 'plan'
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraform-plans-${{ github.run_id }}-${{ github.run_attempt }}
+          path: infra/*/review.tfplan
+          retention-days: 3
+          if-no-files-found: error
+
+  approval:
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.operation != 'plan' }}
+    runs-on: ubuntu-latest
+    environment: production-approval
+    permissions:
+      actions: read
+    steps:
+      - name: Confirm a reviewer approved this deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+            jq -e 'any(.[]; .state == "approved" and any(.environments[]; .name == "production-approval"))' ||
+            { echo "::error::Configure required reviewers on production-approval and approve this run."; exit 1; }
+
+  apply:
+    needs: [plan, approval]
+    concurrency: homeostasis-aws-production
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.approval.result == 'success' }}
+    environment: production
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: ap-southeast-2
+      TF_IN_AUTOMATION: 'true'
+      TF_INPUT: 'false'
+      TF_VAR_image_tag: ${{ github.sha }}
+      TF_VAR_alert_email: ${{ vars.BUDGET_ALERT_EMAIL }}
+      OPERATION: ${{ inputs.operation || 'plan' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: arn:aws:iam::565916799090:role/GitHubActionsDeployRole
+          role-session-name: GitHubActionsDeployment
+          aws-region: ap-southeast-2
+
+      - name: Verify AWS Authentication
+        run: aws sts get-caller-identity
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.11.2'
+          terraform_wrapper: false
+
+      - name: Initialize S3 state
+        run: |
+          for root in registry app; do
+            terraform -chdir=infra/$root init \
+              -backend-config=bucket=terraform-homeo \
+              -backend-config=region=ap-southeast-2 \
+              -backend-config=key=homeosim/$root.tfstate
+          done
+
+      - name: Download reviewed plans
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.plan.outputs.artifact_id }}
+          merge-multiple: true
+          path: infra
 
       - name: Create repositories and publish images
         if: env.OPERATION == 'apply'
         run: |
-          terraform -chdir=infra/registry apply -auto-approve
+          terraform -chdir=infra/registry apply review.tfplan
 
           registry="$(aws sts get-caller-identity --query Account --output text).dkr.ecr.$AWS_REGION.amazonaws.com"
 
@@ -163,7 +243,7 @@ jobs:
       - name: Deploy and verify
         if: env.OPERATION == 'apply'
         run: |
-          terraform -chdir=infra/app apply -auto-approve
+          terraform -chdir=infra/app apply review.tfplan
 
           site=$(terraform -chdir=infra/app output -raw site_url)
 
@@ -180,5 +260,5 @@ jobs:
       - name: Destroy application and images
         if: env.OPERATION == 'destroy'
         run: |
-          terraform -chdir=infra/app destroy -auto-approve
-          terraform -chdir=infra/registry destroy -auto-approve
+          terraform -chdir=infra/app apply review.tfplan
+          terraform -chdir=infra/registry apply review.tfplan

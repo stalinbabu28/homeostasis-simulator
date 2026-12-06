@@ -29,7 +29,7 @@ terraform {
 
 ### Operate from GitHub Actions
 
-Pushes to main run the tests. To manage AWS, select **Actions → ECS simulator → Run workflow**, select **main**, and choose an operation.
+Tests run when you select **Run test job before infrastructure** on a manual run. Pushes skip the test job. To manage AWS, select **Actions → Homeostasis Simulator → Run workflow**, select **feature/aws**, and choose an operation.
 
 | Operation | Result |
 | --- | --- |
@@ -37,7 +37,11 @@ Pushes to main run the tests. To manage AWS, select **Actions → ECS simulator 
 | `apply` | Creates ECR repositories, builds missing Linux/amd64 images with immutable commit tags, deploys the application, checks its public URL and anonymous API protection, and prints the URL in the job summary. Rerun after a partial failure. |
 | `destroy` | Deletes the application, Cognito accounts, rate-limit data, logs, budget and both ECR repositories with their images. Keeps the bootstrap role and S3 state for recreation. |
 
-The two application states use S3 native locks under `homeosim/registry.tfstate` and `homeosim/app.tfstate`. GitHub serializes infrastructure runs. The bucket has public access blocked, encryption and version history. If an older SAM stack was deployed separately, it has a separate lifecycle.
+For deployment, choose `apply` (the manual default). Review both Terraform plans in the **plan** job, then select **Review deployments** and approve **production-approval**. The apply job uses those saved plans. Destroy follows the same approval process with deletion plans. Pushes and manual `plan` runs stop after planning.
+
+In repository **Settings ? Environments**, configure **production-approval** with a required reviewer and allow deployments from **feature/aws**. Keep AWS credentials in the existing **production** environment. The approval job checks GitHub's review history before permitting apply. Start a fresh workflow run if a saved plan expires or Terraform reports stale state.
+
+The two application states use S3 native locks under `homeosim/registry.tfstate` and `homeosim/app.tfstate`. The bucket has public access blocked, encryption and version history. If an older SAM stack was deployed separately, it has a separate lifecycle.
 
 ECS tasks, the managed load balancer, public IPv4 addresses, storage and requests can incur charges while deployed. The account-wide budget sends an alert at 80% of USD 20 per month. Destroy the application when the demo is over.
 
