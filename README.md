@@ -16,7 +16,7 @@ The application uses the default VPC with public subnets in at least two Sydney 
 
 ### Operate from GitHub Actions
 
-Tests run when you select **Run test job before infrastructure** on a manual run. Pushes skip the test job. To manage AWS, select **Actions → Homeostasis Simulator → Run workflow**, select **feature/aws**, and choose an operation.
+Tests run when you select **Run test job before infrastructure** on a manual run. The workflow starts only on manual dispatch. To manage AWS, select **Actions → Homeostasis Simulator → Run workflow**, select **feature/aws**, and choose an operation.
 
 | Operation | Result |
 | --- | --- |
@@ -24,7 +24,7 @@ Tests run when you select **Run test job before infrastructure** on a manual run
 | `apply` | Creates ECR repositories, builds missing Linux/amd64 images with immutable commit tags, deploys the application, checks its public URL and anonymous API protection, and prints the URL in the job summary. Rerun after a partial failure. |
 | `destroy` | Deletes the application, Cognito accounts, rate-limit data, logs, budget and both ECR repositories with their images. The manually managed state bucket and deployment identity survive teardown. |
 
-For deployment, choose `apply` (the manual default). Review both Terraform plans in the **plan** job, then select **Review deployments** and approve **production-approval**. The apply job uses those saved plans. Destroy follows the same approval process with deletion plans. Pushes and manual `plan` runs stop after planning.
+For deployment, choose `apply` (the manual default). Review both Terraform plans in the **plan** job, then select **Review deployments** and approve **production-approval**. The apply job uses those saved plans. Destroy follows the same approval process with deletion plans. Manual `plan` runs stop after planning.
 
 In repository **Settings ? Environments**, configure **production-approval** with a required reviewer and allow deployments from **feature/aws**. Keep AWS credentials in the existing **production** environment. The approval job checks GitHub's review history before permitting apply. Start a fresh workflow run if a saved plan expires or Terraform reports stale state.
 
