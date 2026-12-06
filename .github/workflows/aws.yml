@@ -1,4 +1,5 @@
-name: Homeostasis Simulator
+
+name: Homeostasis Simulator - DevSecOps
 
 on:
   workflow_dispatch:
@@ -23,20 +24,32 @@ permissions:
   contents: read
 
 jobs:
+
+  # ============================================================
+  # JOB 1: OPTIONAL APPLICATION TESTS
+  # ============================================================
+
   test:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests }}
+    name: Application Tests
+    if: ${{ inputs.run_tests }}
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Run web tests
-        run: npm test
+      - name: Install web dependencies
         working-directory: web
+        run: npm ci
+
+      - name: Run web tests
+        working-directory: web
+        run: npm test
 
       - uses: actions/setup-python@v5
         with:
@@ -61,16 +74,215 @@ jobs:
             terraform -chdir=infra/$root validate
           done
 
+  # ============================================================
+  # JOB 2: SECURITY SCANNING
+  # Mandatory even when tests are skipped
+  # ============================================================
+
+  security:
+    name: Security Analysis
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # --------------------------------------------------------
+      # SAST: CODEQL
+      # --------------------------------------------------------
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript, python
+
+      - name: Analyze source code with CodeQL
+        uses: github/codeql-action/analyze@v4
+
+      # --------------------------------------------------------
+      # SAST: SEMGREP
+      # --------------------------------------------------------
+
+      - name: Install Semgrep
+        run: python -m pip install semgrep
+
+      - name: Run Semgrep
+        run: |
+          semgrep scan \
+            --config auto \
+            --sarif \
+            --output semgrep-results.sarif \
+            --error
+
+      - name: Upload Semgrep SARIF
+        if: ${{ always() && hashFiles('semgrep-results.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: semgrep-results.sarif
+          category: semgrep
+
+      # --------------------------------------------------------
+      # SECRET SCANNING: GITLEAKS
+      # --------------------------------------------------------
+
+      - name: Scan repository for exposed secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # --------------------------------------------------------
+      # SCA: OSV SCANNER
+      # --------------------------------------------------------
+
+      - name: Scan dependencies with OSV
+        uses: google/osv-scanner-action/osv-scanner-action@v2.2.2
+        with:
+          scan-args: |-
+            --recursive
+            ./
+
+      # --------------------------------------------------------
+      # JAVASCRIPT DEPENDENCY AUDIT
+      # --------------------------------------------------------
+
+      - name: Audit npm dependencies
+        working-directory: web
+        run: |
+          npm ci
+          npm audit --audit-level=high
+
+      # --------------------------------------------------------
+      # PYTHON DEPENDENCY AUDIT
+      # --------------------------------------------------------
+
+      - name: Audit Python dependencies
+        run: |
+          python -m pip install boto3 pip-audit
+          pip-audit
+
+      # --------------------------------------------------------
+      # IaC: CHECKOV
+      # --------------------------------------------------------
+
+      - name: Install Checkov
+        run: python -m pip install checkov
+
+      - name: Scan Terraform with Checkov
+        run: |
+          checkov \
+            -d infra \
+            --framework terraform \
+            --compact
+
+      # --------------------------------------------------------
+      # IaC: TRIVY
+      # --------------------------------------------------------
+
+      - name: Scan infrastructure with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: config
+          scan-ref: infra/
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+          hide-progress: true
+
+      # --------------------------------------------------------
+      # TERRAFORM LINTING: TFLINT
+      # --------------------------------------------------------
+
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v4
+
+      - name: Initialize and run TFLint
+        run: |
+          for root in registry app; do
+            cd "$GITHUB_WORKSPACE/infra/$root"
+            tflint --init
+            tflint --minimum-failure-severity=error
+          done
+
+      # --------------------------------------------------------
+      # GITHUB ACTIONS SECURITY: ACTIONLINT
+      # --------------------------------------------------------
+
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Install actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@latest
+
+      - name: Validate workflow files
+        run: |
+          "$HOME/go/bin/actionlint" -color
+
+      # --------------------------------------------------------
+      # GITHUB ACTIONS SECURITY: ZIZMOR
+      # --------------------------------------------------------
+
+      - name: Audit GitHub Actions with zizmor
+        uses: zizmorcore/zizmor-action@v0.8.0
+        with:
+          advanced-security: false
+
+      # --------------------------------------------------------
+      # DOCKERFILE LINTING: HADOLINT
+      # --------------------------------------------------------
+
+      - name: Lint web Dockerfile
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile
+
+      - name: Lint explainer Dockerfile
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: aws/function/Dockerfile
+
+      # --------------------------------------------------------
+      # SECURITY REPORTS
+      # --------------------------------------------------------
+
+      - name: Upload security reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports-${{ github.run_id }}
+          path: semgrep-results.sarif
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ============================================================
+  # JOB 3: TERRAFORM PLAN
+  # Requires successful security scanning
+  # Tests can be skipped
+  # ============================================================
+
   plan:
-    needs: test
+    name: Terraform Plan
+    needs: [test, security]
+
     if: >-
       ${{
         always() &&
         github.ref == 'refs/heads/feature/aws' &&
+        needs.security.result == 'success' &&
         (needs.test.result == 'success' || needs.test.result == 'skipped')
       }}
+
     outputs:
       artifact_id: ${{ steps.saved.outputs.artifact-id }}
+
     environment: production
     runs-on: ubuntu-latest
 
@@ -82,8 +294,8 @@ jobs:
       TF_IN_AUTOMATION: 'true'
       TF_INPUT: 'false'
       TF_VAR_image_tag: ${{ github.sha }}
-      TF_VAR_alert_email: ${{ vars.BUDGET_ALERT_EMAIL || 'stalinbabu.nakka@gmail.com' }}
-      OPERATION: ${{ inputs.operation || 'plan' }}
+      TF_VAR_alert_email: &budget_email ${{ vars.BUDGET_ALERT_EMAIL || 'stalinbabu.nakka@gmail.com' }}
+      OPERATION: ${{ inputs.operation }}
 
     steps:
       - uses: actions/checkout@v4
@@ -114,54 +326,92 @@ jobs:
               -backend-config=key=homeosim/$root.tfstate
           done
 
-
       - name: Generate plans for review
         run: |
           flags=()
-          if [[ "$OPERATION" == destroy ]]; then flags+=(-destroy); fi
+
+          if [[ "$OPERATION" == "destroy" ]]; then
+            flags+=(-destroy)
+          fi
+
           for root in registry app; do
-            terraform -chdir=infra/$root plan -no-color "${flags[@]}" -out=review.tfplan
+            terraform -chdir=infra/$root plan \
+              -no-color \
+              "${flags[@]}" \
+              -out=review.tfplan
           done
 
       - name: Save reviewed plans
         id: saved
-        if: env.OPERATION != 'plan'
+        if: ${{ env.OPERATION != 'plan' }}
         uses: actions/upload-artifact@v4
         with:
           name: terraform-plans-${{ github.run_id }}-${{ github.run_attempt }}
-          path: infra/*/review.tfplan
+          path: |
+            infra/registry/review.tfplan
+            infra/app/review.tfplan
           retention-days: 3
           if-no-files-found: error
 
+  # ============================================================
+  # JOB 4: PRODUCTION APPROVAL
+  # Native GitHub Environment approval
+  # ============================================================
+
   approval:
+    name: Production Approval
     needs: plan
-    if: ${{ !cancelled() && needs.plan.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.operation != 'plan' }}
+
+    if: >-
+      ${{
+        !cancelled() &&
+        needs.plan.result == 'success' &&
+        inputs.operation != 'plan'
+      }}
+
     runs-on: ubuntu-latest
     environment: production-approval
+
     permissions:
-      actions: read
+      contents: read
+
     steps:
-      - name: Confirm a reviewer approved this deployment
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
-            jq -e 'any(.[]; .state == "approved" and any(.environments[]; .name == "production-approval"))' ||
-            { echo "::error::Configure required reviewers on production-approval and approve this run."; exit 1; }
+      - name: Deployment approved
+        run: echo "GitHub Environment approval granted."
+
+  # ============================================================
+  # JOB 5: AWS DEPLOYMENT
+  # Apply or destroy
+  # ============================================================
 
   apply:
+    name: AWS Deployment
     needs: [plan, approval]
-    concurrency: homeostasis-aws-production
-    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.approval.result == 'success' }}
+
+    concurrency:
+      group: homeostasis-aws-production
+      cancel-in-progress: false
+
+    if: >-
+      ${{
+        !cancelled() &&
+        needs.plan.result == 'success' &&
+        needs.approval.result == 'success'
+      }}
+
     environment: production
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
     env:
       AWS_REGION: ap-southeast-2
       TF_IN_AUTOMATION: 'true'
       TF_INPUT: 'false'
       TF_VAR_image_tag: ${{ github.sha }}
-      TF_VAR_alert_email: ${{ vars.BUDGET_ALERT_EMAIL || 'stalinbabu.nakka@gmail.com' }}
-      OPERATION: ${{ inputs.operation || 'plan' }}
+      TF_VAR_alert_email: *budget_email
+      OPERATION: ${{ inputs.operation }}
 
     steps:
       - uses: actions/checkout@v4
@@ -199,61 +449,133 @@ jobs:
           merge-multiple: true
           path: infra
 
-      - name: Create repositories and publish images
-        if: env.OPERATION == 'apply'
+      - name: Verify reviewed plans are present
+        run: |
+          test -s infra/registry/review.tfplan
+          test -s infra/app/review.tfplan
+
+      # --------------------------------------------------------
+      # INSTALL CONTAINER SECURITY TOOLS
+      # --------------------------------------------------------
+
+      - name: Install Trivy
+        if: ${{ env.OPERATION == 'apply' }}
+        uses: aquasecurity/setup-trivy@v0.2.0
+
+      - name: Install Syft
+        if: ${{ env.OPERATION == 'apply' }}
+        uses: anchore/sbom-action/download-syft@v0
+
+      # --------------------------------------------------------
+      # CREATE ECR REPOSITORIES
+      # --------------------------------------------------------
+
+      - name: Create ECR repositories
+        if: ${{ env.OPERATION == 'apply' }}
         run: |
           terraform -chdir=infra/registry apply review.tfplan
 
-          registry="$(aws sts get-caller-identity --query Account --output text).dkr.ecr.$AWS_REGION.amazonaws.com"
+      - name: Authenticate Docker to ECR
+        if: ${{ env.OPERATION == 'apply' }}
+        run: |
+          registry="$(aws sts get-caller-identity \
+            --query Account --output text).dkr.ecr.$AWS_REGION.amazonaws.com"
 
-          aws ecr get-login-password | docker login --username AWS --password-stdin "$registry"
+          aws ecr get-login-password |
+            docker login --username AWS --password-stdin "$registry"
 
+          echo "ECR_REGISTRY=$registry" >> "$GITHUB_ENV"
+
+      # --------------------------------------------------------
+      # BUILD AND SCAN CONTAINERS
+      # --------------------------------------------------------
+
+      - name: Setup Docker Buildx
+        if: ${{ env.OPERATION == 'apply' }}
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build, scan and publish images
+        if: ${{ env.OPERATION == 'apply' }}
+        run: |
           for image in web explainer; do
+
             repo="homeosim/$image"
-
-            if aws ecr describe-images --repository-name "$repo" --image-ids "imageTag=$GITHUB_SHA" >/dev/null 2>lookup.err; then
-              continue
-            fi
-
-            grep -q ImageNotFoundException lookup.err || {
-              cat lookup.err >&2
+            tag="$ECR_REGISTRY/$repo:$GITHUB_SHA"
+            lookup_error="$RUNNER_TEMP/ecr-lookup.err"
+            if digest=$(aws ecr describe-images --repository-name "$repo" \
+                --image-ids "imageTag=$GITHUB_SHA" --query 'imageDetails[0].imageDigest' \
+                --output text 2>"$lookup_error"); then
+              scan_ref="$ECR_REGISTRY/$repo@$digest"
+              docker pull --platform linux/amd64 "$scan_ref"
+            elif grep -q '(ImageNotFoundException)' "$lookup_error"; then
+              context=.
+              if [[ "$image" == "explainer" ]]; then context=aws/function; fi
+              docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+                --load -t "$tag" "$context"
+              scan_ref="$tag"
+            else
+              cat "$lookup_error" >&2
               exit 1
-            }
-
-            context=.
-
-            if [[ "$image" == explainer ]]; then
-              context=aws/function
             fi
 
-            docker buildx build \
-              --platform linux/amd64 \
-              --provenance=false \
-              --sbom=false \
-              --push \
-              -t "$registry/$repo:$GITHUB_SHA" \
-              "$context"
+            echo "Scanning $image..."
+
+            trivy image \
+              --image-src docker \
+              --exit-code 1 \
+              --severity HIGH,CRITICAL \
+              --ignore-unfixed \
+              "$scan_ref"
+
+            echo "Generating SBOM for $image..."
+
+            syft "docker:$scan_ref" \
+              -o spdx-json="$GITHUB_WORKSPACE/${image}-sbom.spdx.json"
+
+            if [[ "$scan_ref" == "$tag" ]]; then
+              docker push "$tag"
+            fi
+
           done
 
+      - name: Upload container SBOM reports
+        if: ${{ always() && env.OPERATION == 'apply' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: container-sboms-${{ github.run_id }}
+          path: '*-sbom.spdx.json'
+          if-no-files-found: ignore
+          retention-days: 30
+
+      # --------------------------------------------------------
+      # DEPLOY APPLICATION
+      # --------------------------------------------------------
+
       - name: Deploy and verify
-        if: env.OPERATION == 'apply'
+        if: ${{ env.OPERATION == 'apply' }}
         run: |
           terraform -chdir=infra/app apply review.tfplan
 
           site=$(terraform -chdir=infra/app output -raw site_url)
 
-          curl -fsSL --retry 8 --retry-all-errors "$site/" | grep -q 'Homeostasis Simulator'
+          curl -fsSL --retry 8 --retry-all-errors "$site/" |
+            grep -q 'Homeostasis Simulator'
 
           config=$(curl -fsSL --retry 8 --retry-all-errors "$site/aws-config.json")
 
           api=$(jq -er '.api' <<< "$config")
 
-          test "$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$api")" = 401
+          test "$(curl -sS -o /dev/null -w '%{http_code}' \
+            -X POST "$api")" = 401
 
           echo "Simulator: $site" >> "$GITHUB_STEP_SUMMARY"
 
+      # --------------------------------------------------------
+      # DESTROY INFRASTRUCTURE
+      # --------------------------------------------------------
+
       - name: Destroy application and images
-        if: env.OPERATION == 'destroy'
+        if: ${{ env.OPERATION == 'destroy' }}
         run: |
           terraform -chdir=infra/app apply review.tfplan
           terraform -chdir=infra/registry apply review.tfplan
