@@ -4,11 +4,11 @@ Run `node web/server.js` from the repository root and open `http://127.0.0.1:808
 
 ## AWS deployment
 
-The [GitHub Actions workflow](.github/workflows/aws.yml) deploys the Node image to ECS Express Mode and the Python explanation image to Lambda in **us-east-1**. Cognito handles sign-in. API Gateway validates access tokens, and Lambda requires the `Explainers` group before invoking Bedrock. DynamoDB enforces five requests per user per calendar minute. The public client configuration contains only the API URL, login domain and client ID.
+The [GitHub Actions workflow](.github/workflows/aws.yml) deploys the Node image to ECS Express Mode and the Python explanation image to Lambda in **ap-southeast-2**. Cognito handles sign-in. API Gateway validates access tokens, and Lambda requires the `Explainers` group before invoking Bedrock. DynamoDB enforces five requests per user per calendar minute. The public client configuration contains only the API URL, login domain and client ID.
 
 ### One-time account setup
 
-Use an AWS profile with permission to create the state bucket, GitHub OIDC provider, deployment role, and its policy. Check your identity with `aws sts get-caller-identity`. The account needs a default VPC with public subnets in at least two Availability Zones in us-east-1 and access to the Bedrock model `amazon.nova-lite-v1:0`. The state bucket name **terraform-homeo** must be available globally or already owned by this account.
+Use an AWS profile with permission to create the state bucket, GitHub OIDC provider, deployment role, and its policy. Check your identity with `aws sts get-caller-identity`. The account needs a default VPC with public subnets in at least two Availability Zones in ap-southeast-2 and access to the Bedrock model `amazon.nova-lite-v1:0`. The state bucket name **terraform-homeo** must be available globally or already owned by this account.
 
 1. From the repository root, run `terraform -chdir=infra/bootstrap init`, then `terraform -chdir=infra/bootstrap plan`. For a fresh account run `terraform -chdir=infra/bootstrap apply`. If your account already owns this dedicated bucket, first import it using `terraform -chdir=infra/bootstrap import aws_s3_bucket.state terraform-homeo` and review the proposed changes. If the account already has GitHub's OIDC provider, set `TF_VAR_existing_github_provider_arn` before planning. If bootstrapping previously completed, reconnect to its existing remote state as described below before planning.
 2. In `infra/bootstrap/backend.generated.tf` place the following block. Run `terraform -chdir=infra/bootstrap init -migrate-state` and confirm the state copy. Verify with `terraform -chdir=infra/bootstrap state list`. On a fresh checkout of an already bootstrapped account, create this file first and use ordinary `terraform init` in that directory. Keep local state backups private.
@@ -18,7 +18,7 @@ terraform {
   backend "s3" {
     bucket       = "terraform-homeo"
     key          = "bootstrap/terraform.tfstate"
-    region       = "us-east-1"
+    region       = "ap-southeast-2"
     encrypt      = true
     use_lockfile = true
   }

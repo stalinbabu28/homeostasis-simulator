@@ -22,7 +22,7 @@ def assets():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stack")
-    parser.add_argument("--region", default="us-east-1")
+    parser.add_argument("--region", default="ap-southeast-2")
     args = parser.parse_args()
     session = boto3.Session(region_name=args.region)
     stack = session.client("cloudformation").describe_stacks(StackName=args.stack)["Stacks"][0]

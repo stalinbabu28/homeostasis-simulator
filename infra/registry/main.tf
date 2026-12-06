@@ -12,7 +12,7 @@ terraform {
   }
 }
 provider "aws" {
-  region = "us-east-1"
+  region = "ap-southeast-2"
 }
 resource "aws_ecr_repository" "image" {
   for_each             = toset(["web", "explainer"])

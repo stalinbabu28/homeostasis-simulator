@@ -12,14 +12,14 @@ terraform {
   }
 }
 provider "aws" {
-  region = "us-east-1"
+  region = "ap-southeast-2"
 }
 variable "image_tag" { type = string }
 variable "alert_email" { type = string }
 data "aws_caller_identity" "current" {}
 locals {
   name     = "homeosim"
-  registry = "${data.aws_caller_identity.current.account_id}.dkr.ecr.us-east-1.amazonaws.com/homeosim"
+  registry = "${data.aws_caller_identity.current.account_id}.dkr.ecr.ap-southeast-2.amazonaws.com/homeosim"
   roles    = { execution = "ecs-tasks.amazonaws.com", infrastructure = "ecs.amazonaws.com", explainer = "lambda.amazonaws.com" }
   policies = {
     execution      = "service-role/AmazonECSTaskExecutionRolePolicy"
@@ -106,7 +106,7 @@ resource "aws_dynamodb_table" "limits" {
 resource "aws_iam_role_policy" "inference" {
   role = aws_iam_role.runtime["explainer"].id
   policy = jsonencode({ Version = "2012-10-17", Statement = [
-    { Effect = "Allow", Action = "bedrock:InvokeModel", Resource = "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0" },
+    { Effect = "Allow", Action = "bedrock:InvokeModel", Resource = "arn:aws:bedrock:ap-southeast-2::foundation-model/amazon.nova-lite-v1:0" },
     { Effect = "Allow", Action = "dynamodb:UpdateItem", Resource = aws_dynamodb_table.limits.arn }
   ] })
 }
@@ -126,7 +126,7 @@ resource "aws_lambda_function" "explain" {
       LIMIT_TABLE = aws_dynamodb_table.limits.name
       MODEL_ID    = "amazon.nova-lite-v1:0"
       CLIENT      = aws_cognito_user_pool_client.app.id
-      AUTH        = "https://${aws_cognito_user_pool_domain.login.domain}.auth.us-east-1.amazoncognito.com"
+      AUTH        = "https://${aws_cognito_user_pool_domain.login.domain}.auth.ap-southeast-2.amazoncognito.com"
       API         = "${aws_apigatewayv2_api.app.api_endpoint}/api/explain"
     }
   }

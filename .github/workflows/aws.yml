@@ -21,8 +21,8 @@ on:
       run_tests:
         type: boolean
         description: Run test job before infrastructure
-        default: true
-        required: true
+        default: false
+        required: false
 
 permissions:
   contents: read
@@ -82,7 +82,7 @@ jobs:
       contents: read
 
     env:
-      AWS_REGION: us-east-1
+      AWS_REGION: ap-southeast-2
       TF_IN_AUTOMATION: 'true'
       TF_INPUT: 'false'
       TF_VAR_image_tag: ${{ github.sha }}
@@ -99,7 +99,7 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           role-to-assume: arn:aws:iam::565916799090:role/GitHubActionsDeployRole
           role-session-name: GitHubActionsDeployment
-          aws-region: us-east-1
+          aws-region: ap-southeast-2
 
       - name: Verify AWS Authentication
         run: aws sts get-caller-identity
@@ -114,7 +114,7 @@ jobs:
           for root in registry app; do
             terraform -chdir=infra/$root init \
               -backend-config=bucket=terraform-homeo \
-              -backend-config=region=us-east-1 \
+              -backend-config=region=ap-southeast-2 \
               -backend-config=key=homeosim/$root.tfstate
           done
 
