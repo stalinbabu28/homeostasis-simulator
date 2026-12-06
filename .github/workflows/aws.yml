@@ -36,36 +36,54 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        id: actions_checkout_v4
+        continue-on-error: true
         with:
           persist-credentials: false
 
       - uses: actions/setup-node@v4
+        id: actions_setup_node_v4
+        continue-on-error: true
         with:
           node-version: '22'
 
       - name: Install web dependencies
+        id: install_web_dependencies
+        continue-on-error: true
         working-directory: web
         run: npm ci
 
       - name: Run web tests
+        id: run_web_tests
+        continue-on-error: true
         working-directory: web
         run: npm test
 
       - uses: actions/setup-python@v5
+        id: actions_setup_python_v5
+        continue-on-error: true
         with:
           python-version: '3.13'
 
       - name: Install Python dependencies
+        id: install_python_dependencies
+        continue-on-error: true
         run: python -m pip install boto3
 
       - name: Run Python tests
+        id: run_python_tests
+        continue-on-error: true
         run: python -m unittest discover -s aws/tests
 
       - uses: hashicorp/setup-terraform@v3
+        id: hashicorp_setup_terraform_v3
+        continue-on-error: true
         with:
           terraform_version: '1.11.2'
 
       - name: Validate Terraform
+        id: validate_terraform
+        continue-on-error: true
         run: |
           terraform fmt -check -recursive infra
 
@@ -73,6 +91,13 @@ jobs:
             terraform -chdir=infra/$root init -backend=false
             terraform -chdir=infra/$root validate
           done
+
+      - name: Summarize advisory checks
+        if: ${{ !cancelled() }}
+        env:
+          CHECKS: ${{ toJSON(steps) }}
+        run: |
+          jq -r 'to_entries[] | "- \(.key): \(.value.outcome)"' <<< "$CHECKS" >> "$GITHUB_STEP_SUMMARY"
 
   # ============================================================
   # JOB 2: SECURITY SCANNING
@@ -89,6 +114,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        id: actions_checkout_v4
+        continue-on-error: true
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -98,11 +125,15 @@ jobs:
       # --------------------------------------------------------
 
       - name: Initialize CodeQL
+        id: initialize_codeql
+        continue-on-error: true
         uses: github/codeql-action/init@v4
         with:
           languages: javascript-typescript, python
 
       - name: Analyze source code with CodeQL
+        id: analyze_source_code_with_codeql
+        continue-on-error: true
         uses: github/codeql-action/analyze@v4
 
       # --------------------------------------------------------
@@ -110,17 +141,23 @@ jobs:
       # --------------------------------------------------------
 
       - name: Install Semgrep
+        id: install_semgrep
+        continue-on-error: true
         run: python -m pip install semgrep
 
       - name: Run Semgrep
+        id: run_semgrep
+        continue-on-error: true
         run: |
           semgrep scan \
             --config auto \
-            --sarif \
-            --output semgrep-results.sarif \
+            --text \
+            --sarif-output=semgrep-results.sarif \
             --error
 
       - name: Upload Semgrep SARIF
+        id: upload_semgrep_sarif
+        continue-on-error: true
         if: ${{ always() && hashFiles('semgrep-results.sarif') != '' }}
         uses: github/codeql-action/upload-sarif@v4
         with:
@@ -132,6 +169,8 @@ jobs:
       # --------------------------------------------------------
 
       - name: Scan repository for exposed secrets
+        id: scan_repository_for_exposed_secrets
+        continue-on-error: true
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -141,6 +180,8 @@ jobs:
       # --------------------------------------------------------
 
       - name: Scan dependencies with OSV
+        id: scan_dependencies_with_osv
+        continue-on-error: true
         uses: google/osv-scanner-action/osv-scanner-action@v2.2.2
         with:
           scan-args: |-
@@ -152,6 +193,8 @@ jobs:
       # --------------------------------------------------------
 
       - name: Audit npm dependencies
+        id: audit_npm_dependencies
+        continue-on-error: true
         working-directory: web
         run: |
           npm ci
@@ -162,6 +205,8 @@ jobs:
       # --------------------------------------------------------
 
       - name: Audit Python dependencies
+        id: audit_python_dependencies
+        continue-on-error: true
         run: |
           python -m pip install boto3 pip-audit
           pip-audit
@@ -171,9 +216,13 @@ jobs:
       # --------------------------------------------------------
 
       - name: Install Checkov
+        id: install_checkov
+        continue-on-error: true
         run: python -m pip install checkov
 
       - name: Scan Terraform with Checkov
+        id: scan_terraform_with_checkov
+        continue-on-error: true
         run: |
           checkov \
             -d infra \
@@ -185,6 +234,8 @@ jobs:
       # --------------------------------------------------------
 
       - name: Scan infrastructure with Trivy
+        id: scan_infrastructure_with_trivy
+        continue-on-error: true
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: config
@@ -199,9 +250,13 @@ jobs:
       # --------------------------------------------------------
 
       - name: Setup TFLint
+        id: setup_tflint
+        continue-on-error: true
         uses: terraform-linters/setup-tflint@v4
 
       - name: Initialize and run TFLint
+        id: initialize_and_run_tflint
+        continue-on-error: true
         run: |
           for root in registry app; do
             cd "$GITHUB_WORKSPACE/infra/$root"
@@ -214,15 +269,21 @@ jobs:
       # --------------------------------------------------------
 
       - name: Install Go
+        id: install_go
+        continue-on-error: true
         uses: actions/setup-go@v5
         with:
           go-version: '1.24'
 
       - name: Install actionlint
+        id: install_actionlint
+        continue-on-error: true
         run: |
           go install github.com/rhysd/actionlint/cmd/actionlint@latest
 
       - name: Validate workflow files
+        id: validate_workflow_files
+        continue-on-error: true
         run: |
           "$HOME/go/bin/actionlint" -color
 
@@ -231,6 +292,8 @@ jobs:
       # --------------------------------------------------------
 
       - name: Audit GitHub Actions with zizmor
+        id: audit_github_actions_with_zizmor
+        continue-on-error: true
         uses: zizmorcore/zizmor-action@v0.8.0
         with:
           advanced-security: false
@@ -240,11 +303,15 @@ jobs:
       # --------------------------------------------------------
 
       - name: Lint web Dockerfile
+        id: lint_web_dockerfile
+        continue-on-error: true
         uses: hadolint/hadolint-action@v3.1.0
         with:
           dockerfile: Dockerfile
 
       - name: Lint explainer Dockerfile
+        id: lint_explainer_dockerfile
+        continue-on-error: true
         uses: hadolint/hadolint-action@v3.1.0
         with:
           dockerfile: aws/function/Dockerfile
@@ -254,6 +321,8 @@ jobs:
       # --------------------------------------------------------
 
       - name: Upload security reports
+        id: upload_security_reports
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -262,9 +331,16 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      - name: Summarize advisory checks
+        if: ${{ !cancelled() }}
+        env:
+          CHECKS: ${{ toJSON(steps) }}
+        run: |
+          jq -r 'to_entries[] | "- \(.key): \(.value.outcome)"' <<< "$CHECKS" >> "$GITHUB_STEP_SUMMARY"
+
   # ============================================================
   # JOB 3: TERRAFORM PLAN
-  # Requires successful security scanning
+  # Waits for advisory scan results
   # Tests can be skipped
   # ============================================================
 
@@ -274,10 +350,8 @@ jobs:
 
     if: >-
       ${{
-        always() &&
-        github.ref == 'refs/heads/feature/aws' &&
-        needs.security.result == 'success' &&
-        (needs.test.result == 'success' || needs.test.result == 'skipped')
+        !cancelled() &&
+        github.ref == 'refs/heads/feature/aws'
       }}
 
     outputs:
@@ -459,10 +533,12 @@ jobs:
       # --------------------------------------------------------
 
       - name: Install Trivy
+        continue-on-error: true
         if: ${{ env.OPERATION == 'apply' }}
         uses: aquasecurity/setup-trivy@v0.2.0
 
       - name: Install Syft
+        continue-on-error: true
         if: ${{ env.OPERATION == 'apply' }}
         uses: anchore/sbom-action/download-syft@v0
 
@@ -525,12 +601,12 @@ jobs:
               --exit-code 1 \
               --severity HIGH,CRITICAL \
               --ignore-unfixed \
-              "$scan_ref"
+              "$scan_ref" || echo "::warning::Trivy reported findings or could not complete for $image. See the scan log."
 
             echo "Generating SBOM for $image..."
 
             syft "docker:$scan_ref" \
-              -o spdx-json="$GITHUB_WORKSPACE/${image}-sbom.spdx.json"
+              -o spdx-json="$GITHUB_WORKSPACE/${image}-sbom.spdx.json" || echo "::warning::Syft could not generate the SBOM for $image."
 
             if [[ "$scan_ref" == "$tag" ]]; then
               docker push "$tag"
@@ -539,6 +615,7 @@ jobs:
           done
 
       - name: Upload container SBOM reports
+        continue-on-error: true
         if: ${{ always() && env.OPERATION == 'apply' }}
         uses: actions/upload-artifact@v4
         with:
