@@ -1,7 +1,7 @@
 name: Homeostasis Simulator
 on:
   push:
-    branches: [main]
+    branches: [feature/aws, main]
   workflow_dispatch:
     inputs:
       operation:
