@@ -535,7 +535,7 @@ jobs:
       - name: Install Trivy
         continue-on-error: true
         if: ${{ env.OPERATION == 'apply' }}
-        uses: aquasecurity/setup-trivy@v0.2.0
+        uses: aquasecurity/setup-trivy@v0.3.1
 
       - name: Install Syft
         continue-on-error: true
