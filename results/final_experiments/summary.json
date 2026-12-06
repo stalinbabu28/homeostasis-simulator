@@ -1,0 +1,959 @@
+{
+  "version": "homeosim-web-2.1",
+  "study": "HomeoSim Milestone 7A final experiments",
+  "canonicalConfiguration": {
+    "dt": 1,
+    "environment": "temperate",
+    "mode": "cooperative",
+    "topology": "original",
+    "messageDelay": 0,
+    "messageTTL": 30,
+    "memory": true,
+    "messages": true,
+    "coordination": true,
+    "capacity": 1,
+    "allocationStrategy": "greedy"
+  },
+  "runCounts": {
+    "A": 7,
+    "B": 20,
+    "C": 24,
+    "D": 98,
+    "E": 4,
+    "F": 1
+  },
+  "stlStressSearch": {
+    "runs": 98,
+    "violatingRuns": 14,
+    "unknownPropertyEvaluations": 184
+  },
+  "keyFindings": {
+    "topology": "Compare per-variable outputs; edge count alone does not guarantee changed decisions. In current policies, original/ring/full retain the same interpreted paths; extra delivered messages may add overhead while being ignored.",
+    "allocation": "Optimal minimizes the stated quadratic objective per identical allocation instance; own-run objective sums and physiological IAE need not move together.",
+    "stl": "At least one valid stress configuration produced a negative robustness violation; see exact schedules and trajectories in violations.",
+    "epistemic": "Information class size falls only when fresh delivered content distinguishes worlds; this is separate from physiological performance.",
+    "integrated": {
+      "meanIAE": 109.26169972632256,
+      "bindingDecisions": 58,
+      "optimalityGap": 0,
+      "stl": [
+        {
+          "id": "oxygen_safety",
+          "status": "satisfied",
+          "robustness": 2.6913337365552366
+        },
+        {
+          "id": "temperature_safety",
+          "status": "satisfied",
+          "robustness": 0.7871895149989214
+        },
+        {
+          "id": "heart_rate_safety",
+          "status": "satisfied",
+          "robustness": 27
+        },
+        {
+          "id": "temperature_recovery",
+          "status": "satisfied",
+          "robustness": 0.19778784336030242
+        },
+        {
+          "id": "oxygen_recovery",
+          "status": "satisfied",
+          "robustness": 2.081888345602593
+        },
+        {
+          "id": "temperature_until_recovery",
+          "status": "satisfied",
+          "robustness": 0.19778784336030242
+        }
+      ]
+    }
+  },
+  "regression": {
+    "checks": [
+      {
+        "baseline": "Milestone 3",
+        "scenario": "neutral_baseline",
+        "condition": "original",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "neutral_baseline",
+        "condition": "no_communication",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "neutral_baseline",
+        "condition": "bidirectional_ring",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "neutral_baseline",
+        "condition": "fully_connected",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "exercise",
+        "condition": "original",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "exercise",
+        "condition": "no_communication",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "exercise",
+        "condition": "bidirectional_ring",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "exercise",
+        "condition": "fully_connected",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "heat",
+        "condition": "original",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "heat",
+        "condition": "no_communication",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "heat",
+        "condition": "bidirectional_ring",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "heat",
+        "condition": "fully_connected",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "exercise_heat",
+        "condition": "original",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "exercise_heat",
+        "condition": "no_communication",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "exercise_heat",
+        "condition": "bidirectional_ring",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 3",
+        "scenario": "exercise_heat",
+        "condition": "fully_connected",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactCommunicationCounts": true,
+        "exactFinalState": true
+      },
+      {
+        "baseline": "Milestone 5",
+        "scenario": "neutral_baseline",
+        "condition": "canonical v2.1 cooperative baseline",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactSTL": true
+      },
+      {
+        "baseline": "Milestone 5",
+        "scenario": "exercise",
+        "condition": "canonical v2.1 cooperative baseline",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactSTL": true
+      },
+      {
+        "baseline": "Milestone 5",
+        "scenario": "heat",
+        "condition": "canonical v2.1 cooperative baseline",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactSTL": true
+      },
+      {
+        "baseline": "Milestone 5",
+        "scenario": "exercise_heat",
+        "condition": "canonical v2.1 cooperative baseline",
+        "exactMeanIAE": true,
+        "exactPerVariableMetrics": true,
+        "exactSTL": true
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "neutral_baseline",
+        "capacity": 1,
+        "condition": "greedy",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "neutral_baseline",
+        "capacity": 1,
+        "condition": "optimal",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "neutral_baseline",
+        "capacity": 0.5,
+        "condition": "greedy",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "neutral_baseline",
+        "capacity": 0.5,
+        "condition": "optimal",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "neutral_baseline",
+        "capacity": 0.3,
+        "condition": "greedy",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "neutral_baseline",
+        "capacity": 0.3,
+        "condition": "optimal",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "exercise",
+        "capacity": 1,
+        "condition": "greedy",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "exercise",
+        "capacity": 1,
+        "condition": "optimal",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "exercise",
+        "capacity": 0.5,
+        "condition": "greedy",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "exercise",
+        "capacity": 0.5,
+        "condition": "optimal",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "exercise",
+        "capacity": 0.3,
+        "condition": "greedy",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "exercise",
+        "capacity": 0.3,
+        "condition": "optimal",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "heat",
+        "capacity": 1,
+        "condition": "greedy",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "heat",
+        "capacity": 1,
+        "condition": "optimal",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "heat",
+        "capacity": 0.5,
+        "condition": "greedy",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "heat",
+        "capacity": 0.5,
+        "condition": "optimal",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "heat",
+        "capacity": 0.3,
+        "condition": "greedy",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "heat",
+        "capacity": 0.3,
+        "condition": "optimal",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "exercise_heat",
+        "capacity": 1,
+        "condition": "greedy",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "exercise_heat",
+        "capacity": 1,
+        "condition": "optimal",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "exercise_heat",
+        "capacity": 0.5,
+        "condition": "greedy",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "exercise_heat",
+        "capacity": 0.5,
+        "condition": "optimal",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "exercise_heat",
+        "capacity": 0.3,
+        "condition": "greedy",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      },
+      {
+        "baseline": "Milestone 4",
+        "scenario": "exercise_heat",
+        "capacity": 0.3,
+        "condition": "optimal",
+        "exactMeanIAE": true,
+        "exactAllocationMetrics": true,
+        "exactPerVariableMetrics": true,
+        "previousStudyRecordedSTL": false
+      }
+    ],
+    "m6SavedJsonIntegrity": {
+      "standardJsonParseValid": false,
+      "detectedTrailingLiteral": true,
+      "decodedSemanticStudyMatchesCurrent": true,
+      "source": "Existing Milestone 6 output was read in memory only; it was not modified."
+    },
+    "previousM3M5ChecksPassed": true,
+    "previousM4ChecksPassed": true
+  },
+  "comparisonRows": [
+    {
+      "experiment": "A",
+      "condition": "Neutral baseline",
+      "meanIAE": 0,
+      "stlSatisfied": 3,
+      "stlViolated": 0,
+      "stlUnknown": 3
+    },
+    {
+      "experiment": "A",
+      "condition": "Exercise",
+      "meanIAE": 81.1997984500566,
+      "stlSatisfied": 6,
+      "stlViolated": 0,
+      "stlUnknown": 0
+    },
+    {
+      "experiment": "A",
+      "condition": "Heat exposure",
+      "meanIAE": 22.002683575883182,
+      "stlSatisfied": 5,
+      "stlViolated": 0,
+      "stlUnknown": 1
+    },
+    {
+      "experiment": "A",
+      "condition": "Low-oxygen environment",
+      "meanIAE": 34.571890353173764,
+      "stlSatisfied": 4,
+      "stlViolated": 0,
+      "stlUnknown": 2
+    },
+    {
+      "experiment": "A",
+      "condition": "Combined exercise and heat",
+      "meanIAE": 111.79043434491854,
+      "stlSatisfied": 6,
+      "stlViolated": 0,
+      "stlUnknown": 0
+    },
+    {
+      "experiment": "A",
+      "condition": "Dehydration / fluid loss",
+      "meanIAE": 25.02155431527494,
+      "stlSatisfied": 5,
+      "stlViolated": 0,
+      "stlUnknown": 1
+    },
+    {
+      "experiment": "A",
+      "condition": "Glucose disturbance",
+      "meanIAE": 15.197259760147427,
+      "stlSatisfied": 3,
+      "stlViolated": 0,
+      "stlUnknown": 3
+    },
+    {
+      "experiment": "B",
+      "condition": "Neutral baseline / original",
+      "meanIAE": 0,
+      "messagesSent": 540,
+      "messagesDelivered": 540,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Neutral baseline / no_communication",
+      "meanIAE": 0,
+      "messagesSent": 0,
+      "messagesDelivered": 0,
+      "meanLatencySeconds": null
+    },
+    {
+      "experiment": "B",
+      "condition": "Neutral baseline / bidirectional_ring",
+      "meanIAE": 0,
+      "messagesSent": 1800,
+      "messagesDelivered": 1800,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Neutral baseline / fully_connected",
+      "meanIAE": 0,
+      "messagesSent": 3600,
+      "messagesDelivered": 3600,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Exercise / original",
+      "meanIAE": 81.19929627968278,
+      "messagesSent": 540,
+      "messagesDelivered": 540,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Exercise / no_communication",
+      "meanIAE": 72.9430381350719,
+      "messagesSent": 0,
+      "messagesDelivered": 0,
+      "meanLatencySeconds": null
+    },
+    {
+      "experiment": "B",
+      "condition": "Exercise / bidirectional_ring",
+      "meanIAE": 81.19929627968278,
+      "messagesSent": 1800,
+      "messagesDelivered": 1800,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Exercise / fully_connected",
+      "meanIAE": 81.19929627968278,
+      "messagesSent": 3600,
+      "messagesDelivered": 3600,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Heat exposure / original",
+      "meanIAE": 21.996911535048095,
+      "messagesSent": 540,
+      "messagesDelivered": 540,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Heat exposure / no_communication",
+      "meanIAE": 19.893697770512485,
+      "messagesSent": 0,
+      "messagesDelivered": 0,
+      "meanLatencySeconds": null
+    },
+    {
+      "experiment": "B",
+      "condition": "Heat exposure / bidirectional_ring",
+      "meanIAE": 21.996911535048095,
+      "messagesSent": 1800,
+      "messagesDelivered": 1800,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Heat exposure / fully_connected",
+      "meanIAE": 21.996911535048095,
+      "messagesSent": 3600,
+      "messagesDelivered": 3600,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Low-oxygen environment / original",
+      "meanIAE": 34.57142433373589,
+      "messagesSent": 540,
+      "messagesDelivered": 540,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Low-oxygen environment / no_communication",
+      "meanIAE": 26.27018411541709,
+      "messagesSent": 0,
+      "messagesDelivered": 0,
+      "meanLatencySeconds": null
+    },
+    {
+      "experiment": "B",
+      "condition": "Low-oxygen environment / bidirectional_ring",
+      "meanIAE": 34.57142433373589,
+      "messagesSent": 1800,
+      "messagesDelivered": 1800,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Low-oxygen environment / fully_connected",
+      "meanIAE": 34.57142433373589,
+      "messagesSent": 3600,
+      "messagesDelivered": 3600,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Combined exercise and heat / original",
+      "meanIAE": 111.76436391717628,
+      "messagesSent": 540,
+      "messagesDelivered": 540,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Combined exercise and heat / no_communication",
+      "meanIAE": 105.35861590436281,
+      "messagesSent": 0,
+      "messagesDelivered": 0,
+      "meanLatencySeconds": null
+    },
+    {
+      "experiment": "B",
+      "condition": "Combined exercise and heat / bidirectional_ring",
+      "meanIAE": 111.76436391717628,
+      "messagesSent": 1800,
+      "messagesDelivered": 1800,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "B",
+      "condition": "Combined exercise and heat / fully_connected",
+      "meanIAE": 111.76436391717628,
+      "messagesSent": 3600,
+      "messagesDelivered": 3600,
+      "meanLatencySeconds": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Neutral baseline / K=1 / greedy",
+      "meanIAE": 0,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Neutral baseline / K=1 / optimal",
+      "meanIAE": 0,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Neutral baseline / K=0.5 / greedy",
+      "meanIAE": 0,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Neutral baseline / K=0.5 / optimal",
+      "meanIAE": 0,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Neutral baseline / K=0.3 / greedy",
+      "meanIAE": 0,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Neutral baseline / K=0.3 / optimal",
+      "meanIAE": 0,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Exercise / K=1 / greedy",
+      "meanIAE": 81.1997984500566,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Exercise / K=1 / optimal",
+      "meanIAE": 81.1997984500566,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Exercise / K=0.5 / greedy",
+      "meanIAE": 81.1997984500566,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Exercise / K=0.5 / optimal",
+      "meanIAE": 81.1997984500566,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Exercise / K=0.3 / greedy",
+      "meanIAE": 79.90277922368176,
+      "greedyObjectiveSameInstances": 0.11692704598688734,
+      "optimalObjectiveSameInstances": 0.06454457387014637,
+      "optimalityGap": 0.05238247211674096,
+      "bindingDecisions": 35,
+      "unmet": 1.2600392550609096
+    },
+    {
+      "experiment": "C",
+      "condition": "Exercise / K=0.3 / optimal",
+      "meanIAE": 80.63463143633545,
+      "greedyObjectiveSameInstances": 0.14100550964881114,
+      "optimalObjectiveSameInstances": 0.07830055992138214,
+      "optimalityGap": 0,
+      "bindingDecisions": 36,
+      "unmet": 1.3875478250421829
+    },
+    {
+      "experiment": "C",
+      "condition": "Heat exposure / K=1 / greedy",
+      "meanIAE": 22.002683575883182,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Heat exposure / K=1 / optimal",
+      "meanIAE": 22.002683575883182,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Heat exposure / K=0.5 / greedy",
+      "meanIAE": 22.002683575883182,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Heat exposure / K=0.5 / optimal",
+      "meanIAE": 22.002683575883182,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Heat exposure / K=0.3 / greedy",
+      "meanIAE": 24.266353903370216,
+      "greedyObjectiveSameInstances": 0.529521985403081,
+      "optimalObjectiveSameInstances": 0.48597397373189133,
+      "optimalityGap": 0.04354801167118967,
+      "bindingDecisions": 47,
+      "unmet": 3.9518521181101725
+    },
+    {
+      "experiment": "C",
+      "condition": "Heat exposure / K=0.3 / optimal",
+      "meanIAE": 23.924570371271148,
+      "greedyObjectiveSameInstances": 0.48593799353088124,
+      "optimalObjectiveSameInstances": 0.4526434238794517,
+      "optimalityGap": 0,
+      "bindingDecisions": 46,
+      "unmet": 3.7783556680650094
+    },
+    {
+      "experiment": "C",
+      "condition": "Combined exercise and heat / K=1 / greedy",
+      "meanIAE": 111.79043434491854,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Combined exercise and heat / K=1 / optimal",
+      "meanIAE": 111.79043434491854,
+      "greedyObjectiveSameInstances": 0,
+      "optimalObjectiveSameInstances": 0,
+      "optimalityGap": 0,
+      "bindingDecisions": 0,
+      "unmet": 0
+    },
+    {
+      "experiment": "C",
+      "condition": "Combined exercise and heat / K=0.5 / greedy",
+      "meanIAE": 108.76939313905572,
+      "greedyObjectiveSameInstances": 5.337115026949022,
+      "optimalObjectiveSameInstances": 5.2062493900080975,
+      "optimalityGap": 0.1308656369409258,
+      "bindingDecisions": 59,
+      "unmet": 12.231616513948767
+    },
+    {
+      "experiment": "C",
+      "condition": "Combined exercise and heat / K=0.5 / optimal",
+      "meanIAE": 109.26169972632256,
+      "greedyObjectiveSameInstances": 5.726889457673445,
+      "optimalObjectiveSameInstances": 5.610796417249207,
+      "optimalityGap": 0,
+      "bindingDecisions": 58,
+      "unmet": 12.544409951360523
+    },
+    {
+      "experiment": "C",
+      "condition": "Combined exercise and heat / K=0.3 / greedy",
+      "meanIAE": 114.03501407988166,
+      "greedyObjectiveSameInstances": 47.341863656674725,
+      "optimalObjectiveSameInstances": 47.31741448672406,
+      "optimalityGap": 0.024449169950671187,
+      "bindingDecisions": 95,
+      "unmet": 34.28409864641096
+    },
+    {
+      "experiment": "C",
+      "condition": "Combined exercise and heat / K=0.3 / optimal",
+      "meanIAE": 114.17717872718173,
+      "greedyObjectiveSameInstances": 47.89931549538065,
+      "optimalObjectiveSameInstances": 47.875763416205466,
+      "optimalityGap": 0,
+      "bindingDecisions": 95,
+      "unmet": 34.4356049974051
+    }
+  ]
+}

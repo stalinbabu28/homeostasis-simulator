@@ -1,0 +1,34 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What the results say about coordination under partial information}
+\begin{itemize}
+\item \textbf{Acting alone is not safe, it just looks safe locally.} \mode{Independent} meets every per-organ specification by requesting more blood than exists. It violates the shared budget for most of the exercise and relies on the body's physical fallback. A coupled constraint must be coordinated; local rules cannot see it.
+\item \textbf{Estimation, not distribution, is the bottleneck.} Hub-based ADMM reproduces the centralised allocation with a relative gap of 0.0025 (H2), but no agent observes the budget, and allocating on an estimate either overcommits or, with a margin, under-supplies. Graph connectivity decides whether the hub can estimate the budget at all (H1).
+\item \textbf{Safety specifications conflict.} Every way of honouring the budget moves the shortfall to another specification (H1b, H2, H3). STL robustness makes this trade-off explicit and comparable instead of hiding it in a single score.
+\item \textbf{Planning ahead helps the slow variables.} The predictive modes win on temperature and recovery, because they act on the budget before heat accumulates, and pay with brief muscle-oxygen shortfalls at onset (H3).
+\item \textbf{Knowing has a price, and asking reduces it.} A guard that requires knowledge before a risky action costs temperature; a targeted query recovers most of that cost at 59.6 queries per run (H4).
+\end{itemize}
+
+\subsection{Threats to validity}
+\begin{itemize}
+\item \textbf{Internal.} Confidence intervals use 10 seeds (5 for some predictive cells); conclusions about small differences, for example between \mode{Predictive} and \mode{Knowledge-aware}, are limited. The MPC solve time is wall-clock and non-deterministic, but every reported physiological result is deterministic given the seed.
+\item \textbf{Construct.} Knowledge is confidence-based, not exact S5 knowledge; interval coverage (0.685--0.860) is below the nominal level for $z = 2$. Factivity held in the study but is not guaranteed by construction.
+\item \textbf{External.} One body, one main scenario shortened to one hour, and a reduced-order model. The sensitivity analysis perturbs plant and agent models together and therefore does not test plant--model mismatch.
+\item \textbf{Solver caps.} 2896 ADMM calls reached the iteration cap (in 260 runs; a feasibility repair keeps the total within the estimated budget), and 6742 of 302760 MPC decisions ended at the QP iteration cap (the capped iterate is used).
+\end{itemize}
+
+\subsection{Limitations}
+\begin{itemize}
+\item Educational model: every threshold, gain and parameter is an assumption for teaching purposes or a simplified literature value; no clinical claim is made. Parameters labelled ``assumption'' have no literature source; H5 probes five of them, one at a time.
+\item Glucose, insulin and haemoglobin dynamics are inherited from the earlier model and not re-grounded.
+\item Heart rate exceeds the reserve-based prediction during exercise because the cardiac-support, heat and dehydration terms stack on top of it (Table~\ref{tab:validation}).
+\item Dehydration barely raises core temperature: no mechanism reduces sweating or skin flow with dehydration.
+\item The onset windows of S1 and S3 violation arise from mismatched time constants: heart rate lags with 60\,s while oxygen uptake rises with 35\,s.
+\item The respiratory agent's oxygen-content estimate is biased low by haemoconcentration, because it uses the nominal haemoglobin.
+\item ADMM is hub-based (server--worker) with the cardiovascular agent as hub, not peer-to-peer. ADMM iterations run synchronously without message delay.
+\item The MPC uses a linearised model and a 60\,s horizon, far shorter than the thermal time scale; the temperature constraint became active only under the $E_{\max}\times0.75$ perturbation (5708 decisions).
+\item A single epistemic guard (nervous skin-flow request against muscle safety).
+\item The nervous agent's autonomic action has no physiological effect (an inert slot).
+\item Communication delays, packet loss and organ impairment were not studied in the final phase (Section~\ref{sec:deviations}).
+\item The predictive modes are available in the application only for the main scenario, as saved runs.
+\end{itemize}

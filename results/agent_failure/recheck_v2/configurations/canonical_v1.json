@@ -1,0 +1,101 @@
+{
+  "version": "homeosim-web-2.1",
+  "durationSeconds": 900,
+  "baseline": {
+    "mode": "cooperative",
+    "dt": 1,
+    "environment": "temperate",
+    "scenario": "baseline",
+    "memory": true,
+    "messages": true,
+    "coordination": true,
+    "assistance": true,
+    "fatigue": true,
+    "topology": "original",
+    "messageDelay": 0,
+    "messageTTL": 30,
+    "allocationStrategy": "greedy",
+    "capacity": 1,
+    "record": true,
+    "recordEvery": 1
+  },
+  "neutralRegression": {
+    "disabledAgent": null,
+    "schedule": []
+  },
+  "matchedScenarios": [
+    {
+      "id": "respiratory_low_oxygen_fault",
+      "disabledAgent": "respiratory",
+      "label": "Low oxygen fault",
+      "schedule": [
+        {
+          "type": "oxygen_fault",
+          "start": 60,
+          "end": 360,
+          "magnitude": 0.6
+        }
+      ],
+      "focus": "spo2",
+      "iaeVariable": "paO2"
+    },
+    {
+      "id": "cardiovascular_exercise",
+      "disabledAgent": "cardiovascular",
+      "label": "Exercise",
+      "schedule": [
+        {
+          "type": "exercise",
+          "start": 60,
+          "end": 360,
+          "magnitude": 0.7
+        }
+      ],
+      "focus": "perfusion"
+    },
+    {
+      "id": "metabolic_glucose_drain",
+      "disabledAgent": "metabolic",
+      "label": "Glucose drain",
+      "schedule": [
+        {
+          "type": "glucose_drain",
+          "start": 60,
+          "end": 360,
+          "magnitude": 1
+        }
+      ],
+      "focus": "glucose"
+    },
+    {
+      "id": "renal_fluid_loss",
+      "disabledAgent": "renal",
+      "label": "Fluid loss",
+      "schedule": [
+        {
+          "type": "fluid_loss",
+          "start": 60,
+          "end": 360,
+          "magnitude": 0.8
+        }
+      ],
+      "focus": "hydration"
+    },
+    {
+      "id": "nervous_heat",
+      "disabledAgent": "nervous",
+      "label": "Heat exposure",
+      "schedule": [
+        {
+          "type": "heat",
+          "start": 60,
+          "end": 360,
+          "magnitude": 0.8
+        }
+      ],
+      "focus": "temperature"
+    }
+  ],
+  "disturbanceSemantics": "Scheduled events use existing half-open [start,end) semantics.",
+  "failureSemantics": "One controller disabled from simulation start; it neither observes, decides, sends nor receives; underlying physiology is unchanged."
+}

@@ -1,0 +1,11 @@
+\section{Conclusion and future work}\label{sec:conclusion}
+We modelled homeostasis during exercise in the heat as a multi-agent problem in which five organ agents with partial, noisy information share one coupled resource, the blood the heart can supply. Safety was specified in signal temporal logic, and six modes of coordination were compared in a controlled study. Coordination is necessary: organs acting alone violate the shared budget for most of the exercise. Distributing the allocation with hub-based ADMM is nearly free, while not knowing the budget is costly. Planning ahead with safety constraints gives the lowest core temperature and the only thermal recovery, at the price of brief muscle-oxygen shortfalls. Requiring knowledge before a risky action is factive and costly, and asking for information recovers most of the cost. These conclusions are robust to four of five perturbed assumptions and sensitive to the maximal muscle oxygen extraction, whose assumed value is conservative relative to published measurements.
+
+\paragraph{Future work.}
+\begin{itemize}
+\item Ground $E_{\max}$ and the remaining assumptions in sources, and add dehydration effects on sweating and skin flow.
+\item Study communication delays, packet loss and organ impairment, as planned in the proposal.
+\item Replace the hub with a peer-to-peer allocation method and compare message cost.
+\item Calibrate the uncertainty intervals so that coverage reaches its nominal level, and extend the guard to other risky actions.
+\item Lengthen the MPC horizon or add a thermal reduced model so that the temperature constraint can act in time.
+\end{itemize}

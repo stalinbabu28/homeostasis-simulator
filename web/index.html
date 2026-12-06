@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A multi-agent model of how five organ systems share a limited blood flow during exercise in the heat.">
+  <title>Homeostasis Simulator</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23167447'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#/simulate" aria-label="Homeostasis Simulator: simulate"><span class="brand-mark" aria-hidden="true">H</span><span class="brand-name">Homeostasis<span>Simulator</span></span></a>
+    <div id="nav">
+      <div class="nav-label">Main</div>
+      <nav aria-label="Main">
+        <a href="#/simulate">Simulate</a>
+        <a href="#/compare">Compare</a>
+        <a href="#/about">About</a>
+      </nav>
+      <div class="nav-label">Under the hood</div>
+      <nav aria-label="Under the hood">
+        <a href="#/safety">Safety rules</a>
+        <a href="#/estimation">Sharing readings</a>
+        <a href="#/negotiation">Splitting the blood</a>
+        <a href="#/planning">Planning ahead</a>
+        <a href="#/knowledge">What organs know</a>
+        <a href="#/results">Study results</a>
+        <a href="#/model">The maths</a>
+        <a href="#/glossary">Glossary</a>
+      </nav>
+    </div>
+    <p class="sidebar-note">Educational model. Parameters and thresholds are model assumptions or simplified literature values, not clinical values.</p>
+  </aside>
+  <div class="main-shell">
+    <main id="page" tabindex="-1"></main>
+    <footer>Homeostasis Simulator · educational multi-agent model · no clinical claims</footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

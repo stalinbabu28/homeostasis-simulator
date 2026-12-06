@@ -1,0 +1,102 @@
+% GENERATED from web/v3/core/contract.js and web/v3/core/param_meta.js -- do not edit by hand.
+\section{Full parameter table}\label{app:params}
+{\sloppy Values are read from the model code (\texttt{web/v3/core/contract.js}); class and source from \texttt{web/v3/core/param\_meta.js}, transcribed from the model contract (\S2.10, \S2.5a, \S2.7, \S9). Class counts: literature-sourced 30, assumption 41, inherited 4, design threshold 7. A sourced value is used in a reduced-order model and is therefore still not validated. Sensor noise standard deviations (assumptions): paO2 1, co2 0.5, heartRate 1, glucose 2, lactate 0.1, temperature 0.05, hydration 0.005, qMuscle 0.05, qSkin 0.03, qKidney 0.03. Process noise: water deficit 0.005\,L/$\sqrt{\mathrm s}$, temperature 0.001\,\textdegree{}C/$\sqrt{\mathrm s}$.\par}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright}p{3.0cm}>{\raggedright}p{2.4cm}>{\raggedright}p{2.0cm}>{\raggedright}p{2.0cm}>{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+Parameter & Value & Unit & Class & Source / note\\
+\midrule\endhead
+\multicolumn{5}{l}{\textbf{Body and timing}}\\
+age & 22 & y & Assumption & scenario definition: untrained adult\\
+body mass & 70 & kg & Assumption & scenario definition\\
+allocation period & 5 & s & Assumption & controller design choice\\
+message period & 5 & s & Assumption & controller design choice\\
+\multicolumn{5}{l}{\textbf{Heart rate and stroke volume}}\\
+HR\_rest & 72 & bpm & Inherited & resting value carried over from the earlier model\\
+HR\_max & 192.6 & bpm & Literature-sourced & Tanaka, Monahan \& Seals 2001; 208 $-$ 0.7$\cdot$age\\
+k\_T & 8 & bpm/\allowbreak{}\textdegree{}C & Literature-sourced & Mostardi et al. 1974; low end of 8--15\\
+k\_W & 3 & bpm per 1 \% body-mass loss & Literature-sourced & Montain \& Coyle 1992; Dehydration and cardiovascular drift review (PMC2838466); low end of 3--5\\
+k\_c & 18 & bpm per unit cardiac support & Assumption & $\approx$ 12 \% of HR at E = 0.62\\
+$\tau$\_HR & 60 & s & Literature-sourced & Hunt et al. 2015; $\approx$ 58 s reported\\
+SV0 & 70 & mL & Assumption & approximate textbook resting value\\
+$\alpha$ & 2 & -- & Assumption & --\\
+SV exercise rise & 0.35 & -- & Literature-sourced & Zhou et al. 2001; Vella \& Robergs 2005; +$\approx$ 35 \% in untrained subjects\\
+SV plateau intensity & 0.45 & fraction of VO2 reserve & Literature-sourced & Zhou et al. 2001; Vella \& Robergs 2005; plateau near 40--45 \% VO2max\\
+a\_sv & 0.2 & per unit cardiac support & Assumption & --\\
+SV\_min & 20 & mL & Assumption & numerical guardrail\\
+SV\_max & 140 & mL & Assumption & numerical guardrail\\
+CO0 & 5.04 & L/\allowbreak{}min & Assumption & display reference = 72 bpm $\times$ 70 mL\\
+\multicolumn{5}{l}{\textbf{Oxygen uptake and muscle oxygen}}\\
+VO2\_rest & 0.25 & L/\allowbreak{}min & Literature-sourced & IntechOpen review (doi:10.5772/intechopen.103908)\\
+VO2\_max & 3 & L/\allowbreak{}min & Literature-sourced & IntechOpen review (doi:10.5772/intechopen.103908); low end of 3.0--3.5\\
+muscle share & 0.85 & -- & Assumption & share of the exercise VO2 increment taken by muscle\\
+VO2\_base & 50 & mL O2/\allowbreak{}min & Assumption & resting muscle VO2\\
+k\_ex & 2338 & mL O2/\allowbreak{}min per unit E & Assumption & derived: muscle share$\cdot$1000$\cdot$(VO2\_max $-$ VO2\_rest)\\
+$\tau$\_on & 35 & s & Literature-sourced & VO2 kinetics in moderate exercise (PMC2290368); 35 $\pm$ 14 s\\
+$\tau$\_off & 50 & s & Literature-sourced & VO2 kinetics in moderate exercise (PMC2290368); 50 $\pm$ 13 s\\
+Hb0 & 14 & g/\allowbreak{}dL & Assumption & typical adult value, known to agents\\
+E\_max & 0.75 & -- & Assumption & approximate textbook upper value of muscle O2 extraction\\
+\multicolumn{5}{l}{\textbf{Blood flows and the shared budget}}\\
+Q\_brain & 0.75 & L/\allowbreak{}min & Literature-sourced & Guyton \& Hall, Textbook of Medical Physiology\\
+coronary share & 0.05 & fraction of CO & Literature-sourced & Guyton \& Hall, Textbook of Medical Physiology\\
+Q\_spl,0 & 1.25 & L/\allowbreak{}min & Literature-sourced & Guyton \& Hall, Textbook of Medical Physiology\\
+splanchnic reduction & 0.6 & per unit E\_eff & Literature-sourced & "Age alters regional distribution of blood flow during moderate-intensity exercise", J Appl Physiol; splanchnic $-$33 to $-$45 \% at 60 \% VO2peak\\
+Q\_residual (nominal) & 0.25 & L/\allowbreak{}min & Literature-sourced & Guyton \& Hall, Textbook of Medical Physiology; residual form B $-$ $\Sigma$Q is an assumption\\
+$\tau$\_Q & 10 & s & Assumption & --\\
+q\_min (muscle, skin, kidney) & muscle 0.3 $\cdot$ skin 0.1 $\cdot$ kidney 0.3 & L/\allowbreak{}min & Assumption & physical floors\\
+q\_max (muscle, skin, kidney) & muscle 20 $\cdot$ skin 4 $\cdot$ kidney 1.5 & L/\allowbreak{}min & Assumption & request bounds, not targets\\
+resting flows (muscle, skin, kidney) & muscle 1 $\cdot$ skin 0.4 $\cdot$ kidney 1.1 & L/\allowbreak{}min & Assumption & approximate textbook resting values\\
+Q\_k,min & 0.6 & L/\allowbreak{}min & Design threshold & "Age alters regional distribution of blood flow during moderate-intensity exercise", J Appl Physiol; S3 threshold; context: renal flow falls 20--25 \% in exercise\\
+\multicolumn{5}{l}{\textbf{Heat balance}}\\
+energy equivalent of O2 & 20900 & J per L O2 & Literature-sourced & Energy equivalent of oxygen (doi:10.26402/jpp.2023.5.03)\\
+GE & 0.2 & -- & Literature-sourced & Moseley \& Jeukendrup 2001; range 17--25 \%\\
+M\_rest & 87.08 & W & Literature-sourced & IntechOpen review (doi:10.5772/intechopen.103908); Energy equivalent of oxygen (doi:10.26402/jpp.2023.5.03); derived: VO2\_rest$\cdot$energy equivalent/60\\
+C\_body & 245000 & J/\allowbreak{}K & Assumption & 70 kg $\times$ $\approx$ 3.5 kJ/(kg$\cdot$K)\\
+latent heat & 2426 & J/\allowbreak{}g & Literature-sourced & Belval, Jay et al. 2018; standard value used with the sweat equation\\
+eff (dry) & 0.9 & -- & Literature-sourced & Belval, Jay et al. 2018; $\approx$ 90 \% evaporated in dry air\\
+eff (humid) & 0.5 & -- & Literature-sourced & Belval, Jay et al. 2018; $\approx$ 50 \% evaporated in humid air\\
+eff slope & 0.8 & per unit RH & Assumption & linear form between the endpoints\\
+eff reference RH & 0.2 & -- & Assumption & linear form between the endpoints\\
+k\_skin & 14.51 & W/\allowbreak{}((L/\allowbreak{}min)$\cdot$K) & Assumption & derived from the resting heat balance at 22 \textdegree{}C\\
+Q\_skin,sat & 1.5 & L/\allowbreak{}min & Assumption & --\\
+sweat\_max & 0.025 & L/\allowbreak{}min & Literature-sourced & Institute of Medicine 1993 (citing Wenger 1988); 1.5 L/h unacclimatised\\
+\multicolumn{5}{l}{\textbf{Fluids and blood volume}}\\
+BV0 & 5 & L & Assumption & typical adult blood volume\\
+plasma fraction & 0.1 & -- & Literature-sourced & Nose et al. (via sweat/plasma review literature; details to verify); citation details to verify\\
+u0 & 0.001 & L/\allowbreak{}min & Assumption & basal urine\\
+Q\_k0 & 1.1 & L/\allowbreak{}min & Assumption & resting kidney flow\\
+drink0 & 0.001 & L/\allowbreak{}min & Assumption & basal intake = u0\\
+k\_drink & 0.02 & L/\allowbreak{}min per unit & Assumption & --\\
+k\_loss & 0.02 & L/\allowbreak{}min per unit & Assumption & --\\
+\multicolumn{5}{l}{\textbf{Respiration}}\\
+FiO2 & 0.21 & -- & Literature-sourced & West, Respiratory Physiology: The Essentials; Guyton \& Hall, Textbook of Medical Physiology\\
+P\_atm & 760 & mmHg & Literature-sourced & West, Respiratory Physiology: The Essentials; Guyton \& Hall, Textbook of Medical Physiology\\
+P\_H2O & 47 & mmHg & Literature-sourced & West, Respiratory Physiology: The Essentials; Guyton \& Hall, Textbook of Medical Physiology\\
+RER\_rest & 0.8 & -- & Literature-sourced & West, Respiratory Physiology: The Essentials\\
+RER slope & 0.2 & per unit E & Assumption & linear rise\\
+alveolar ventilation constant & 0.863 & mmHg$\cdot$(L/\allowbreak{}min)/\allowbreak{}(mL/\allowbreak{}min) & Literature-sourced & West, Respiratory Physiology: The Essentials\\
+PaCO2 at rest & 40 & mmHg & Inherited & West, Respiratory Physiology: The Essentials; resting value kept for continuity\\
+PaO2 at rest & 95 & mmHg & Inherited & West, Respiratory Physiology: The Essentials; resting value kept for continuity\\
+VA\_rest & 4.315 & L/\allowbreak{}min & Literature-sourced & West, Respiratory Physiology: The Essentials; textbook $\approx$ 4.3; set so resting PaCO2 = 40 exactly\\
+VA\_max & 80 & L/\allowbreak{}min & Assumption & untrained maximal ventilation\\
+AaG\_rest & 4.73 & mmHg & Literature-sourced & West, Respiratory Physiology: The Essentials; textbook $\approx$ 5; set so resting PaO2 = 95 exactly\\
+AaG rise & 7.5 & mmHg per unit E & Assumption & textbook range 10--15 at heavy exercise; exact rise assumed\\
+AaG per unit oxygen fault & 28.57 & mmHg & Inherited & matches the earlier model's steady PaO2 drop\\
+$\tau$\_CO2 & 90 & s & Assumption & stands for the body CO2 stores\\
+$\tau$\_O2 & 10 & s & Assumption & --\\
+VD/VT at rest & 0.3 & -- & Assumption & display and validation only\\
+VD/VT in exercise & 0.2 & -- & Assumption & display and validation only\\
+VD/VT plateau intensity & 0.5 & -- & Assumption & display and validation only\\
+VT at rest & 0.5 & L & Assumption & respiratory-rate display only\\
+VT slope & 2 & L per unit ventilation action & Assumption & respiratory-rate display only\\
+\multicolumn{5}{l}{\textbf{Safety specifications}}\\
+T\_max & 39 & \textdegree{}C & Design threshold & S2 threshold carried over from the earlier model\\
+Q\_k,min & 0.6 & L/\allowbreak{}min & Design threshold & "Age alters regional distribution of blood flow during moderate-intensity exercise", J Appl Physiol; S3 threshold; context: renal flow falls 20--25 \% in exercise\\
+T\_lo & 36.5 & \textdegree{}C & Design threshold & S4 recovery band, lower edge\\
+T\_hi & 37.5 & \textdegree{}C & Design threshold & S4 recovery band, upper edge\\
+recovery window & 600 & s & Design threshold & S4 window after exercise ends\\
+$\varepsilon$ & 0.01 & L/\allowbreak{}min & Design threshold & S5 numerical tolerance, not an allocation margin\\
+\bottomrule
+\end{longtable}}

@@ -1,0 +1,52 @@
+\section{Background and course concepts}\label{sec:background}
+This section fixes notation for the concepts used later. It follows the course lectures~\cite{renganathan2026slides,renganathan2026fm} and standard texts~\cite{mesbahi2010,bullo,boyd2011,lindemann2025,fagin1995}.
+
+\subsection{Graphs, Laplacian and mixing matrices}
+The agents $\mathcal V = \{1,\dots,N\}$ (here $N=5$) communicate over an undirected graph $\mathcal G = (\mathcal V, \mathcal E)$ with neighbour sets $\mathcal N_i$ and degrees $d_i = |\mathcal N_i|$. The graph Laplacian is $L = D - A$, with $A$ the adjacency and $D = \operatorname{diag}(d_i)$ matrices. Its eigenvalues are $0 = \lambda_1 \le \lambda_2 \le \dots \le \lambda_N$, and the algebraic connectivity $\lambda_2(L)$ is positive if and only if $\mathcal G$ is connected~\cite{mesbahi2010}. Consensus uses a symmetric, doubly stochastic mixing matrix $W$. We use Metropolis--Hastings weights~\cite{xiao2005}:
+\begin{equation}
+W_{ij} = \frac{1}{1+\max(d_i,d_j)}\ (j\in\mathcal N_i),\qquad W_{ii} = 1-\sum_{j\in\mathcal N_i} W_{ij}.
+\end{equation}
+The spectral gap $1-\max(|\lambda_2(W)|,|\lambda_N(W)|)$ sets the contraction of disagreement per round: pure consensus $x \leftarrow Wx$ converges to the average at a rate governed by it~\cite{bullo}.
+
+\subsection{Consensus and distributed estimation}
+\emph{Consensus with innovation.} When one agent (a seeder) measures a quantity $z$ that the others need, every agent mixes its neighbours' estimates and the seeder also pulls toward its fresh measurement, $x_i \leftarrow (1-K)\sum_j W_{ij}x_j + K z_i$. For constant $z$ the true value is the fixed point on the seeder's connected component.
+\emph{Dynamic average consensus}~\cite{kia2019} tracks the average of time-varying local signals $\varphi_i(k)$:
+\begin{equation}
+x_i(k+1) = \sum_j W_{ij}x_j(k) + \varphi_i(k+1) - \varphi_i(k),\qquad x_i(0) = \varphi_i(0),
+\end{equation}
+which preserves $\sum_i x_i = \sum_i \varphi_i$ when every message is delivered. Then $N x_i$ estimates the sum $\sum_i \varphi_i$, for example the total blood flow requested by the organs.
+
+\subsection{ADMM in sharing form}
+The sharing problem $\min_x \sum_i f_i(x_i)$ subject to $\sum_i x_i \le b$ is solved by the alternating direction method of multipliers (ADMM)~\cite{boyd2011} in its sharing form: each worker minimises its own cost plus a quadratic penalty, a coordinator updates the average and a scaled dual variable $u$, and the price of the shared resource is $\lambda = \rho u$. Convergence is monitored through primal and dual residuals; the residual sequence is monotone for convex problems~\cite{he2012}. In our setting the coordinator is one of the agents, so the scheme is \emph{server--worker} (hub-based), not peer-to-peer.
+
+\subsection{Model predictive control and distributed MPC}
+MPC solves, at every decision instant, a finite-horizon optimal control problem over a prediction model and applies the first input. In distributed MPC each agent plans its own inputs; agents whose constraints or costs couple them exchange planned trajectories. Two graphs must be distinguished: the \emph{coupling graph} (which agents share a constraint) and the \emph{communication graph} (who can talk to whom)~\cite{renganathan2026slides,lindemann2025}. We solve the resulting quadratic programs (QPs) with an operator-splitting method in the style of OSQP~\cite{stellato2020}.
+
+\subsection{Signal temporal logic}
+STL~\cite{maler2004} expresses requirements over real-valued signals $s(t)$ with predicates $\mu \equiv h(s) \ge 0$, Boolean connectives and timed operators: $\G_{[a,b]}\varphi$ (always), $\F_{[a,b]}\varphi$ (eventually). The quantitative (robustness) semantics~\cite{donze2010} is
+\begin{equation}
+\rho(\mu,s,t) = h(s(t)),\quad \rho(\G_{[a,b]}\varphi,s,t) = \min_{t'\in[t+a,t+b]}\rho(\varphi,s,t'),\quad \rho(\F_{[a,b]}\varphi,s,t) = \max_{t'\in[t+a,t+b]}\rho(\varphi,s,t'),
+\end{equation}
+with $\rho>0$ implying satisfaction and $\rho<0$ violation. \emph{Safety} properties (``always''; something bad never happens) can be violated in finite time and enforced as constraints over a horizon. \emph{Liveness}-type properties (``eventually''; something good happens) need the future and are handled as soft objectives over a finite horizon.
+
+\subsection{Epistemic logic}
+In the Kripke semantics of knowledge~\cite{fagin1995}, agent $i$ cannot distinguish worlds with the same observations. Its information set at a world $w$ is the set of worlds indistinguishable from $w$, and $\K_i\varphi$ holds iff $\varphi$ holds in every world of that set. When indistinguishability is an equivalence relation the logic is S5, and knowledge is \emph{factive}: $\K_i\varphi \Rightarrow \varphi$. Knowledge is thus set containment: the information set lies inside the set of worlds where $\varphi$ holds.
+
+\subsection{Where each concept is used}
+\begin{table}[htbp]
+\centering\small
+\caption{Course concepts, lecture topics and their implementation (paths under \texttt{web/v3/}; the STL monitor is \texttt{web/verification/stl.js}).}\label{tab:concepts}
+\begin{tabularx}{\linewidth}{>{\raggedright}p{3.6cm}>{\raggedright}p{4.2cm}X}
+\toprule
+Concept & Lecture topic & Implementation (module)\\
+\midrule
+Graphs, $L$, $\lambda_2$, Metropolis $W$, spectral gap & Distributed learning \& consensus optimization & \texttt{estimation/graphs.js}\\
+Consensus + innovation; dynamic average consensus & Distributed learning \& consensus optimization & \texttt{estimation/consensus.js}\\
+ADMM, sharing form, server--worker & Alternating direction method of multipliers & \texttt{allocation/admm.js}, \texttt{allocation/centralized.js} (reference)\\
+QP solver (OSQP-style ADMM) & Alternating direction method of multipliers & \texttt{optim/qp.js}\\
+Local MPC, coupling vs.\ communication graph & Distributed control with formal specification constraints & \texttt{control/mpc.js}, \texttt{control/mpc\_agents.js}, \texttt{environment/linearize.js}\\
+STL syntax and robustness & Formal Methods~I & \texttt{simulation/engine.js} (specifications); monitor reused from the earlier code base\\
+Epistemic logic, knowledge as set containment & Formal Methods~II & \texttt{epistemic/knowledge.js}, \texttt{epistemic/guard.js}\\
+\bottomrule
+\end{tabularx}
+\end{table}

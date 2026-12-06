@@ -1,0 +1,19 @@
+\section{Interactive application}\label{sec:app}
+The study answers the research question with tables; the application explains it to a person in a few minutes. It runs in any browser without installation (\texttt{npm --prefix web start}) and delivers the 2D body dashboard of the proposal.
+
+\paragraph{Simulate.} The user picks a situation (five cards, which reproduce the study's scenarios exactly or combine their settings), one of the six modes, and plain settings: exercise duration, intensity, weather and drinking. The three fast modes are computed in the browser in under a second; the two predictive modes take minutes per run and are therefore played back from saved runs of the main scenario with the same controls. A timeline with Start, Pause, Reset and speeds from 1$\times$ to 300$\times$ plays the run on an animated body (Figure~\ref{fig:app-sim}). Line widths show the blood flowing to muscle, skin and kidneys, a bar shows the budget and the organs' total request, and rings and arrows show when organs share readings, negotiate or ask the heart. A narration panel explains events in words, detected by rules over the recorded trajectory, for example ``Kidneys get squeezed: kidney blood flow below the safe 0.6\,L/min'' or ``Nervous system asks the heart for a fresh muscle-oxygen reading''. Traffic lights summarise S1--S5 in words.
+
+\paragraph{Compare.} Two modes run side by side on the same situation with one shared timeline (Figure~\ref{fig:app-cmp}). A verdict is generated from the two runs' metrics only, for example that \mode{Predictive} ``kept the core temperature 1.0\,\degC{} lower and squeezed the kidneys for 32\,s less, but \mode{Cooperating} left the muscles short of oxygen for 6\,s less''. This is the trade-off of H3 for one seed.
+
+\paragraph{Under the hood.} Secondary pages show the estimation, negotiation, planning and knowledge details of the selected run, the study results and the full parameter sheet, each with a plain introduction, a one-sentence takeaway per chart and a glossary.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.92\linewidth]{app_simulate.png}
+\caption{Simulate page, \mode{Cooperating} on the main scenario at 20:30: blood flow on the body, the budget bar, negotiation arrows, narration and status.}\label{fig:app-sim}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.92\linewidth]{app_compare.png}
+\caption{Compare page: \mode{Cooperating} against \mode{Predictive} on the main scenario (seed 1) with the generated verdict.}\label{fig:app-cmp}
+\end{figure}
+
+The application is covered by tests that check, among other things, that the situation cards rebuild the study scenarios exactly, that the narration matches the recorded data (for example, kidney events coincide with the S3 violation intervals), and that no visible text contains internal codes.

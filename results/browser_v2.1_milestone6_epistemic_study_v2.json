@@ -1,0 +1,4805 @@
+{
+  "version": "homeosim-web-2.1",
+  "label": "HomeoSim browser v2.1 / Milestone 6 epistemic study",
+  "experiment": "milestone6-epistemic-analysis-v2",
+  "model": {
+    "worldConstruction": "16 worlds from four binary physiological status propositions; the engine state selects actual status; each agent equivalence class uses only its AGENT_SPECS observation fields and active delivered sender summaries.",
+    "informationRoundingDigits": 6,
+    "messageInterpretation": "urgency is copied but not interpreted as a proposition; delivered sender observations are treated as truthful reports of the sender local observation at send time. The topology comparison is at time 5 with zero delay and the same neutral actual world.",
+    "scenarioMode": "Neutral mode applies zero controls in disturbance examples so changes reflect scheduled inputs, not control actions.",
+    "knowledgeVersusBelief": "Agent urgency variables remain heuristic controller memory, separate from S5 knowledge."
+  },
+  "scenarios": [
+    {
+      "scenario": "baseline",
+      "scenarioLabel": "Neutral baseline",
+      "topology": "original",
+      "configuration": {
+        "mode": "neutral",
+        "dt": 1,
+        "messageDelay": 0,
+        "messageTTL": 30,
+        "environment": "temperate",
+        "scenario": "baseline",
+        "memory": true,
+        "messages": true,
+        "coordination": true,
+        "capacity": 1,
+        "allocationStrategy": "greedy",
+        "topology": "original",
+        "recordEvery": 1,
+        "record": true,
+        "schedule": []
+      },
+      "analysisTimeSeconds": 0,
+      "actualWorldId": "o0-t0-h0-p0",
+      "actualStateObserverView": {
+        "paO2": 95,
+        "co2": 40,
+        "heartRate": 72,
+        "perfusion": 1,
+        "glucose": 92,
+        "hydration": 1,
+        "temperature": 37,
+        "lactate": 1,
+        "hemoglobin": 14,
+        "insulinEffect": 0,
+        "respiratoryRate": 14,
+        "spo2": 96.82249332335252,
+        "oxygenContent": 18.448899747460935,
+        "oxygenDelivery": 1
+      },
+      "label": "Global values are monitor-only observer/debug data; not supplied to policies.",
+      "actualStatePropositions": {
+        "oxygen_unsafe": false,
+        "temperature_high": false,
+        "hydration_low": false,
+        "perfusion_low": false
+      },
+      "agents": {
+        "respiratory": {
+          "permittedObservations": {
+            "paO2": 95,
+            "co2": 40
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "known_false",
+            "temperature_high": "unknown",
+            "hydration_low": "unknown",
+            "perfusion_low": "unknown"
+          }
+        },
+        "cardiovascular": {
+          "permittedObservations": {
+            "perfusion": 1,
+            "oxygenDelivery": 1
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h1-p0",
+            "o0-t1-h0-p0",
+            "o0-t1-h1-p0",
+            "o1-t0-h0-p0",
+            "o1-t0-h1-p0",
+            "o1-t1-h0-p0",
+            "o1-t1-h1-p0"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "unknown",
+            "hydration_low": "unknown",
+            "perfusion_low": "known_false"
+          }
+        },
+        "metabolic": {
+          "permittedObservations": {
+            "glucose": 92,
+            "lactate": 1
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 16,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "unknown",
+            "hydration_low": "unknown",
+            "perfusion_low": "unknown"
+          }
+        },
+        "renal": {
+          "permittedObservations": {
+            "hydration": 1
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "unknown",
+            "hydration_low": "known_false",
+            "perfusion_low": "unknown"
+          }
+        },
+        "nervous": {
+          "permittedObservations": {
+            "temperature": 37,
+            "heartRate": 72
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "known_false",
+            "hydration_low": "unknown",
+            "perfusion_low": "unknown"
+          }
+        }
+      },
+      "metrics": {
+        "possibleWorldCount": 16,
+        "knownPropositionsEstablished": 4,
+        "agents": {
+          "respiratory": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "oxygen_unsafe",
+                "status": "known_false"
+              }
+            ]
+          },
+          "cardiovascular": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "perfusion_low",
+                "status": "known_false"
+              }
+            ]
+          },
+          "metabolic": {
+            "indistinguishableWorldCount": 16,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": []
+          },
+          "renal": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "hydration_low",
+                "status": "known_false"
+              }
+            ]
+          },
+          "nervous": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "temperature_high",
+                "status": "known_false"
+              }
+            ]
+          }
+        }
+      },
+      "properties": [
+        {
+          "propertyId": "respiratory_oxygen_knowledge",
+          "name": "Respiratory knows oxygen status",
+          "agent": "respiratory",
+          "proposition": "oxygen_unsafe",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "respiratory",
+              "child": {
+                "op": "proposition",
+                "name": "oxygen_unsafe"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "respiratory",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "oxygen_unsafe"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "PaO2 is directly observed and the abstraction aligns oxygen_unsafe with derived SpO2 < 94%; the formula allows knowing either true or false."
+        },
+        {
+          "propertyId": "respiratory_temperature_ignorance",
+          "name": "Respiratory cannot determine high temperature",
+          "agent": "respiratory",
+          "proposition": "temperature_high",
+          "formula": {
+            "op": "and",
+            "left": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "proposition",
+                  "name": "temperature_high"
+                }
+              }
+            },
+            "right": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "temperature_high"
+                  }
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "unknown",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Respiratory observation fields do not include temperature; worlds may agree on respiratory observations and differ on temperature, so neither the proposition nor its negation is known."
+        },
+        {
+          "propertyId": "nervous_temperature_knowledge",
+          "name": "Nervous knows temperature status",
+          "agent": "nervous",
+          "proposition": "temperature_high",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "proposition",
+                "name": "temperature_high"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "temperature_high"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Temperature is directly observed; the abstraction aligns temperature_high with temperature > 39 °C."
+        },
+        {
+          "propertyId": "renal_hydration_knowledge",
+          "name": "Renal knows hydration status",
+          "agent": "renal",
+          "proposition": "hydration_low",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "renal",
+              "child": {
+                "op": "proposition",
+                "name": "hydration_low"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "renal",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Hydration is directly observed and the threshold is target minus the model tolerance (0.96)."
+        },
+        {
+          "propertyId": "cardiovascular_perfusion_knowledge",
+          "name": "Cardiovascular knows perfusion status",
+          "agent": "cardiovascular",
+          "proposition": "perfusion_low",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "cardiovascular",
+              "child": {
+                "op": "proposition",
+                "name": "perfusion_low"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "cardiovascular",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "perfusion_low"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h1-p0",
+            "o0-t1-h0-p0",
+            "o0-t1-h1-p0",
+            "o1-t0-h0-p0",
+            "o1-t0-h1-p0",
+            "o1-t1-h0-p0",
+            "o1-t1-h1-p0"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Perfusion is directly observed; the abstraction threshold is target minus tolerance (0.9)."
+        },
+        {
+          "propertyId": "nervous_renal_report_knowledge",
+          "name": "Nervous knows hydration status from renal report",
+          "agent": "nervous",
+          "proposition": "hydration_low",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "proposition",
+                "name": "hydration_low"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              }
+            }
+          },
+          "truth": false,
+          "status": "unknown",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Nervous does not observe hydration directly. This formula is justified only when a fresh delivered Renal summary includes its declared hydration observation; urgency alone is not the assertion."
+        },
+        {
+          "propertyId": "nervous_oxygen_unknown",
+          "name": "Nervous cannot determine oxygen status",
+          "agent": "nervous",
+          "proposition": "oxygen_unsafe",
+          "formula": {
+            "op": "and",
+            "left": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "proposition",
+                  "name": "oxygen_unsafe"
+                }
+              }
+            },
+            "right": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "oxygen_unsafe"
+                  }
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "unknown",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Oxygen is not in the nervous observation contract; absent a delivered proposition-bearing report, it cannot determine either the true or false status."
+        }
+      ],
+      "activeDeliveredMessageCount": 0
+    },
+    {
+      "scenario": "temperature_disturbance",
+      "scenarioLabel": "Combined exercise and heat",
+      "topology": "original",
+      "configuration": {
+        "mode": "neutral",
+        "dt": 1,
+        "messageDelay": 0,
+        "messageTTL": 30,
+        "environment": "temperate",
+        "scenario": "baseline",
+        "memory": true,
+        "messages": true,
+        "coordination": true,
+        "capacity": 1,
+        "allocationStrategy": "greedy",
+        "topology": "original",
+        "recordEvery": 1,
+        "record": true,
+        "schedule": [
+          {
+            "type": "exercise",
+            "start": 60,
+            "end": 600,
+            "magnitude": 1
+          },
+          {
+            "type": "heat",
+            "start": 60,
+            "end": 600,
+            "magnitude": 1
+          }
+        ]
+      },
+      "analysisTimeSeconds": 600,
+      "actualWorldId": "o0-t1-h0-p0",
+      "actualStateObserverView": {
+        "paO2": 86.79250316251392,
+        "co2": 54.59505474762252,
+        "heartRate": 101.97866131374785,
+        "perfusion": 1.0644736491215987,
+        "glucose": 69.97428237449384,
+        "insulinEffect": 0,
+        "hydration": 0.9743259231576471,
+        "temperature": 39.675275241857044,
+        "lactate": 2.3532100409201036,
+        "hemoglobin": 14,
+        "respiratoryRate": 14,
+        "spo2": 95.97985199617025,
+        "oxygenContent": 18.26619774396908,
+        "oxygenDelivery": 1.0539320194840065
+      },
+      "label": "Global values are monitor-only observer/debug data; not supplied to policies.",
+      "actualStatePropositions": {
+        "oxygen_unsafe": false,
+        "temperature_high": true,
+        "hydration_low": false,
+        "perfusion_low": false
+      },
+      "agents": {
+        "respiratory": {
+          "permittedObservations": {
+            "paO2": 86.792503,
+            "co2": 54.595055
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "known_false",
+            "temperature_high": "unknown",
+            "hydration_low": "unknown",
+            "perfusion_low": "unknown"
+          }
+        },
+        "cardiovascular": {
+          "permittedObservations": {
+            "perfusion": 1.064474,
+            "oxygenDelivery": 1.053932
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h1-p0",
+            "o0-t1-h0-p0",
+            "o0-t1-h1-p0",
+            "o1-t0-h0-p0",
+            "o1-t0-h1-p0",
+            "o1-t1-h0-p0",
+            "o1-t1-h1-p0"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "unknown",
+            "hydration_low": "unknown",
+            "perfusion_low": "known_false"
+          }
+        },
+        "metabolic": {
+          "permittedObservations": {
+            "glucose": 69.974282,
+            "lactate": 2.35321
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 16,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "unknown",
+            "hydration_low": "unknown",
+            "perfusion_low": "unknown"
+          }
+        },
+        "renal": {
+          "permittedObservations": {
+            "hydration": 0.974326
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "unknown",
+            "hydration_low": "known_false",
+            "perfusion_low": "unknown"
+          }
+        },
+        "nervous": {
+          "permittedObservations": {
+            "temperature": 39.675275,
+            "heartRate": 101.978661
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "known_true",
+            "hydration_low": "unknown",
+            "perfusion_low": "unknown"
+          }
+        }
+      },
+      "metrics": {
+        "possibleWorldCount": 16,
+        "knownPropositionsEstablished": 4,
+        "agents": {
+          "respiratory": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "oxygen_unsafe",
+                "status": "known_false"
+              }
+            ]
+          },
+          "cardiovascular": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "perfusion_low",
+                "status": "known_false"
+              }
+            ]
+          },
+          "metabolic": {
+            "indistinguishableWorldCount": 16,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": []
+          },
+          "renal": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "hydration_low",
+                "status": "known_false"
+              }
+            ]
+          },
+          "nervous": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "temperature_high",
+                "status": "known_true"
+              }
+            ]
+          }
+        }
+      },
+      "properties": [
+        {
+          "propertyId": "respiratory_oxygen_knowledge",
+          "name": "Respiratory knows oxygen status",
+          "agent": "respiratory",
+          "proposition": "oxygen_unsafe",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "respiratory",
+              "child": {
+                "op": "proposition",
+                "name": "oxygen_unsafe"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "respiratory",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "oxygen_unsafe"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "PaO2 is directly observed and the abstraction aligns oxygen_unsafe with derived SpO2 < 94%; the formula allows knowing either true or false."
+        },
+        {
+          "propertyId": "respiratory_temperature_ignorance",
+          "name": "Respiratory cannot determine high temperature",
+          "agent": "respiratory",
+          "proposition": "temperature_high",
+          "formula": {
+            "op": "and",
+            "left": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "proposition",
+                  "name": "temperature_high"
+                }
+              }
+            },
+            "right": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "temperature_high"
+                  }
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "unknown",
+          "actualTruth": true,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Respiratory observation fields do not include temperature; worlds may agree on respiratory observations and differ on temperature, so neither the proposition nor its negation is known."
+        },
+        {
+          "propertyId": "nervous_temperature_knowledge",
+          "name": "Nervous knows temperature status",
+          "agent": "nervous",
+          "proposition": "temperature_high",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "proposition",
+                "name": "temperature_high"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "temperature_high"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_true",
+          "actualTruth": true,
+          "compatibleWorldIds": [
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Temperature is directly observed; the abstraction aligns temperature_high with temperature > 39 °C."
+        },
+        {
+          "propertyId": "renal_hydration_knowledge",
+          "name": "Renal knows hydration status",
+          "agent": "renal",
+          "proposition": "hydration_low",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "renal",
+              "child": {
+                "op": "proposition",
+                "name": "hydration_low"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "renal",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Hydration is directly observed and the threshold is target minus the model tolerance (0.96)."
+        },
+        {
+          "propertyId": "cardiovascular_perfusion_knowledge",
+          "name": "Cardiovascular knows perfusion status",
+          "agent": "cardiovascular",
+          "proposition": "perfusion_low",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "cardiovascular",
+              "child": {
+                "op": "proposition",
+                "name": "perfusion_low"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "cardiovascular",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "perfusion_low"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h1-p0",
+            "o0-t1-h0-p0",
+            "o0-t1-h1-p0",
+            "o1-t0-h0-p0",
+            "o1-t0-h1-p0",
+            "o1-t1-h0-p0",
+            "o1-t1-h1-p0"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Perfusion is directly observed; the abstraction threshold is target minus tolerance (0.9)."
+        },
+        {
+          "propertyId": "nervous_renal_report_knowledge",
+          "name": "Nervous knows hydration status from renal report",
+          "agent": "nervous",
+          "proposition": "hydration_low",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "proposition",
+                "name": "hydration_low"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              }
+            }
+          },
+          "truth": false,
+          "status": "unknown",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Nervous does not observe hydration directly. This formula is justified only when a fresh delivered Renal summary includes its declared hydration observation; urgency alone is not the assertion."
+        },
+        {
+          "propertyId": "nervous_oxygen_unknown",
+          "name": "Nervous cannot determine oxygen status",
+          "agent": "nervous",
+          "proposition": "oxygen_unsafe",
+          "formula": {
+            "op": "and",
+            "left": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "proposition",
+                  "name": "oxygen_unsafe"
+                }
+              }
+            },
+            "right": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "oxygen_unsafe"
+                  }
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "unknown",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Oxygen is not in the nervous observation contract; absent a delivered proposition-bearing report, it cannot determine either the true or false status."
+        }
+      ],
+      "activeDeliveredMessageCount": 0
+    },
+    {
+      "scenario": "oxygen_disturbance",
+      "scenarioLabel": "Oxygen fault",
+      "topology": "original",
+      "configuration": {
+        "mode": "neutral",
+        "dt": 1,
+        "messageDelay": 0,
+        "messageTTL": 30,
+        "environment": "temperate",
+        "scenario": "baseline",
+        "memory": true,
+        "messages": true,
+        "coordination": true,
+        "capacity": 1,
+        "allocationStrategy": "greedy",
+        "topology": "original",
+        "recordEvery": 1,
+        "record": true,
+        "schedule": [
+          {
+            "type": "oxygen_fault",
+            "start": 60,
+            "end": 360,
+            "magnitude": 1
+          }
+        ]
+      },
+      "analysisTimeSeconds": 300,
+      "actualWorldId": "o1-t0-h0-p0",
+      "actualStateObserverView": {
+        "paO2": 73.44537606720783,
+        "co2": 40,
+        "heartRate": 72,
+        "perfusion": 1,
+        "glucose": 92,
+        "insulinEffect": 0,
+        "hydration": 1,
+        "temperature": 37,
+        "lactate": 1.0823853126844978,
+        "hemoglobin": 14,
+        "respiratoryRate": 14,
+        "spo2": 93.8311135649428,
+        "oxygenContent": 17.82305303298489,
+        "oxygenDelivery": 0.9660767458741176
+      },
+      "label": "Global values are monitor-only observer/debug data; not supplied to policies.",
+      "actualStatePropositions": {
+        "oxygen_unsafe": true,
+        "temperature_high": false,
+        "hydration_low": false,
+        "perfusion_low": false
+      },
+      "agents": {
+        "respiratory": {
+          "permittedObservations": {
+            "paO2": 73.445376,
+            "co2": 40
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "known_true",
+            "temperature_high": "unknown",
+            "hydration_low": "unknown",
+            "perfusion_low": "unknown"
+          }
+        },
+        "cardiovascular": {
+          "permittedObservations": {
+            "perfusion": 1,
+            "oxygenDelivery": 0.966077
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h1-p0",
+            "o0-t1-h0-p0",
+            "o0-t1-h1-p0",
+            "o1-t0-h0-p0",
+            "o1-t0-h1-p0",
+            "o1-t1-h0-p0",
+            "o1-t1-h1-p0"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "unknown",
+            "hydration_low": "unknown",
+            "perfusion_low": "known_false"
+          }
+        },
+        "metabolic": {
+          "permittedObservations": {
+            "glucose": 92,
+            "lactate": 1.082385
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 16,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "unknown",
+            "hydration_low": "unknown",
+            "perfusion_low": "unknown"
+          }
+        },
+        "renal": {
+          "permittedObservations": {
+            "hydration": 1
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "unknown",
+            "hydration_low": "known_false",
+            "perfusion_low": "unknown"
+          }
+        },
+        "nervous": {
+          "permittedObservations": {
+            "temperature": 37,
+            "heartRate": 72
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "known_false",
+            "hydration_low": "unknown",
+            "perfusion_low": "unknown"
+          }
+        }
+      },
+      "metrics": {
+        "possibleWorldCount": 16,
+        "knownPropositionsEstablished": 4,
+        "agents": {
+          "respiratory": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "oxygen_unsafe",
+                "status": "known_true"
+              }
+            ]
+          },
+          "cardiovascular": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "perfusion_low",
+                "status": "known_false"
+              }
+            ]
+          },
+          "metabolic": {
+            "indistinguishableWorldCount": 16,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": []
+          },
+          "renal": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "hydration_low",
+                "status": "known_false"
+              }
+            ]
+          },
+          "nervous": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "temperature_high",
+                "status": "known_false"
+              }
+            ]
+          }
+        }
+      },
+      "properties": [
+        {
+          "propertyId": "respiratory_oxygen_knowledge",
+          "name": "Respiratory knows oxygen status",
+          "agent": "respiratory",
+          "proposition": "oxygen_unsafe",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "respiratory",
+              "child": {
+                "op": "proposition",
+                "name": "oxygen_unsafe"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "respiratory",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "oxygen_unsafe"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_true",
+          "actualTruth": true,
+          "compatibleWorldIds": [
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "PaO2 is directly observed and the abstraction aligns oxygen_unsafe with derived SpO2 < 94%; the formula allows knowing either true or false."
+        },
+        {
+          "propertyId": "respiratory_temperature_ignorance",
+          "name": "Respiratory cannot determine high temperature",
+          "agent": "respiratory",
+          "proposition": "temperature_high",
+          "formula": {
+            "op": "and",
+            "left": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "proposition",
+                  "name": "temperature_high"
+                }
+              }
+            },
+            "right": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "temperature_high"
+                  }
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "unknown",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Respiratory observation fields do not include temperature; worlds may agree on respiratory observations and differ on temperature, so neither the proposition nor its negation is known."
+        },
+        {
+          "propertyId": "nervous_temperature_knowledge",
+          "name": "Nervous knows temperature status",
+          "agent": "nervous",
+          "proposition": "temperature_high",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "proposition",
+                "name": "temperature_high"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "temperature_high"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Temperature is directly observed; the abstraction aligns temperature_high with temperature > 39 °C."
+        },
+        {
+          "propertyId": "renal_hydration_knowledge",
+          "name": "Renal knows hydration status",
+          "agent": "renal",
+          "proposition": "hydration_low",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "renal",
+              "child": {
+                "op": "proposition",
+                "name": "hydration_low"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "renal",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Hydration is directly observed and the threshold is target minus the model tolerance (0.96)."
+        },
+        {
+          "propertyId": "cardiovascular_perfusion_knowledge",
+          "name": "Cardiovascular knows perfusion status",
+          "agent": "cardiovascular",
+          "proposition": "perfusion_low",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "cardiovascular",
+              "child": {
+                "op": "proposition",
+                "name": "perfusion_low"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "cardiovascular",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "perfusion_low"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h1-p0",
+            "o0-t1-h0-p0",
+            "o0-t1-h1-p0",
+            "o1-t0-h0-p0",
+            "o1-t0-h1-p0",
+            "o1-t1-h0-p0",
+            "o1-t1-h1-p0"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Perfusion is directly observed; the abstraction threshold is target minus tolerance (0.9)."
+        },
+        {
+          "propertyId": "nervous_renal_report_knowledge",
+          "name": "Nervous knows hydration status from renal report",
+          "agent": "nervous",
+          "proposition": "hydration_low",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "proposition",
+                "name": "hydration_low"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              }
+            }
+          },
+          "truth": false,
+          "status": "unknown",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Nervous does not observe hydration directly. This formula is justified only when a fresh delivered Renal summary includes its declared hydration observation; urgency alone is not the assertion."
+        },
+        {
+          "propertyId": "nervous_oxygen_unknown",
+          "name": "Nervous cannot determine oxygen status",
+          "agent": "nervous",
+          "proposition": "oxygen_unsafe",
+          "formula": {
+            "op": "and",
+            "left": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "proposition",
+                  "name": "oxygen_unsafe"
+                }
+              }
+            },
+            "right": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "oxygen_unsafe"
+                  }
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "unknown",
+          "actualTruth": true,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Oxygen is not in the nervous observation contract; absent a delivered proposition-bearing report, it cannot determine either the true or false status."
+        }
+      ],
+      "activeDeliveredMessageCount": 0
+    },
+    {
+      "scenario": "hydration_disturbance",
+      "scenarioLabel": "Fluid loss",
+      "topology": "original",
+      "configuration": {
+        "mode": "neutral",
+        "dt": 1,
+        "messageDelay": 0,
+        "messageTTL": 30,
+        "environment": "temperate",
+        "scenario": "baseline",
+        "memory": true,
+        "messages": true,
+        "coordination": true,
+        "capacity": 1,
+        "allocationStrategy": "greedy",
+        "topology": "original",
+        "recordEvery": 1,
+        "record": true,
+        "schedule": [
+          {
+            "type": "fluid_loss",
+            "start": 60,
+            "end": 360,
+            "magnitude": 1
+          }
+        ]
+      },
+      "analysisTimeSeconds": 180,
+      "actualWorldId": "o0-t0-h1-p0",
+      "actualStateObserverView": {
+        "paO2": 95,
+        "co2": 40,
+        "heartRate": 72,
+        "perfusion": 0.9842698361826581,
+        "glucose": 92,
+        "insulinEffect": 0,
+        "hydration": 0.9537665055025601,
+        "temperature": 37,
+        "lactate": 1.016937867630022,
+        "hemoglobin": 14,
+        "respiratoryRate": 14,
+        "spo2": 96.82249332335252,
+        "oxygenContent": 18.448899747460935,
+        "oxygenDelivery": 0.9842698361826581
+      },
+      "label": "Global values are monitor-only observer/debug data; not supplied to policies.",
+      "actualStatePropositions": {
+        "oxygen_unsafe": false,
+        "temperature_high": false,
+        "hydration_low": true,
+        "perfusion_low": false
+      },
+      "agents": {
+        "respiratory": {
+          "permittedObservations": {
+            "paO2": 95,
+            "co2": 40
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "known_false",
+            "temperature_high": "unknown",
+            "hydration_low": "unknown",
+            "perfusion_low": "unknown"
+          }
+        },
+        "cardiovascular": {
+          "permittedObservations": {
+            "perfusion": 0.98427,
+            "oxygenDelivery": 0.98427
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h1-p0",
+            "o0-t1-h0-p0",
+            "o0-t1-h1-p0",
+            "o1-t0-h0-p0",
+            "o1-t0-h1-p0",
+            "o1-t1-h0-p0",
+            "o1-t1-h1-p0"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "unknown",
+            "hydration_low": "unknown",
+            "perfusion_low": "known_false"
+          }
+        },
+        "metabolic": {
+          "permittedObservations": {
+            "glucose": 92,
+            "lactate": 1.016938
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1",
+            "o1-t1-h0-p0",
+            "o1-t1-h0-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 16,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "unknown",
+            "hydration_low": "unknown",
+            "perfusion_low": "unknown"
+          }
+        },
+        "renal": {
+          "permittedObservations": {
+            "hydration": 0.953767
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "unknown",
+            "hydration_low": "known_true",
+            "perfusion_low": "unknown"
+          }
+        },
+        "nervous": {
+          "permittedObservations": {
+            "temperature": 37,
+            "heartRate": 72
+          },
+          "activeDeliveredMessages": [],
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "knowledge": {
+            "oxygen_unsafe": "unknown",
+            "temperature_high": "known_false",
+            "hydration_low": "unknown",
+            "perfusion_low": "unknown"
+          }
+        }
+      },
+      "metrics": {
+        "possibleWorldCount": 16,
+        "knownPropositionsEstablished": 4,
+        "agents": {
+          "respiratory": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "oxygen_unsafe",
+                "status": "known_false"
+              }
+            ]
+          },
+          "cardiovascular": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "perfusion_low",
+                "status": "known_false"
+              }
+            ]
+          },
+          "metabolic": {
+            "indistinguishableWorldCount": 16,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": []
+          },
+          "renal": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "hydration_low",
+                "status": "known_true"
+              }
+            ]
+          },
+          "nervous": {
+            "indistinguishableWorldCount": 8,
+            "worldsEliminatedByDeliveredMessages": 0,
+            "knownPropositions": [
+              {
+                "proposition": "temperature_high",
+                "status": "known_false"
+              }
+            ]
+          }
+        }
+      },
+      "properties": [
+        {
+          "propertyId": "respiratory_oxygen_knowledge",
+          "name": "Respiratory knows oxygen status",
+          "agent": "respiratory",
+          "proposition": "oxygen_unsafe",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "respiratory",
+              "child": {
+                "op": "proposition",
+                "name": "oxygen_unsafe"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "respiratory",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "oxygen_unsafe"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "PaO2 is directly observed and the abstraction aligns oxygen_unsafe with derived SpO2 < 94%; the formula allows knowing either true or false."
+        },
+        {
+          "propertyId": "respiratory_temperature_ignorance",
+          "name": "Respiratory cannot determine high temperature",
+          "agent": "respiratory",
+          "proposition": "temperature_high",
+          "formula": {
+            "op": "and",
+            "left": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "proposition",
+                  "name": "temperature_high"
+                }
+              }
+            },
+            "right": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "temperature_high"
+                  }
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "unknown",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h0-p0",
+            "o0-t1-h0-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Respiratory observation fields do not include temperature; worlds may agree on respiratory observations and differ on temperature, so neither the proposition nor its negation is known."
+        },
+        {
+          "propertyId": "nervous_temperature_knowledge",
+          "name": "Nervous knows temperature status",
+          "agent": "nervous",
+          "proposition": "temperature_high",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "proposition",
+                "name": "temperature_high"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "temperature_high"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Temperature is directly observed; the abstraction aligns temperature_high with temperature > 39 °C."
+        },
+        {
+          "propertyId": "renal_hydration_knowledge",
+          "name": "Renal knows hydration status",
+          "agent": "renal",
+          "proposition": "hydration_low",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "renal",
+              "child": {
+                "op": "proposition",
+                "name": "hydration_low"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "renal",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_true",
+          "actualTruth": true,
+          "compatibleWorldIds": [
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o0-t1-h1-p0",
+            "o0-t1-h1-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1",
+            "o1-t1-h1-p0",
+            "o1-t1-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Hydration is directly observed and the threshold is target minus the model tolerance (0.96)."
+        },
+        {
+          "propertyId": "cardiovascular_perfusion_knowledge",
+          "name": "Cardiovascular knows perfusion status",
+          "agent": "cardiovascular",
+          "proposition": "perfusion_low",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "cardiovascular",
+              "child": {
+                "op": "proposition",
+                "name": "perfusion_low"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "cardiovascular",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "perfusion_low"
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "known_false",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h1-p0",
+            "o0-t1-h0-p0",
+            "o0-t1-h1-p0",
+            "o1-t0-h0-p0",
+            "o1-t0-h1-p0",
+            "o1-t1-h0-p0",
+            "o1-t1-h1-p0"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Perfusion is directly observed; the abstraction threshold is target minus tolerance (0.9)."
+        },
+        {
+          "propertyId": "nervous_renal_report_knowledge",
+          "name": "Nervous knows hydration status from renal report",
+          "agent": "nervous",
+          "proposition": "hydration_low",
+          "formula": {
+            "op": "or",
+            "left": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "proposition",
+                "name": "hydration_low"
+              }
+            },
+            "right": {
+              "op": "knows",
+              "agent": "nervous",
+              "child": {
+                "op": "not",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              }
+            }
+          },
+          "truth": false,
+          "status": "unknown",
+          "actualTruth": true,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Nervous does not observe hydration directly. This formula is justified only when a fresh delivered Renal summary includes its declared hydration observation; urgency alone is not the assertion."
+        },
+        {
+          "propertyId": "nervous_oxygen_unknown",
+          "name": "Nervous cannot determine oxygen status",
+          "agent": "nervous",
+          "proposition": "oxygen_unsafe",
+          "formula": {
+            "op": "and",
+            "left": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "proposition",
+                  "name": "oxygen_unsafe"
+                }
+              }
+            },
+            "right": {
+              "op": "not",
+              "child": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "oxygen_unsafe"
+                  }
+                }
+              }
+            }
+          },
+          "truth": true,
+          "status": "unknown",
+          "actualTruth": false,
+          "compatibleWorldIds": [
+            "o0-t0-h0-p0",
+            "o0-t0-h0-p1",
+            "o0-t0-h1-p0",
+            "o0-t0-h1-p1",
+            "o1-t0-h0-p0",
+            "o1-t0-h0-p1",
+            "o1-t0-h1-p0",
+            "o1-t0-h1-p1"
+          ],
+          "compatibleWorldCount": 8,
+          "explanation": "Oxygen is not in the nervous observation contract; absent a delivered proposition-bearing report, it cannot determine either the true or false status."
+        }
+      ],
+      "activeDeliveredMessageCount": 0
+    }
+  ],
+  "topologyComparison": {
+    "topologies": [
+      {
+        "scenario": "same neutral actual world",
+        "scenarioLabel": "same neutral actual world",
+        "topology": "original",
+        "configuration": {
+          "mode": "communicating",
+          "dt": 1,
+          "messageDelay": 0,
+          "messageTTL": 30,
+          "environment": "temperate",
+          "scenario": "baseline",
+          "memory": true,
+          "messages": true,
+          "coordination": true,
+          "capacity": 1,
+          "allocationStrategy": "greedy",
+          "topology": "original",
+          "recordEvery": 1,
+          "record": true,
+          "schedule": []
+        },
+        "analysisTimeSeconds": 5,
+        "actualWorldId": "o0-t0-h0-p0",
+        "actualStateObserverView": {
+          "paO2": 95,
+          "co2": 40,
+          "heartRate": 72,
+          "perfusion": 1,
+          "glucose": 92,
+          "insulinEffect": 0,
+          "hydration": 1,
+          "temperature": 37,
+          "lactate": 1,
+          "hemoglobin": 14,
+          "respiratoryRate": 14,
+          "spo2": 96.82249332335252,
+          "oxygenContent": 18.448899747460935,
+          "oxygenDelivery": 1
+        },
+        "label": "Global values are monitor-only observer/debug data; not supplied to policies.",
+        "actualStatePropositions": {
+          "oxygen_unsafe": false,
+          "temperature_high": false,
+          "hydration_low": false,
+          "perfusion_low": false
+        },
+        "agents": {
+          "respiratory": {
+            "permittedObservations": {
+              "paO2": 95,
+              "co2": 40
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m5",
+                "from": "cardiovascular",
+                "to": "respiratory",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "perfusion": 1,
+                    "oxygenDelivery": 1
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h1-p0",
+              "o0-t1-h0-p0",
+              "o0-t1-h1-p0"
+            ],
+            "compatibleWorldCount": 4,
+            "knowledge": {
+              "oxygen_unsafe": "known_false",
+              "temperature_high": "unknown",
+              "hydration_low": "unknown",
+              "perfusion_low": "known_false"
+            }
+          },
+          "cardiovascular": {
+            "permittedObservations": {
+              "perfusion": 1,
+              "oxygenDelivery": 1
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m4",
+                "from": "respiratory",
+                "to": "cardiovascular",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "paO2": 95,
+                    "co2": 40
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h1-p0",
+              "o0-t1-h0-p0",
+              "o0-t1-h1-p0"
+            ],
+            "compatibleWorldCount": 4,
+            "knowledge": {
+              "oxygen_unsafe": "known_false",
+              "temperature_high": "unknown",
+              "hydration_low": "unknown",
+              "perfusion_low": "known_false"
+            }
+          },
+          "metabolic": {
+            "permittedObservations": {
+              "glucose": 92,
+              "lactate": 1
+            },
+            "activeDeliveredMessages": [],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t0-h1-p0",
+              "o0-t0-h1-p1",
+              "o0-t1-h0-p0",
+              "o0-t1-h0-p1",
+              "o0-t1-h1-p0",
+              "o0-t1-h1-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1",
+              "o1-t0-h1-p0",
+              "o1-t0-h1-p1",
+              "o1-t1-h0-p0",
+              "o1-t1-h0-p1",
+              "o1-t1-h1-p0",
+              "o1-t1-h1-p1"
+            ],
+            "compatibleWorldCount": 16,
+            "knowledge": {
+              "oxygen_unsafe": "unknown",
+              "temperature_high": "unknown",
+              "hydration_low": "unknown",
+              "perfusion_low": "unknown"
+            }
+          },
+          "renal": {
+            "permittedObservations": {
+              "hydration": 1
+            },
+            "activeDeliveredMessages": [],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t1-h0-p0",
+              "o0-t1-h0-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1",
+              "o1-t1-h0-p0",
+              "o1-t1-h0-p1"
+            ],
+            "compatibleWorldCount": 8,
+            "knowledge": {
+              "oxygen_unsafe": "unknown",
+              "temperature_high": "unknown",
+              "hydration_low": "known_false",
+              "perfusion_low": "unknown"
+            }
+          },
+          "nervous": {
+            "permittedObservations": {
+              "temperature": 37,
+              "heartRate": 72
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m6",
+                "from": "renal",
+                "to": "nervous",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "hydration": 1
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1"
+            ],
+            "compatibleWorldCount": 4,
+            "knowledge": {
+              "oxygen_unsafe": "unknown",
+              "temperature_high": "known_false",
+              "hydration_low": "known_false",
+              "perfusion_low": "unknown"
+            }
+          }
+        },
+        "metrics": {
+          "possibleWorldCount": 16,
+          "knownPropositionsEstablished": 7,
+          "agents": {
+            "respiratory": {
+              "indistinguishableWorldCount": 4,
+              "worldsEliminatedByDeliveredMessages": 4,
+              "knownPropositions": [
+                {
+                  "proposition": "oxygen_unsafe",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "perfusion_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "cardiovascular": {
+              "indistinguishableWorldCount": 4,
+              "worldsEliminatedByDeliveredMessages": 4,
+              "knownPropositions": [
+                {
+                  "proposition": "oxygen_unsafe",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "perfusion_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "metabolic": {
+              "indistinguishableWorldCount": 16,
+              "worldsEliminatedByDeliveredMessages": 0,
+              "knownPropositions": []
+            },
+            "renal": {
+              "indistinguishableWorldCount": 8,
+              "worldsEliminatedByDeliveredMessages": 0,
+              "knownPropositions": [
+                {
+                  "proposition": "hydration_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "nervous": {
+              "indistinguishableWorldCount": 4,
+              "worldsEliminatedByDeliveredMessages": 4,
+              "knownPropositions": [
+                {
+                  "proposition": "temperature_high",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "hydration_low",
+                  "status": "known_false"
+                }
+              ]
+            }
+          }
+        },
+        "properties": [
+          {
+            "propertyId": "respiratory_oxygen_knowledge",
+            "name": "Respiratory knows oxygen status",
+            "agent": "respiratory",
+            "proposition": "oxygen_unsafe",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "proposition",
+                  "name": "oxygen_unsafe"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "oxygen_unsafe"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h1-p0",
+              "o0-t1-h0-p0",
+              "o0-t1-h1-p0"
+            ],
+            "compatibleWorldCount": 4,
+            "explanation": "PaO2 is directly observed and the abstraction aligns oxygen_unsafe with derived SpO2 < 94%; the formula allows knowing either true or false."
+          },
+          {
+            "propertyId": "respiratory_temperature_ignorance",
+            "name": "Respiratory cannot determine high temperature",
+            "agent": "respiratory",
+            "proposition": "temperature_high",
+            "formula": {
+              "op": "and",
+              "left": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "respiratory",
+                  "child": {
+                    "op": "proposition",
+                    "name": "temperature_high"
+                  }
+                }
+              },
+              "right": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "respiratory",
+                  "child": {
+                    "op": "not",
+                    "child": {
+                      "op": "proposition",
+                      "name": "temperature_high"
+                    }
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "unknown",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h1-p0",
+              "o0-t1-h0-p0",
+              "o0-t1-h1-p0"
+            ],
+            "compatibleWorldCount": 4,
+            "explanation": "Respiratory observation fields do not include temperature; worlds may agree on respiratory observations and differ on temperature, so neither the proposition nor its negation is known."
+          },
+          {
+            "propertyId": "nervous_temperature_knowledge",
+            "name": "Nervous knows temperature status",
+            "agent": "nervous",
+            "proposition": "temperature_high",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "proposition",
+                  "name": "temperature_high"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "temperature_high"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1"
+            ],
+            "compatibleWorldCount": 4,
+            "explanation": "Temperature is directly observed; the abstraction aligns temperature_high with temperature > 39 °C."
+          },
+          {
+            "propertyId": "renal_hydration_knowledge",
+            "name": "Renal knows hydration status",
+            "agent": "renal",
+            "proposition": "hydration_low",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "renal",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "renal",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "hydration_low"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t1-h0-p0",
+              "o0-t1-h0-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1",
+              "o1-t1-h0-p0",
+              "o1-t1-h0-p1"
+            ],
+            "compatibleWorldCount": 8,
+            "explanation": "Hydration is directly observed and the threshold is target minus the model tolerance (0.96)."
+          },
+          {
+            "propertyId": "cardiovascular_perfusion_knowledge",
+            "name": "Cardiovascular knows perfusion status",
+            "agent": "cardiovascular",
+            "proposition": "perfusion_low",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "cardiovascular",
+                "child": {
+                  "op": "proposition",
+                  "name": "perfusion_low"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "cardiovascular",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "perfusion_low"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h1-p0",
+              "o0-t1-h0-p0",
+              "o0-t1-h1-p0"
+            ],
+            "compatibleWorldCount": 4,
+            "explanation": "Perfusion is directly observed; the abstraction threshold is target minus tolerance (0.9)."
+          },
+          {
+            "propertyId": "nervous_renal_report_knowledge",
+            "name": "Nervous knows hydration status from renal report",
+            "agent": "nervous",
+            "proposition": "hydration_low",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "hydration_low"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1"
+            ],
+            "compatibleWorldCount": 4,
+            "explanation": "Nervous does not observe hydration directly. This formula is justified only when a fresh delivered Renal summary includes its declared hydration observation; urgency alone is not the assertion."
+          },
+          {
+            "propertyId": "nervous_oxygen_unknown",
+            "name": "Nervous cannot determine oxygen status",
+            "agent": "nervous",
+            "proposition": "oxygen_unsafe",
+            "formula": {
+              "op": "and",
+              "left": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "nervous",
+                  "child": {
+                    "op": "proposition",
+                    "name": "oxygen_unsafe"
+                  }
+                }
+              },
+              "right": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "nervous",
+                  "child": {
+                    "op": "not",
+                    "child": {
+                      "op": "proposition",
+                      "name": "oxygen_unsafe"
+                    }
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "unknown",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1"
+            ],
+            "compatibleWorldCount": 4,
+            "explanation": "Oxygen is not in the nervous observation contract; absent a delivered proposition-bearing report, it cannot determine either the true or false status."
+          }
+        ],
+        "activeDeliveredMessageCount": 3
+      },
+      {
+        "scenario": "same neutral actual world",
+        "scenarioLabel": "same neutral actual world",
+        "topology": "no_communication",
+        "configuration": {
+          "mode": "communicating",
+          "dt": 1,
+          "messageDelay": 0,
+          "messageTTL": 30,
+          "environment": "temperate",
+          "scenario": "baseline",
+          "memory": true,
+          "messages": true,
+          "coordination": true,
+          "capacity": 1,
+          "allocationStrategy": "greedy",
+          "topology": "no_communication",
+          "recordEvery": 1,
+          "record": true,
+          "schedule": []
+        },
+        "analysisTimeSeconds": 5,
+        "actualWorldId": "o0-t0-h0-p0",
+        "actualStateObserverView": {
+          "paO2": 95,
+          "co2": 40,
+          "heartRate": 72,
+          "perfusion": 1,
+          "glucose": 92,
+          "insulinEffect": 0,
+          "hydration": 1,
+          "temperature": 37,
+          "lactate": 1,
+          "hemoglobin": 14,
+          "respiratoryRate": 14,
+          "spo2": 96.82249332335252,
+          "oxygenContent": 18.448899747460935,
+          "oxygenDelivery": 1
+        },
+        "label": "Global values are monitor-only observer/debug data; not supplied to policies.",
+        "actualStatePropositions": {
+          "oxygen_unsafe": false,
+          "temperature_high": false,
+          "hydration_low": false,
+          "perfusion_low": false
+        },
+        "agents": {
+          "respiratory": {
+            "permittedObservations": {
+              "paO2": 95,
+              "co2": 40
+            },
+            "activeDeliveredMessages": [],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t0-h1-p0",
+              "o0-t0-h1-p1",
+              "o0-t1-h0-p0",
+              "o0-t1-h0-p1",
+              "o0-t1-h1-p0",
+              "o0-t1-h1-p1"
+            ],
+            "compatibleWorldCount": 8,
+            "knowledge": {
+              "oxygen_unsafe": "known_false",
+              "temperature_high": "unknown",
+              "hydration_low": "unknown",
+              "perfusion_low": "unknown"
+            }
+          },
+          "cardiovascular": {
+            "permittedObservations": {
+              "perfusion": 1,
+              "oxygenDelivery": 1
+            },
+            "activeDeliveredMessages": [],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h1-p0",
+              "o0-t1-h0-p0",
+              "o0-t1-h1-p0",
+              "o1-t0-h0-p0",
+              "o1-t0-h1-p0",
+              "o1-t1-h0-p0",
+              "o1-t1-h1-p0"
+            ],
+            "compatibleWorldCount": 8,
+            "knowledge": {
+              "oxygen_unsafe": "unknown",
+              "temperature_high": "unknown",
+              "hydration_low": "unknown",
+              "perfusion_low": "known_false"
+            }
+          },
+          "metabolic": {
+            "permittedObservations": {
+              "glucose": 92,
+              "lactate": 1
+            },
+            "activeDeliveredMessages": [],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t0-h1-p0",
+              "o0-t0-h1-p1",
+              "o0-t1-h0-p0",
+              "o0-t1-h0-p1",
+              "o0-t1-h1-p0",
+              "o0-t1-h1-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1",
+              "o1-t0-h1-p0",
+              "o1-t0-h1-p1",
+              "o1-t1-h0-p0",
+              "o1-t1-h0-p1",
+              "o1-t1-h1-p0",
+              "o1-t1-h1-p1"
+            ],
+            "compatibleWorldCount": 16,
+            "knowledge": {
+              "oxygen_unsafe": "unknown",
+              "temperature_high": "unknown",
+              "hydration_low": "unknown",
+              "perfusion_low": "unknown"
+            }
+          },
+          "renal": {
+            "permittedObservations": {
+              "hydration": 1
+            },
+            "activeDeliveredMessages": [],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t1-h0-p0",
+              "o0-t1-h0-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1",
+              "o1-t1-h0-p0",
+              "o1-t1-h0-p1"
+            ],
+            "compatibleWorldCount": 8,
+            "knowledge": {
+              "oxygen_unsafe": "unknown",
+              "temperature_high": "unknown",
+              "hydration_low": "known_false",
+              "perfusion_low": "unknown"
+            }
+          },
+          "nervous": {
+            "permittedObservations": {
+              "temperature": 37,
+              "heartRate": 72
+            },
+            "activeDeliveredMessages": [],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t0-h1-p0",
+              "o0-t0-h1-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1",
+              "o1-t0-h1-p0",
+              "o1-t0-h1-p1"
+            ],
+            "compatibleWorldCount": 8,
+            "knowledge": {
+              "oxygen_unsafe": "unknown",
+              "temperature_high": "known_false",
+              "hydration_low": "unknown",
+              "perfusion_low": "unknown"
+            }
+          }
+        },
+        "metrics": {
+          "possibleWorldCount": 16,
+          "knownPropositionsEstablished": 4,
+          "agents": {
+            "respiratory": {
+              "indistinguishableWorldCount": 8,
+              "worldsEliminatedByDeliveredMessages": 0,
+              "knownPropositions": [
+                {
+                  "proposition": "oxygen_unsafe",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "cardiovascular": {
+              "indistinguishableWorldCount": 8,
+              "worldsEliminatedByDeliveredMessages": 0,
+              "knownPropositions": [
+                {
+                  "proposition": "perfusion_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "metabolic": {
+              "indistinguishableWorldCount": 16,
+              "worldsEliminatedByDeliveredMessages": 0,
+              "knownPropositions": []
+            },
+            "renal": {
+              "indistinguishableWorldCount": 8,
+              "worldsEliminatedByDeliveredMessages": 0,
+              "knownPropositions": [
+                {
+                  "proposition": "hydration_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "nervous": {
+              "indistinguishableWorldCount": 8,
+              "worldsEliminatedByDeliveredMessages": 0,
+              "knownPropositions": [
+                {
+                  "proposition": "temperature_high",
+                  "status": "known_false"
+                }
+              ]
+            }
+          }
+        },
+        "properties": [
+          {
+            "propertyId": "respiratory_oxygen_knowledge",
+            "name": "Respiratory knows oxygen status",
+            "agent": "respiratory",
+            "proposition": "oxygen_unsafe",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "proposition",
+                  "name": "oxygen_unsafe"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "oxygen_unsafe"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t0-h1-p0",
+              "o0-t0-h1-p1",
+              "o0-t1-h0-p0",
+              "o0-t1-h0-p1",
+              "o0-t1-h1-p0",
+              "o0-t1-h1-p1"
+            ],
+            "compatibleWorldCount": 8,
+            "explanation": "PaO2 is directly observed and the abstraction aligns oxygen_unsafe with derived SpO2 < 94%; the formula allows knowing either true or false."
+          },
+          {
+            "propertyId": "respiratory_temperature_ignorance",
+            "name": "Respiratory cannot determine high temperature",
+            "agent": "respiratory",
+            "proposition": "temperature_high",
+            "formula": {
+              "op": "and",
+              "left": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "respiratory",
+                  "child": {
+                    "op": "proposition",
+                    "name": "temperature_high"
+                  }
+                }
+              },
+              "right": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "respiratory",
+                  "child": {
+                    "op": "not",
+                    "child": {
+                      "op": "proposition",
+                      "name": "temperature_high"
+                    }
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "unknown",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t0-h1-p0",
+              "o0-t0-h1-p1",
+              "o0-t1-h0-p0",
+              "o0-t1-h0-p1",
+              "o0-t1-h1-p0",
+              "o0-t1-h1-p1"
+            ],
+            "compatibleWorldCount": 8,
+            "explanation": "Respiratory observation fields do not include temperature; worlds may agree on respiratory observations and differ on temperature, so neither the proposition nor its negation is known."
+          },
+          {
+            "propertyId": "nervous_temperature_knowledge",
+            "name": "Nervous knows temperature status",
+            "agent": "nervous",
+            "proposition": "temperature_high",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "proposition",
+                  "name": "temperature_high"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "temperature_high"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t0-h1-p0",
+              "o0-t0-h1-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1",
+              "o1-t0-h1-p0",
+              "o1-t0-h1-p1"
+            ],
+            "compatibleWorldCount": 8,
+            "explanation": "Temperature is directly observed; the abstraction aligns temperature_high with temperature > 39 °C."
+          },
+          {
+            "propertyId": "renal_hydration_knowledge",
+            "name": "Renal knows hydration status",
+            "agent": "renal",
+            "proposition": "hydration_low",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "renal",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "renal",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "hydration_low"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t1-h0-p0",
+              "o0-t1-h0-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1",
+              "o1-t1-h0-p0",
+              "o1-t1-h0-p1"
+            ],
+            "compatibleWorldCount": 8,
+            "explanation": "Hydration is directly observed and the threshold is target minus the model tolerance (0.96)."
+          },
+          {
+            "propertyId": "cardiovascular_perfusion_knowledge",
+            "name": "Cardiovascular knows perfusion status",
+            "agent": "cardiovascular",
+            "proposition": "perfusion_low",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "cardiovascular",
+                "child": {
+                  "op": "proposition",
+                  "name": "perfusion_low"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "cardiovascular",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "perfusion_low"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h1-p0",
+              "o0-t1-h0-p0",
+              "o0-t1-h1-p0",
+              "o1-t0-h0-p0",
+              "o1-t0-h1-p0",
+              "o1-t1-h0-p0",
+              "o1-t1-h1-p0"
+            ],
+            "compatibleWorldCount": 8,
+            "explanation": "Perfusion is directly observed; the abstraction threshold is target minus tolerance (0.9)."
+          },
+          {
+            "propertyId": "nervous_renal_report_knowledge",
+            "name": "Nervous knows hydration status from renal report",
+            "agent": "nervous",
+            "proposition": "hydration_low",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "hydration_low"
+                  }
+                }
+              }
+            },
+            "truth": false,
+            "status": "unknown",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t0-h1-p0",
+              "o0-t0-h1-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1",
+              "o1-t0-h1-p0",
+              "o1-t0-h1-p1"
+            ],
+            "compatibleWorldCount": 8,
+            "explanation": "Nervous does not observe hydration directly. This formula is justified only when a fresh delivered Renal summary includes its declared hydration observation; urgency alone is not the assertion."
+          },
+          {
+            "propertyId": "nervous_oxygen_unknown",
+            "name": "Nervous cannot determine oxygen status",
+            "agent": "nervous",
+            "proposition": "oxygen_unsafe",
+            "formula": {
+              "op": "and",
+              "left": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "nervous",
+                  "child": {
+                    "op": "proposition",
+                    "name": "oxygen_unsafe"
+                  }
+                }
+              },
+              "right": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "nervous",
+                  "child": {
+                    "op": "not",
+                    "child": {
+                      "op": "proposition",
+                      "name": "oxygen_unsafe"
+                    }
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "unknown",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o0-t0-h1-p0",
+              "o0-t0-h1-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1",
+              "o1-t0-h1-p0",
+              "o1-t0-h1-p1"
+            ],
+            "compatibleWorldCount": 8,
+            "explanation": "Oxygen is not in the nervous observation contract; absent a delivered proposition-bearing report, it cannot determine either the true or false status."
+          }
+        ],
+        "activeDeliveredMessageCount": 0
+      },
+      {
+        "scenario": "same neutral actual world",
+        "scenarioLabel": "same neutral actual world",
+        "topology": "bidirectional_ring",
+        "configuration": {
+          "mode": "communicating",
+          "dt": 1,
+          "messageDelay": 0,
+          "messageTTL": 30,
+          "environment": "temperate",
+          "scenario": "baseline",
+          "memory": true,
+          "messages": true,
+          "coordination": true,
+          "capacity": 1,
+          "allocationStrategy": "greedy",
+          "topology": "bidirectional_ring",
+          "recordEvery": 1,
+          "record": true,
+          "schedule": []
+        },
+        "analysisTimeSeconds": 5,
+        "actualWorldId": "o0-t0-h0-p0",
+        "actualStateObserverView": {
+          "paO2": 95,
+          "co2": 40,
+          "heartRate": 72,
+          "perfusion": 1,
+          "glucose": 92,
+          "insulinEffect": 0,
+          "hydration": 1,
+          "temperature": 37,
+          "lactate": 1,
+          "hemoglobin": 14,
+          "respiratoryRate": 14,
+          "spo2": 96.82249332335252,
+          "oxygenContent": 18.448899747460935,
+          "oxygenDelivery": 1
+        },
+        "label": "Global values are monitor-only observer/debug data; not supplied to policies.",
+        "actualStatePropositions": {
+          "oxygen_unsafe": false,
+          "temperature_high": false,
+          "hydration_low": false,
+          "perfusion_low": false
+        },
+        "agents": {
+          "respiratory": {
+            "permittedObservations": {
+              "paO2": 95,
+              "co2": 40
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m13",
+                "from": "cardiovascular",
+                "to": "respiratory",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "perfusion": 1,
+                    "oxygenDelivery": 1
+                  }
+                }
+              },
+              {
+                "id": "m19",
+                "from": "nervous",
+                "to": "respiratory",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "temperature": 37,
+                    "heartRate": 72
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h1-p0"
+            ],
+            "compatibleWorldCount": 2,
+            "knowledge": {
+              "oxygen_unsafe": "known_false",
+              "temperature_high": "known_false",
+              "hydration_low": "unknown",
+              "perfusion_low": "known_false"
+            }
+          },
+          "cardiovascular": {
+            "permittedObservations": {
+              "perfusion": 1,
+              "oxygenDelivery": 1
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m11",
+                "from": "respiratory",
+                "to": "cardiovascular",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "paO2": 95,
+                    "co2": 40
+                  }
+                }
+              },
+              {
+                "id": "m15",
+                "from": "metabolic",
+                "to": "cardiovascular",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "glucose": 92,
+                    "lactate": 1
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h1-p0",
+              "o0-t1-h0-p0",
+              "o0-t1-h1-p0"
+            ],
+            "compatibleWorldCount": 4,
+            "knowledge": {
+              "oxygen_unsafe": "known_false",
+              "temperature_high": "unknown",
+              "hydration_low": "unknown",
+              "perfusion_low": "known_false"
+            }
+          },
+          "metabolic": {
+            "permittedObservations": {
+              "glucose": 92,
+              "lactate": 1
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m14",
+                "from": "cardiovascular",
+                "to": "metabolic",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "perfusion": 1,
+                    "oxygenDelivery": 1
+                  }
+                }
+              },
+              {
+                "id": "m17",
+                "from": "renal",
+                "to": "metabolic",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "hydration": 1
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t1-h0-p0",
+              "o1-t0-h0-p0",
+              "o1-t1-h0-p0"
+            ],
+            "compatibleWorldCount": 4,
+            "knowledge": {
+              "oxygen_unsafe": "unknown",
+              "temperature_high": "unknown",
+              "hydration_low": "known_false",
+              "perfusion_low": "known_false"
+            }
+          },
+          "renal": {
+            "permittedObservations": {
+              "hydration": 1
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m16",
+                "from": "metabolic",
+                "to": "renal",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "glucose": 92,
+                    "lactate": 1
+                  }
+                }
+              },
+              {
+                "id": "m20",
+                "from": "nervous",
+                "to": "renal",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "temperature": 37,
+                    "heartRate": 72
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1"
+            ],
+            "compatibleWorldCount": 4,
+            "knowledge": {
+              "oxygen_unsafe": "unknown",
+              "temperature_high": "known_false",
+              "hydration_low": "known_false",
+              "perfusion_low": "unknown"
+            }
+          },
+          "nervous": {
+            "permittedObservations": {
+              "temperature": 37,
+              "heartRate": 72
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m12",
+                "from": "respiratory",
+                "to": "nervous",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "paO2": 95,
+                    "co2": 40
+                  }
+                }
+              },
+              {
+                "id": "m18",
+                "from": "renal",
+                "to": "nervous",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "hydration": 1
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1"
+            ],
+            "compatibleWorldCount": 2,
+            "knowledge": {
+              "oxygen_unsafe": "known_false",
+              "temperature_high": "known_false",
+              "hydration_low": "known_false",
+              "perfusion_low": "unknown"
+            }
+          }
+        },
+        "metrics": {
+          "possibleWorldCount": 16,
+          "knownPropositionsEstablished": 12,
+          "agents": {
+            "respiratory": {
+              "indistinguishableWorldCount": 2,
+              "worldsEliminatedByDeliveredMessages": 6,
+              "knownPropositions": [
+                {
+                  "proposition": "oxygen_unsafe",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "temperature_high",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "perfusion_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "cardiovascular": {
+              "indistinguishableWorldCount": 4,
+              "worldsEliminatedByDeliveredMessages": 4,
+              "knownPropositions": [
+                {
+                  "proposition": "oxygen_unsafe",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "perfusion_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "metabolic": {
+              "indistinguishableWorldCount": 4,
+              "worldsEliminatedByDeliveredMessages": 12,
+              "knownPropositions": [
+                {
+                  "proposition": "hydration_low",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "perfusion_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "renal": {
+              "indistinguishableWorldCount": 4,
+              "worldsEliminatedByDeliveredMessages": 4,
+              "knownPropositions": [
+                {
+                  "proposition": "temperature_high",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "hydration_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "nervous": {
+              "indistinguishableWorldCount": 2,
+              "worldsEliminatedByDeliveredMessages": 6,
+              "knownPropositions": [
+                {
+                  "proposition": "oxygen_unsafe",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "temperature_high",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "hydration_low",
+                  "status": "known_false"
+                }
+              ]
+            }
+          }
+        },
+        "properties": [
+          {
+            "propertyId": "respiratory_oxygen_knowledge",
+            "name": "Respiratory knows oxygen status",
+            "agent": "respiratory",
+            "proposition": "oxygen_unsafe",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "proposition",
+                  "name": "oxygen_unsafe"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "oxygen_unsafe"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h1-p0"
+            ],
+            "compatibleWorldCount": 2,
+            "explanation": "PaO2 is directly observed and the abstraction aligns oxygen_unsafe with derived SpO2 < 94%; the formula allows knowing either true or false."
+          },
+          {
+            "propertyId": "respiratory_temperature_ignorance",
+            "name": "Respiratory cannot determine high temperature",
+            "agent": "respiratory",
+            "proposition": "temperature_high",
+            "formula": {
+              "op": "and",
+              "left": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "respiratory",
+                  "child": {
+                    "op": "proposition",
+                    "name": "temperature_high"
+                  }
+                }
+              },
+              "right": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "respiratory",
+                  "child": {
+                    "op": "not",
+                    "child": {
+                      "op": "proposition",
+                      "name": "temperature_high"
+                    }
+                  }
+                }
+              }
+            },
+            "truth": false,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h1-p0"
+            ],
+            "compatibleWorldCount": 2,
+            "explanation": "Respiratory observation fields do not include temperature; worlds may agree on respiratory observations and differ on temperature, so neither the proposition nor its negation is known."
+          },
+          {
+            "propertyId": "nervous_temperature_knowledge",
+            "name": "Nervous knows temperature status",
+            "agent": "nervous",
+            "proposition": "temperature_high",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "proposition",
+                  "name": "temperature_high"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "temperature_high"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1"
+            ],
+            "compatibleWorldCount": 2,
+            "explanation": "Temperature is directly observed; the abstraction aligns temperature_high with temperature > 39 °C."
+          },
+          {
+            "propertyId": "renal_hydration_knowledge",
+            "name": "Renal knows hydration status",
+            "agent": "renal",
+            "proposition": "hydration_low",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "renal",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "renal",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "hydration_low"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1",
+              "o1-t0-h0-p0",
+              "o1-t0-h0-p1"
+            ],
+            "compatibleWorldCount": 4,
+            "explanation": "Hydration is directly observed and the threshold is target minus the model tolerance (0.96)."
+          },
+          {
+            "propertyId": "cardiovascular_perfusion_knowledge",
+            "name": "Cardiovascular knows perfusion status",
+            "agent": "cardiovascular",
+            "proposition": "perfusion_low",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "cardiovascular",
+                "child": {
+                  "op": "proposition",
+                  "name": "perfusion_low"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "cardiovascular",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "perfusion_low"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h1-p0",
+              "o0-t1-h0-p0",
+              "o0-t1-h1-p0"
+            ],
+            "compatibleWorldCount": 4,
+            "explanation": "Perfusion is directly observed; the abstraction threshold is target minus tolerance (0.9)."
+          },
+          {
+            "propertyId": "nervous_renal_report_knowledge",
+            "name": "Nervous knows hydration status from renal report",
+            "agent": "nervous",
+            "proposition": "hydration_low",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "hydration_low"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1"
+            ],
+            "compatibleWorldCount": 2,
+            "explanation": "Nervous does not observe hydration directly. This formula is justified only when a fresh delivered Renal summary includes its declared hydration observation; urgency alone is not the assertion."
+          },
+          {
+            "propertyId": "nervous_oxygen_unknown",
+            "name": "Nervous cannot determine oxygen status",
+            "agent": "nervous",
+            "proposition": "oxygen_unsafe",
+            "formula": {
+              "op": "and",
+              "left": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "nervous",
+                  "child": {
+                    "op": "proposition",
+                    "name": "oxygen_unsafe"
+                  }
+                }
+              },
+              "right": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "nervous",
+                  "child": {
+                    "op": "not",
+                    "child": {
+                      "op": "proposition",
+                      "name": "oxygen_unsafe"
+                    }
+                  }
+                }
+              }
+            },
+            "truth": false,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0",
+              "o0-t0-h0-p1"
+            ],
+            "compatibleWorldCount": 2,
+            "explanation": "Oxygen is not in the nervous observation contract; absent a delivered proposition-bearing report, it cannot determine either the true or false status."
+          }
+        ],
+        "activeDeliveredMessageCount": 10
+      },
+      {
+        "scenario": "same neutral actual world",
+        "scenarioLabel": "same neutral actual world",
+        "topology": "fully_connected",
+        "configuration": {
+          "mode": "communicating",
+          "dt": 1,
+          "messageDelay": 0,
+          "messageTTL": 30,
+          "environment": "temperate",
+          "scenario": "baseline",
+          "memory": true,
+          "messages": true,
+          "coordination": true,
+          "capacity": 1,
+          "allocationStrategy": "greedy",
+          "topology": "fully_connected",
+          "recordEvery": 1,
+          "record": true,
+          "schedule": []
+        },
+        "analysisTimeSeconds": 5,
+        "actualWorldId": "o0-t0-h0-p0",
+        "actualStateObserverView": {
+          "paO2": 95,
+          "co2": 40,
+          "heartRate": 72,
+          "perfusion": 1,
+          "glucose": 92,
+          "insulinEffect": 0,
+          "hydration": 1,
+          "temperature": 37,
+          "lactate": 1,
+          "hemoglobin": 14,
+          "respiratoryRate": 14,
+          "spo2": 96.82249332335252,
+          "oxygenContent": 18.448899747460935,
+          "oxygenDelivery": 1
+        },
+        "label": "Global values are monitor-only observer/debug data; not supplied to policies.",
+        "actualStatePropositions": {
+          "oxygen_unsafe": false,
+          "temperature_high": false,
+          "hydration_low": false,
+          "perfusion_low": false
+        },
+        "agents": {
+          "respiratory": {
+            "permittedObservations": {
+              "paO2": 95,
+              "co2": 40
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m25",
+                "from": "cardiovascular",
+                "to": "respiratory",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "perfusion": 1,
+                    "oxygenDelivery": 1
+                  }
+                }
+              },
+              {
+                "id": "m29",
+                "from": "metabolic",
+                "to": "respiratory",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "glucose": 92,
+                    "lactate": 1
+                  }
+                }
+              },
+              {
+                "id": "m33",
+                "from": "renal",
+                "to": "respiratory",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "hydration": 1
+                  }
+                }
+              },
+              {
+                "id": "m37",
+                "from": "nervous",
+                "to": "respiratory",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "temperature": 37,
+                    "heartRate": 72
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0"
+            ],
+            "compatibleWorldCount": 1,
+            "knowledge": {
+              "oxygen_unsafe": "known_false",
+              "temperature_high": "known_false",
+              "hydration_low": "known_false",
+              "perfusion_low": "known_false"
+            }
+          },
+          "cardiovascular": {
+            "permittedObservations": {
+              "perfusion": 1,
+              "oxygenDelivery": 1
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m21",
+                "from": "respiratory",
+                "to": "cardiovascular",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "paO2": 95,
+                    "co2": 40
+                  }
+                }
+              },
+              {
+                "id": "m30",
+                "from": "metabolic",
+                "to": "cardiovascular",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "glucose": 92,
+                    "lactate": 1
+                  }
+                }
+              },
+              {
+                "id": "m34",
+                "from": "renal",
+                "to": "cardiovascular",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "hydration": 1
+                  }
+                }
+              },
+              {
+                "id": "m38",
+                "from": "nervous",
+                "to": "cardiovascular",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "temperature": 37,
+                    "heartRate": 72
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0"
+            ],
+            "compatibleWorldCount": 1,
+            "knowledge": {
+              "oxygen_unsafe": "known_false",
+              "temperature_high": "known_false",
+              "hydration_low": "known_false",
+              "perfusion_low": "known_false"
+            }
+          },
+          "metabolic": {
+            "permittedObservations": {
+              "glucose": 92,
+              "lactate": 1
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m22",
+                "from": "respiratory",
+                "to": "metabolic",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "paO2": 95,
+                    "co2": 40
+                  }
+                }
+              },
+              {
+                "id": "m26",
+                "from": "cardiovascular",
+                "to": "metabolic",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "perfusion": 1,
+                    "oxygenDelivery": 1
+                  }
+                }
+              },
+              {
+                "id": "m35",
+                "from": "renal",
+                "to": "metabolic",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "hydration": 1
+                  }
+                }
+              },
+              {
+                "id": "m39",
+                "from": "nervous",
+                "to": "metabolic",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "temperature": 37,
+                    "heartRate": 72
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0"
+            ],
+            "compatibleWorldCount": 1,
+            "knowledge": {
+              "oxygen_unsafe": "known_false",
+              "temperature_high": "known_false",
+              "hydration_low": "known_false",
+              "perfusion_low": "known_false"
+            }
+          },
+          "renal": {
+            "permittedObservations": {
+              "hydration": 1
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m23",
+                "from": "respiratory",
+                "to": "renal",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "paO2": 95,
+                    "co2": 40
+                  }
+                }
+              },
+              {
+                "id": "m27",
+                "from": "cardiovascular",
+                "to": "renal",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "perfusion": 1,
+                    "oxygenDelivery": 1
+                  }
+                }
+              },
+              {
+                "id": "m31",
+                "from": "metabolic",
+                "to": "renal",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "glucose": 92,
+                    "lactate": 1
+                  }
+                }
+              },
+              {
+                "id": "m40",
+                "from": "nervous",
+                "to": "renal",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "temperature": 37,
+                    "heartRate": 72
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0"
+            ],
+            "compatibleWorldCount": 1,
+            "knowledge": {
+              "oxygen_unsafe": "known_false",
+              "temperature_high": "known_false",
+              "hydration_low": "known_false",
+              "perfusion_low": "known_false"
+            }
+          },
+          "nervous": {
+            "permittedObservations": {
+              "temperature": 37,
+              "heartRate": 72
+            },
+            "activeDeliveredMessages": [
+              {
+                "id": "m24",
+                "from": "respiratory",
+                "to": "nervous",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "paO2": 95,
+                    "co2": 40
+                  }
+                }
+              },
+              {
+                "id": "m28",
+                "from": "cardiovascular",
+                "to": "nervous",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "perfusion": 1,
+                    "oxygenDelivery": 1
+                  }
+                }
+              },
+              {
+                "id": "m32",
+                "from": "metabolic",
+                "to": "nervous",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "glucose": 92,
+                    "lactate": 1
+                  }
+                }
+              },
+              {
+                "id": "m36",
+                "from": "renal",
+                "to": "nervous",
+                "sentAt": 5,
+                "deliveredAt": 5,
+                "expiresAt": 35,
+                "payload": {
+                  "urgency": 0,
+                  "observation": {
+                    "hydration": 1
+                  }
+                }
+              }
+            ],
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0"
+            ],
+            "compatibleWorldCount": 1,
+            "knowledge": {
+              "oxygen_unsafe": "known_false",
+              "temperature_high": "known_false",
+              "hydration_low": "known_false",
+              "perfusion_low": "known_false"
+            }
+          }
+        },
+        "metrics": {
+          "possibleWorldCount": 16,
+          "knownPropositionsEstablished": 20,
+          "agents": {
+            "respiratory": {
+              "indistinguishableWorldCount": 1,
+              "worldsEliminatedByDeliveredMessages": 7,
+              "knownPropositions": [
+                {
+                  "proposition": "oxygen_unsafe",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "temperature_high",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "hydration_low",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "perfusion_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "cardiovascular": {
+              "indistinguishableWorldCount": 1,
+              "worldsEliminatedByDeliveredMessages": 7,
+              "knownPropositions": [
+                {
+                  "proposition": "oxygen_unsafe",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "temperature_high",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "hydration_low",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "perfusion_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "metabolic": {
+              "indistinguishableWorldCount": 1,
+              "worldsEliminatedByDeliveredMessages": 15,
+              "knownPropositions": [
+                {
+                  "proposition": "oxygen_unsafe",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "temperature_high",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "hydration_low",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "perfusion_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "renal": {
+              "indistinguishableWorldCount": 1,
+              "worldsEliminatedByDeliveredMessages": 7,
+              "knownPropositions": [
+                {
+                  "proposition": "oxygen_unsafe",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "temperature_high",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "hydration_low",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "perfusion_low",
+                  "status": "known_false"
+                }
+              ]
+            },
+            "nervous": {
+              "indistinguishableWorldCount": 1,
+              "worldsEliminatedByDeliveredMessages": 7,
+              "knownPropositions": [
+                {
+                  "proposition": "oxygen_unsafe",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "temperature_high",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "hydration_low",
+                  "status": "known_false"
+                },
+                {
+                  "proposition": "perfusion_low",
+                  "status": "known_false"
+                }
+              ]
+            }
+          }
+        },
+        "properties": [
+          {
+            "propertyId": "respiratory_oxygen_knowledge",
+            "name": "Respiratory knows oxygen status",
+            "agent": "respiratory",
+            "proposition": "oxygen_unsafe",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "proposition",
+                  "name": "oxygen_unsafe"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "respiratory",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "oxygen_unsafe"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0"
+            ],
+            "compatibleWorldCount": 1,
+            "explanation": "PaO2 is directly observed and the abstraction aligns oxygen_unsafe with derived SpO2 < 94%; the formula allows knowing either true or false."
+          },
+          {
+            "propertyId": "respiratory_temperature_ignorance",
+            "name": "Respiratory cannot determine high temperature",
+            "agent": "respiratory",
+            "proposition": "temperature_high",
+            "formula": {
+              "op": "and",
+              "left": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "respiratory",
+                  "child": {
+                    "op": "proposition",
+                    "name": "temperature_high"
+                  }
+                }
+              },
+              "right": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "respiratory",
+                  "child": {
+                    "op": "not",
+                    "child": {
+                      "op": "proposition",
+                      "name": "temperature_high"
+                    }
+                  }
+                }
+              }
+            },
+            "truth": false,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0"
+            ],
+            "compatibleWorldCount": 1,
+            "explanation": "Respiratory observation fields do not include temperature; worlds may agree on respiratory observations and differ on temperature, so neither the proposition nor its negation is known."
+          },
+          {
+            "propertyId": "nervous_temperature_knowledge",
+            "name": "Nervous knows temperature status",
+            "agent": "nervous",
+            "proposition": "temperature_high",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "proposition",
+                  "name": "temperature_high"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "temperature_high"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0"
+            ],
+            "compatibleWorldCount": 1,
+            "explanation": "Temperature is directly observed; the abstraction aligns temperature_high with temperature > 39 °C."
+          },
+          {
+            "propertyId": "renal_hydration_knowledge",
+            "name": "Renal knows hydration status",
+            "agent": "renal",
+            "proposition": "hydration_low",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "renal",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "renal",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "hydration_low"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0"
+            ],
+            "compatibleWorldCount": 1,
+            "explanation": "Hydration is directly observed and the threshold is target minus the model tolerance (0.96)."
+          },
+          {
+            "propertyId": "cardiovascular_perfusion_knowledge",
+            "name": "Cardiovascular knows perfusion status",
+            "agent": "cardiovascular",
+            "proposition": "perfusion_low",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "cardiovascular",
+                "child": {
+                  "op": "proposition",
+                  "name": "perfusion_low"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "cardiovascular",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "perfusion_low"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0"
+            ],
+            "compatibleWorldCount": 1,
+            "explanation": "Perfusion is directly observed; the abstraction threshold is target minus tolerance (0.9)."
+          },
+          {
+            "propertyId": "nervous_renal_report_knowledge",
+            "name": "Nervous knows hydration status from renal report",
+            "agent": "nervous",
+            "proposition": "hydration_low",
+            "formula": {
+              "op": "or",
+              "left": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "proposition",
+                  "name": "hydration_low"
+                }
+              },
+              "right": {
+                "op": "knows",
+                "agent": "nervous",
+                "child": {
+                  "op": "not",
+                  "child": {
+                    "op": "proposition",
+                    "name": "hydration_low"
+                  }
+                }
+              }
+            },
+            "truth": true,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0"
+            ],
+            "compatibleWorldCount": 1,
+            "explanation": "Nervous does not observe hydration directly. This formula is justified only when a fresh delivered Renal summary includes its declared hydration observation; urgency alone is not the assertion."
+          },
+          {
+            "propertyId": "nervous_oxygen_unknown",
+            "name": "Nervous cannot determine oxygen status",
+            "agent": "nervous",
+            "proposition": "oxygen_unsafe",
+            "formula": {
+              "op": "and",
+              "left": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "nervous",
+                  "child": {
+                    "op": "proposition",
+                    "name": "oxygen_unsafe"
+                  }
+                }
+              },
+              "right": {
+                "op": "not",
+                "child": {
+                  "op": "knows",
+                  "agent": "nervous",
+                  "child": {
+                    "op": "not",
+                    "child": {
+                      "op": "proposition",
+                      "name": "oxygen_unsafe"
+                    }
+                  }
+                }
+              }
+            },
+            "truth": false,
+            "status": "known_false",
+            "actualTruth": false,
+            "compatibleWorldIds": [
+              "o0-t0-h0-p0"
+            ],
+            "compatibleWorldCount": 1,
+            "explanation": "Oxygen is not in the nervous observation contract; absent a delivered proposition-bearing report, it cannot determine either the true or false status."
+          }
+        ],
+        "activeDeliveredMessageCount": 20
+      }
+    ],
+    "actualWorldStatusSameAcrossTopologies": true,
+    "actualStateIdenticalAcrossTopologies": true,
+    "finding": "Topology effects arise only from messages actually sent and delivered; an edge without a delivery adds no information. Additional delivered sender-local observations can refine information classes without changing physiology or being consumed by policies."
+  }
+}\n

@@ -1,0 +1,84 @@
+\section{Physiological model}\label{sec:model}
+The environment is a reduced-order model of the circulation, oxygen supply, heat balance, fluids and respiration (contract \S2). It is educational: sourced values are used in a simplified structure, so the model is not validated and makes no clinical claim. This section gives the key equations; every parameter is listed with its value, class and source in Appendix~\ref{app:params}.
+
+\subsection{Heart rate and stroke volume}
+Heart rate relaxes toward a target with an exact first-order lag ($\tau_{HR} = 60$\,s~\cite{hunt2015}):
+\begin{equation}
+\begin{split}
+R_{\mathrm{target}} = \operatorname{clamp}\big(&R_{\mathrm{rest}} + E\,(R_{\max} - R_{\mathrm{rest}}) + k_T\max(0,T-37)\\ &+ k_W\,W_{\%} + k_c\,c,\ 40,\ R_{\max}\big),
+\end{split}
+\end{equation}
+with $R_{\max} = 208 - 0.7\cdot\mathrm{age} = 192.6$\,bpm~\cite{tanaka2001}, the exercise term from the equivalence of heart-rate reserve and oxygen-uptake reserve~\cite{swain1997}, $k_T = 8$\,bpm/\degC~\cite{mostardi1974}, $k_W = 3$\,bpm per 1\,\% body-mass loss~\cite{montain1992,dehydrationreview}, and $k_c = 18$\,bpm per unit cardiac support (assumption). Stroke volume falls with blood volume, rises with exercise~\cite{zhou2001,vella2005} and with cardiac support:
+\begin{equation}
+\begin{split}
+SV &= \operatorname{clamp}\!\big(SV_0\,(BV/BV_0)^{\alpha}\,(1 + 0.35\min(1,E_{\mathrm{eff}}/0.45))\,(1 + a_{sv}c),\ 20,\ 140\big)\ \mathrm{mL},\\
+CO &= R\cdot SV/1000.
+\end{split}
+\end{equation}
+
+\subsection{Oxygen uptake and the muscle-oxygen margin}
+Whole-body oxygen uptake is $\dot V_{\mathrm{O_2,tot}} = \dot V_{\mathrm{rest}} + E(\dot V_{\max} - \dot V_{\mathrm{rest}})$ with 0.25 and 3.0\,L/min~\cite{intechvo2}. Muscle uptake follows its target $50 + 2337.5\,E$ [mL/min] with time constants $\tau_{\mathrm{on}} = 35$\,s rising and $\tau_{\mathrm{off}} = 50$\,s falling~\cite{vo2kinetics}. The lagged metabolic intensity $E_{\mathrm{eff}} = (\dot V_{\mathrm{O_2}} - 50)/2337.5$ drives the stroke-volume rise and the gut-flow reduction. Arterial oxygen content $C_{a\mathrm{O_2}} = 10(1.34\,Hb\,S(P_{a\mathrm{O_2}}) + 0.003\,P_{a\mathrm{O_2}})$ [mL\,O$_2$/L] gives the muscle-oxygen margin
+\begin{equation}
+\gO = E_{\max}\,C_{a\mathrm{O_2}}\,\Qphys_m - \dot V_{\mathrm{O_2}}\quad[\mathrm{mL\,O_2/min}],
+\end{equation}
+with the maximal extraction fraction $E_{\max} = 0.75$ (assumption; Section~\ref{sec:h5}).
+
+\subsection{Circulation and the budget}
+Regional flows follow their commanded values with an exact lag, $Q_i \leftarrow Q_i + (1-e^{-\Delta t/\tau_Q})(\Qcmd_i - Q_i)$, $\tau_Q = 10$\,s (assumption). The unregulated beds use standard resting values~\cite{guyton} and a gut-flow reduction of 60\,\% at full intensity~\cite{regionalflow}; the budget is Equation~\eqref{eq:budget}. A residual ``other'' bed absorbs $B - \sum_i\Qphys_i$, so that regional flows always sum to cardiac output.
+
+\subsection{Heat balance}
+Core temperature follows the heat balance of a body with heat capacity $C_{\mathrm{body}} = 245\,000$\,J/K (assumption):
+\begin{align}
+\dot T &= 60\,(H_{\mathrm{prod}} - H_{\mathrm{loss}})/C_{\mathrm{body}}\ [^{\circ}\mathrm C/\mathrm{min}],\qquad H_{\mathrm{prod}} = M_{\mathrm{rest}} + (1-GE)\,(M(E) - M_{\mathrm{rest}}),\\
+H_{\mathrm{loss}} &= k_{\mathrm{skin}}\,\Qphys_s\,(T - T_a) + \mathrm{sweat}\cdot 1000\cdot 2426\cdot \mathrm{eff}(RH)\cdot\min(1,\Qphys_s/Q_{\mathrm{skin,sat}})/60,
+\end{align}
+with metabolic rate $M(E) = \dot V_{\mathrm{O_2,tot}}(E)\cdot 20\,900/60$\,W~\cite{energyO2}, gross efficiency $GE = 0.20$~\cite{moseley2001}, maximal sweat rate 0.025\,L/min~\cite{iom1993}, and an evaporative efficiency from 0.9 (dry) to 0.5 (humid)~\cite{belval2018}. The factor $\min(1,\Qphys_s/Q_{\mathrm{skin,sat}})$ couples evaporative cooling to skin blood flow (assumption). This is how the skin's claim on the budget matters for temperature.
+
+\subsection{Fluids}
+The water deficit integrates sweat and urine minus drinking, $\dot W = \mathrm{sweat} + \mathrm{urine} - \mathrm{drink} - \mathrm{drink}_0 + \dots$, and blood volume loses 10\,\% of it, $BV = BV_0 - 0.10\,W$~\cite{nose}. Urine scales with kidney flow and falls with the renal agent's retention.
+
+\subsection{Respiration}
+Arterial gases follow textbook equations~\cite{west,guyton}: the alveolar ventilation equation and the alveolar gas equation,
+\begin{equation}
+P_{a\mathrm{CO_2}} = 0.863\,\dot V_{\mathrm{CO_2}}/\dot V_A,\qquad P_{A\mathrm{O_2}} = F_{i\mathrm{O_2}}(760-47) - P_{a\mathrm{CO_2}}/RER,
+\end{equation}
+with an alveolar--arterial gradient rising with intensity. Both pressures follow their targets with lags (90\,s and 10\,s, assumptions). Resting values are calibrated so that rest gives exactly 40 and 95\,mmHg.
+
+\subsection{Headline scenario}
+The main scenario follows Montain and Coyle~\cite{montain1992}: cycling at 62--67\,\% of maximal oxygen uptake at 33\,\degC{} and 50\,\% relative humidity without fluid. We use $E = 0.62$ of the oxygen-uptake reserve, which gives $\dot V_{\mathrm{O_2,tot}} = 1.955$\,L/min, 65\,\% of the maximum: 300\,s of rest, 3600\,s of exercise (shortened from their 2\,h for compute) and 600\,s of recovery.
+
+\subsection{Design choices that keep the model honest}
+\begin{itemize}
+\item \textbf{Exact discretisation} of every first-order lag (heart rate, oxygen uptake, flows, arterial gases); the remaining states use explicit Euler at 1\,s, checked against 10 sub-steps.
+\item \textbf{Lagged metabolic intensity.} The stroke-volume and gut-flow responses follow $E_{\mathrm{eff}}$, not $E$. With $E$ directly, the budget dropped by about 5\,L/min within one second at the end of exercise.
+\item \textbf{Residual ``other'' bed.} Regional flows always sum to cardiac output; the bed can reach zero, a stated simplification.
+\item \textbf{Classification of every parameter.} Each parameter is literature-sourced, an assumption, inherited from the earlier model version, or a design threshold (Table~\ref{tab:params-main} and Appendix~\ref{app:params}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Main parameters (values from the model code; full table in Appendix~\ref{app:params}).}\label{tab:params-main}
+\begin{tabularx}{\linewidth}{lllX}
+\toprule
+Parameter & Value & Class & Source / note\\
+\midrule
+$R_{\max}$ & 192.6\,bpm & literature & \citet{tanaka2001}\\
+$k_T$ & 8\,bpm/\degC & literature & \citet{mostardi1974}; low end of 8--15\\
+$k_W$ & 3\,bpm per \% & literature & \citet{montain1992}; low end of 3--5\\
+$k_c$ & 18\,bpm & assumption & $\approx$ 12\,\% of HR at $E = 0.62$\\
+$\tau_{HR}$ & 60\,s & literature & \citet{hunt2015}\\
+$\tau_{\mathrm{on}}$, $\tau_{\mathrm{off}}$ & 35, 50\,s & literature & \citet{vo2kinetics}\\
+$GE$ & 0.2 & literature & \citet{moseley2001}\\
+sweat$_{\max}$ & 0.025\,L/min & literature & \citet{iom1993}\\
+$E_{\max}$ & 0.75 & assumption & approximate textbook upper value\\
+$a_{sv}$, $\alpha$ & 0.2, 2 & assumption & --\\
+$Q_{\mathrm{skin,sat}}$ & 1.5\,L/min & assumption & --\\
+plasma fraction & 0.1 & literature & \citet{nose} (details to verify)\\
+$T_{\max}$ & 39\,\degC & design threshold & S2\\
+$Q_{k,\min}$ & 0.6\,L/min & design threshold & S3; context~\cite{regionalflow}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{What is not modelled}
+Glucose, insulin and haemoglobin dynamics are inherited from the earlier model and not re-grounded. No mechanism reduces sweating or skin flow with dehydration, so dehydration warms the body only weakly. There is no ventilatory feed-forward, no circadian rhythm and no hormonal control of the circulation. The nervous agent's autonomic action is an inert slot with no physiological effect.

@@ -1,0 +1,120 @@
+{
+ "version": "homeosim-v3-m5",
+ "note": "Wall-clock times are machine-dependent and non-deterministic.",
+ "variants": [
+  {
+   "scaling": 0,
+   "wallSeconds": 26.4345976,
+   "mpc": {
+    "cardiovascular": {
+     "decisions": 541,
+     "status": {
+      "solved": 538,
+      "max_iter": 3
+     },
+     "iterations": {
+      "mean": 658.0961182994455,
+      "max": 4000
+     },
+     "solveMs": {
+      "mean": 40.41292495378927,
+      "max": 313.6314999999995
+     }
+    },
+    "renal": {
+     "decisions": 541,
+     "status": {
+      "solved": 541
+     },
+     "iterations": {
+      "mean": 36.698706099815155,
+      "max": 945
+     },
+     "solveMs": {
+      "mean": 1.2474957486137166,
+      "max": 38.225899999999996
+     }
+    },
+    "nervous": {
+     "decisions": 541,
+     "status": {
+      "solved": 541
+     },
+     "iterations": {
+      "mean": 129.85951940850276,
+      "max": 465
+     },
+     "solveMs": {
+      "mean": 3.7366027726432467,
+      "max": 15.690999999999974
+     }
+    }
+   },
+   "violationSeconds": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S5": 1142,
+    "S5_preExercise": 5
+   },
+   "peakTemperature": 37.57425666878227
+  },
+  {
+   "scaling": 10,
+   "wallSeconds": 39.683821599999995,
+   "mpc": {
+    "cardiovascular": {
+     "decisions": 541,
+     "status": {
+      "solved": 540,
+      "max_iter": 1
+     },
+     "iterations": {
+      "mean": 617.2162661737523,
+      "max": 4000
+     },
+     "solveMs": {
+      "mean": 39.56846691312397,
+      "max": 234.0234000000055
+     }
+    },
+    "renal": {
+     "decisions": 541,
+     "status": {
+      "solved": 541
+     },
+     "iterations": {
+      "mean": 944.7264325323475,
+      "max": 1519
+     },
+     "solveMs": {
+      "mean": 26.263017560074058,
+      "max": 66.49440000000322
+     }
+    },
+    "nervous": {
+     "decisions": 541,
+     "status": {
+      "solved": 541
+     },
+     "iterations": {
+      "mean": 116.30499075785582,
+      "max": 334
+     },
+     "solveMs": {
+      "mean": 4.200724584103466,
+      "max": 12.875599999999395
+     }
+    }
+   },
+   "violationSeconds": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S5": 1142,
+    "S5_preExercise": 5
+   },
+   "peakTemperature": 37.57425666797147
+  }
+ ]
+}

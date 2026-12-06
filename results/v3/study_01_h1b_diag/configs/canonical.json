@@ -1,0 +1,659 @@
+{
+ "cells": {
+  "H2|admm|none": {
+   "allocator": "admm",
+   "block": "H2",
+   "budgetMargin": "none",
+   "ids": [
+    "bd15d34df67ce335",
+    "0efaa38ed7324128",
+    "688be0e40323a7aa",
+    "ad60860cd9bcc667",
+    "17e2b461ca917103",
+    "410fdc6ceb8c332f",
+    "96aebf3d5628a7e0",
+    "acbbd2e2331003f7",
+    "38f9bb7059d7f744",
+    "2cba4beff8099185"
+   ],
+   "scenario": "exercise_heat_dehydration",
+   "variant": "R2"
+  },
+  "H2|admm|sigma": {
+   "allocator": "admm",
+   "block": "H2",
+   "budgetMargin": "sigma",
+   "ids": [
+    "96ab5c7387ad2886",
+    "4ea984077fa59441",
+    "7f7d77b35d4894aa",
+    "374263a8c26129b2",
+    "5435df445b97749c",
+    "246f0d32cc01b586",
+    "ff126faf7ec0e10e",
+    "5d6777261a7521e6",
+    "8940192f3e79beda",
+    "a7847eb7bcedcd16"
+   ],
+   "scenario": "exercise_heat_dehydration",
+   "variant": "R2"
+  },
+  "H2|independent|none": {
+   "allocator": "independent",
+   "block": "H2",
+   "budgetMargin": "none",
+   "ids": [
+    "69c225c2063f7616",
+    "ffbc84ebed7bb089",
+    "ce8fd7e18ade2d87",
+    "d866af024d0e1f4b",
+    "561a64f6c0949b56",
+    "cf344e8cfeed1f8a",
+    "d775d2093b49c7b7",
+    "959439b89ba05b52",
+    "4d2d8b543da12dd5",
+    "279f4cd8fbc73aac"
+   ],
+   "scenario": "exercise_heat_dehydration",
+   "variant": "R2"
+  }
+ },
+ "runs": [
+  {
+   "cells": [
+    "H2|independent|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_independent_ring_none_seed1_69c225c2063f7616.json",
+   "id": "69c225c2063f7616",
+   "opts": {
+    "allocator": "independent",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 1,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|independent|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_independent_ring_none_seed2_ffbc84ebed7bb089.json",
+   "id": "ffbc84ebed7bb089",
+   "opts": {
+    "allocator": "independent",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 2,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|independent|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_independent_ring_none_seed3_ce8fd7e18ade2d87.json",
+   "id": "ce8fd7e18ade2d87",
+   "opts": {
+    "allocator": "independent",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 3,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|independent|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_independent_ring_none_seed4_d866af024d0e1f4b.json",
+   "id": "d866af024d0e1f4b",
+   "opts": {
+    "allocator": "independent",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 4,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|independent|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_independent_ring_none_seed5_561a64f6c0949b56.json",
+   "id": "561a64f6c0949b56",
+   "opts": {
+    "allocator": "independent",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 5,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|independent|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_independent_ring_none_seed6_cf344e8cfeed1f8a.json",
+   "id": "cf344e8cfeed1f8a",
+   "opts": {
+    "allocator": "independent",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 6,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|independent|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_independent_ring_none_seed7_d775d2093b49c7b7.json",
+   "id": "d775d2093b49c7b7",
+   "opts": {
+    "allocator": "independent",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 7,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|independent|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_independent_ring_none_seed8_959439b89ba05b52.json",
+   "id": "959439b89ba05b52",
+   "opts": {
+    "allocator": "independent",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 8,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|independent|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_independent_ring_none_seed9_4d2d8b543da12dd5.json",
+   "id": "4d2d8b543da12dd5",
+   "opts": {
+    "allocator": "independent",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 9,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|independent|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_independent_ring_none_seed10_279f4cd8fbc73aac.json",
+   "id": "279f4cd8fbc73aac",
+   "opts": {
+    "allocator": "independent",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 10,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_none_seed1_bd15d34df67ce335.json",
+   "id": "bd15d34df67ce335",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 1,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_none_seed2_0efaa38ed7324128.json",
+   "id": "0efaa38ed7324128",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 2,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_none_seed3_688be0e40323a7aa.json",
+   "id": "688be0e40323a7aa",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 3,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_none_seed4_ad60860cd9bcc667.json",
+   "id": "ad60860cd9bcc667",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 4,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_none_seed5_17e2b461ca917103.json",
+   "id": "17e2b461ca917103",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 5,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_none_seed6_410fdc6ceb8c332f.json",
+   "id": "410fdc6ceb8c332f",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 6,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_none_seed7_96aebf3d5628a7e0.json",
+   "id": "96aebf3d5628a7e0",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 7,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_none_seed8_acbbd2e2331003f7.json",
+   "id": "acbbd2e2331003f7",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 8,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_none_seed9_38f9bb7059d7f744.json",
+   "id": "38f9bb7059d7f744",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 9,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|none"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_none_seed10_2cba4beff8099185.json",
+   "id": "2cba4beff8099185",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "none",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 10,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|sigma"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_sigma_seed1_96ab5c7387ad2886.json",
+   "id": "96ab5c7387ad2886",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "sigma",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 1,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|sigma"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_sigma_seed2_4ea984077fa59441.json",
+   "id": "4ea984077fa59441",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "sigma",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 2,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|sigma"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_sigma_seed3_7f7d77b35d4894aa.json",
+   "id": "7f7d77b35d4894aa",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "sigma",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 3,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|sigma"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_sigma_seed4_374263a8c26129b2.json",
+   "id": "374263a8c26129b2",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "sigma",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 4,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|sigma"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_sigma_seed5_5435df445b97749c.json",
+   "id": "5435df445b97749c",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "sigma",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 5,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|sigma"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_sigma_seed6_246f0d32cc01b586.json",
+   "id": "246f0d32cc01b586",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "sigma",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 6,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|sigma"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_sigma_seed7_ff126faf7ec0e10e.json",
+   "id": "ff126faf7ec0e10e",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "sigma",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 7,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|sigma"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_sigma_seed8_5d6777261a7521e6.json",
+   "id": "5d6777261a7521e6",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "sigma",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 8,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|sigma"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_sigma_seed9_8940192f3e79beda.json",
+   "id": "8940192f3e79beda",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "sigma",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 9,
+    "topology": "ring"
+   }
+  },
+  {
+   "cells": [
+    "H2|admm|sigma"
+   ],
+   "file": "exercise_heat_dehydration_R2_admm_ring_sigma_seed10_a7847eb7bcedcd16.json",
+   "id": "a7847eb7bcedcd16",
+   "opts": {
+    "allocator": "admm",
+    "budgetMargin": "sigma",
+    "controller": "R2",
+    "guard": false,
+    "infoAction": false,
+    "noise": true,
+    "paramOverrides": {},
+    "scenario": "exercise_heat_dehydration",
+    "seed": 10,
+    "topology": "ring"
+   }
+  }
+ ],
+ "spec": {
+  "H2": {
+   "cells": [
+    {
+     "allocator": "independent",
+     "budgetMargin": "none"
+    },
+    {
+     "allocator": "admm",
+     "budgetMargin": "none"
+    },
+    {
+     "allocator": "admm",
+     "budgetMargin": "sigma"
+    }
+   ],
+   "scenario": "exercise_heat_dehydration",
+   "seeds": 10,
+   "variant": "R2"
+  },
+  "defaultMargin": "sigma",
+  "defaultTopology": "ring",
+  "noise": true,
+  "study": "study_01_h1b_diag",
+  "trajectoryResolutionSeconds": 5
+ }
+}

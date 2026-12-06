@@ -1,0 +1,78 @@
+\section{Problem formulation}\label{sec:problem}
+
+\subsection{The body as an environment}
+The environment is a deterministic discrete-time model of an adult (70\,kg, 22\,years, untrained; a scenario assumption) stepped every $\Delta t = 1$\,s, with additive process noise on the water deficit and core temperature. Its state is
+\begin{equation}
+x = \big(P_{a\mathrm{O_2}},\,P_{a\mathrm{CO_2}},\,R,\,G,\,I,\,T,\,l,\,Hb,\,W,\,Q_m,\,Q_s,\,Q_k,\,\dot V_{\mathrm{O_2}}\big),
+\end{equation}
+with arterial O$_2$ and CO$_2$ pressures [mmHg], heart rate $R$ [bpm], glucose $G$, insulin effect $I$, core temperature $T$ [\degC], lactate $l$, haemoglobin $Hb$, water deficit $W$ [L], the three regulated blood flows to muscle, skin and kidney $Q_m, Q_s, Q_k$ [L/min], and muscle oxygen uptake $\dot V_{\mathrm{O_2}}$ [mL\,O$_2$/min]. Blood volume is derived, $BV = BV_0 - 0.10\,W$. Exogenous inputs are the exercise intensity $E(t)\in[0,1]$ (fraction of the oxygen-uptake reserve) and the ambient conditions; both are known to the agents without preview.
+
+\subsection{Agents, observations and actions}
+Five agents act on the body (Table~\ref{tab:agents}). Agents never read the true state. They receive noisy samples $y = x + \sigma\,\mathcal N(0,1)$ of their own observations every second (sensor standard deviations in Appendix~\ref{app:params}), the known inputs, their own previous actions and messages. No agent observes cardiac output, the budget $B$ or the muscle-oxygen margin $\gO$; each flow-owning agent observes only its own flow.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Organ agents (contract \S5.2). Flow owners send a request $r_i$ and an urgency weight $w_i\in[0.1,10]$.}\label{tab:agents}
+\begin{tabularx}{\linewidth}{lXXl}
+\toprule
+Agent & Observes (noisy) & Acts on (bounded) & Requests\\
+\midrule
+Respiratory & $P_{a\mathrm{O_2}}$, $P_{a\mathrm{CO_2}}$ & ventilation $v\in[0,1]$ & --\\
+Cardiovascular & heart rate, own flow $Q_m$ & cardiac support $c\in[0,1]$ & muscle flow $r_m$\\
+Metabolic & glucose, lactate & insulin, glucagon $\in[0,1]$ & --\\
+Renal & hydration $BV/BV_0$, own flow $Q_k$ & water retention $\in[0,0.9]$ & kidney flow $r_k$\\
+Nervous & temperature, heart rate, own flow $Q_s$ & sweating $\in[0,0.025]$\,L/min & skin flow $r_s$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The shared blood-flow budget}
+The heart's output $CO = R\cdot SV/1000$ [L/min] first supplies beds that the agents do not regulate: brain, heart muscle and gut,
+\begin{equation}
+Q_{\mathrm{other}} = Q_{\mathrm{brain}} + 0.05\,CO + Q_{\mathrm{spl},0}\,(1-0.6\,E_{\mathrm{eff}}).
+\end{equation}
+What remains is the budget shared by muscle, skin and kidney,
+\begin{equation}\label{eq:budget}
+B(t) = CO(t) - Q_{\mathrm{other}}(t),\qquad \sum_{i\in\{m,s,k\}} \Qcmd_i(t) \le B(t).
+\end{equation}
+Equation~\eqref{eq:budget} is the coupling constraint of the multi-agent problem (Figure~\ref{fig:budget}). The commanded flows $\Qcmd_i$ come from an allocator every 5\,s. The flow states follow them with a first-order lag, and if the flows ever exceed $B$, the physics scales them down above fixed floors (a physical fallback), so that the flows actually delivered, $\Qphys_i$, always fit. The fallback keeps the model physical; the agents' task is to avoid needing it.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, box/.style={draw, rounded corners, minimum height=0.9cm, align=center, fill=white}, >=Stealth]
+\node[box, fill=green!8] (heart) {Heart\\cardiac output $CO$};
+\node[box, dashed, right=1.3cm of heart, minimum width=2.6cm] (B) {Budget $B = CO - Q_{\mathrm{other}}$\\$\sum_i Q^{\mathrm{cmd}}_i \le B$};
+\node[box, below=0.9cm of heart, fill=gray!8] (other) {Brain, heart muscle, gut\\$Q_{\mathrm{other}}$ (taken first)};
+\node[box, right=1.6cm of B, yshift=1.25cm, draw=green!50!black] (m) {Muscle $Q_m$\\requested by cardiovascular\\needs O$_2$: $\gO\ge 0$};
+\node[box, right=1.6cm of B, draw=orange!70!black] (s) {Skin $Q_s$\\requested by nervous\\sheds heat: $T\le 39$\,\degC};
+\node[box, right=1.6cm of B, yshift=-1.25cm, draw=blue!60!black] (k) {Kidney $Q_k$\\requested by renal\\perfusion: $Q_k\ge 0.6$};
+\draw[->, thick] (heart) -- (B);
+\draw[->, thick] (heart) -- (other);
+\draw[->, thick, green!50!black] (B.east) to[out=0,in=180] (m.west);
+\draw[->, thick, orange!70!black] (B.east) -- (s.west);
+\draw[->, thick, blue!60!black] (B.east) to[out=0,in=180] (k.west);
+\end{tikzpicture}
+\caption{The blood-flow budget conflict. During exercise in the heat the three requests together can exceed $B$; how the conflict is resolved is what the coordination modes differ in.}\label{fig:budget}
+\end{figure}
+
+\subsection{Safety specifications}
+Five STL specifications define safety (contract \S9). They are monitored after each run on the 1\,s trace from $t=0$ to $T_{\mathrm{end}}$; the always-specifications also appear as constraints inside the predictive controllers.
+\begin{table}[htbp]
+\centering\small
+\caption{STL specifications. Thresholds are design assumptions (Appendix~\ref{app:params}); $t_e$ is the end of exercise.}\label{tab:stl}
+\begin{tabularx}{\linewidth}{llX}
+\toprule
+Id & Formula & Meaning\\
+\midrule
+S1 & $\G_{[0,T_{\mathrm{end}}]}\,(\gO \ge 0)$ & muscle oxygen supply covers demand, $\gO = E_{\max}\,C_{a\mathrm{O_2}}\,\Qphys_m - \dot V_{\mathrm{O_2}}$\\
+S2 & $\G_{[0,T_{\mathrm{end}}]}\,(T \le 39\,^{\circ}\mathrm C)$ & core temperature stays below the limit\\
+S3 & $\G_{[0,T_{\mathrm{end}}]}\,(\Qphys_k \ge 0.6\ \mathrm{L/min})$ & kidney perfusion is maintained\\
+S4 & $\F_{[0,600]}\,(36.5 \le T \le 37.5)$ evaluated at $t_e$ & thermal recovery within 10\,min after exercise\\
+S5 & $\G_{[0,T_{\mathrm{end}}]}\,(B - \textstyle\sum_i \Qcmd_i \ge -\varepsilon)$, $\varepsilon = 0.01$\,L/min & commanded flows respect the true budget\\
+\bottomrule
+\end{tabularx}
+\end{table}
+S1, S2, S3 and S5 are safety properties; S4 is a bounded-liveness property. S5 is judged against the \emph{true} budget even when an allocator only knows an estimate.
+
+\subsection{The coordination question}
+Given partial, noisy observations and the coupling constraint~\eqref{eq:budget}, each agent must choose its actions and flow requests, and the system must split $B$, so that S1--S5 hold as well as possible. The budget is unobserved: it must be estimated from heart rate and blood volume, which different agents measure. The modes of Section~\ref{sec:arch} answer this with increasing amounts of communication, negotiation, prediction and reasoning about knowledge.

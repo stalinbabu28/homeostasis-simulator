@@ -1,0 +1,128 @@
+{
+  "version": "homeosim-web-2.1",
+  "durationSeconds": 900,
+  "initialState": {
+    "paO2": 95,
+    "co2": 40,
+    "heartRate": 72,
+    "perfusion": 1,
+    "glucose": 92,
+    "hydration": 1,
+    "temperature": 37,
+    "lactate": 1,
+    "hemoglobin": 14,
+    "insulinEffect": 0,
+    "respiratoryRate": 14
+  },
+  "baseline": {
+    "dt": 1,
+    "environment": "temperate",
+    "mode": "cooperative",
+    "topology": "original",
+    "messageDelay": 0,
+    "messageTTL": 30,
+    "memory": true,
+    "messages": true,
+    "coordination": true,
+    "capacity": 1,
+    "allocationStrategy": "greedy"
+  },
+  "scenarios": [
+    {
+      "id": "neutral_baseline",
+      "label": "Neutral baseline",
+      "schedule": []
+    },
+    {
+      "id": "exercise",
+      "label": "Exercise",
+      "schedule": [
+        {
+          "type": "exercise",
+          "start": 60,
+          "end": 360,
+          "magnitude": 0.7
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "label": "Heat exposure",
+      "schedule": [
+        {
+          "type": "heat",
+          "start": 60,
+          "end": 360,
+          "magnitude": 0.8
+        }
+      ]
+    },
+    {
+      "id": "low_oxygen_environment",
+      "label": "Low-oxygen environment",
+      "schedule": [
+        {
+          "type": "environment",
+          "start": 60,
+          "end": 360,
+          "environment": "low_oxygen"
+        }
+      ]
+    },
+    {
+      "id": "exercise_heat",
+      "label": "Combined exercise and heat",
+      "schedule": [
+        {
+          "type": "exercise",
+          "start": 60,
+          "end": 360,
+          "magnitude": 0.8
+        },
+        {
+          "type": "heat",
+          "start": 60,
+          "end": 360,
+          "magnitude": 1
+        }
+      ]
+    },
+    {
+      "id": "fluid_loss",
+      "label": "Dehydration / fluid loss",
+      "schedule": [
+        {
+          "type": "fluid_loss",
+          "start": 60,
+          "end": 360,
+          "magnitude": 0.8
+        }
+      ]
+    },
+    {
+      "id": "glucose_disturbance",
+      "label": "Glucose disturbance",
+      "schedule": [
+        {
+          "type": "glucose_drain",
+          "start": 60,
+          "end": 360,
+          "magnitude": 1
+        }
+      ]
+    }
+  ],
+  "allocationCapacities": [
+    1,
+    0.5,
+    0.3
+  ],
+  "topologies": [
+    "original",
+    "no_communication",
+    "bidirectional_ring",
+    "fully_connected"
+  ],
+  "stlProperties": "Existing PHYSIOLOGICAL_PROPERTIES; see docs/WEB_MODEL_CONTRACT.md.",
+  "epistemic": "Existing sixteen-world four-proposition model; see docs/WEB_MODEL_CONTRACT.md."
+}

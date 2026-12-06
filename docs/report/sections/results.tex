@@ -1,0 +1,260 @@
+\section{Results}\label{sec:results}
+All values are mean $\pm$ half-width of the 95\,\% $t$-interval over seeds, copied from the generated study summaries (Appendix~\ref{app:provenance}). ``S1\,s'' denotes seconds in violation of S1 on the 1\,s trace, and so on. Figures are the study's own figures, with the controller codes replaced by mode names.
+
+% --------------------------------------------------------------------------------------------------------
+\subsection{H1: communication topology and estimation}\label{sec:h1}
+\textbf{Question.} Does estimation accuracy follow graph connectivity, and does \mode{Cooperating} keep the pre-exercise fallback short on every topology?
+\textbf{Method.} \mode{Cooperating} on the main scenario on three graphs, 10 seeds each. RMSE is averaged over the agents that hold an estimate; the estimate coverage is given in brackets.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{H1: topology and estimation (main scenario, \mode{Cooperating}, $n = 10$).}\label{tab:h1}
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccccccc}
+\toprule
+Graph & $\lambda_2(L)$ & gap($W$) & RMSE $BV$ [L] & RMSE $Q_m$ [L/min] & RMSE $CO$ [L/min] & RMSE $\sum Q$ [L/min] & S1\,s & Peak $T$ [\degC]\\
+\midrule
+Original sparse & 0.000 & 0.000 & $0.0117\pm0.0004$ (0.400) & $0.3673\pm0.0014$ (0.400) & -- (0.000) & $11.3626\pm0.0317$ & $0.0\pm0.0$ & $38.267\pm0.004$\\
+Ring & 1.382 & 0.461 & $0.0084\pm0.0005$ (1.000) & $0.9917\pm0.0010$ (1.000) & $1.0420\pm0.0035$ (0.997) & $0.3939\pm0.0010$ & $19.1\pm0.7$ & $38.239\pm0.003$\\
+Fully connected & 5.000 & 1.000 & $0.0083\pm0.0005$ (1.000) & $0.8723\pm0.0009$ (1.000) & $0.9138\pm0.0035$ (0.999) & $0.2986\pm0.0009$ & $19.4\pm0.8$ & $38.239\pm0.003$\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.86\linewidth]{h1_rmse_vs_gap.pdf}
+\caption{H1: estimation RMSE against the spectral gap of $W$ (main scenario, \mode{Cooperating}).}\label{fig:h1}
+\end{figure}
+
+\textbf{Finding.} On the connected graphs, every agent eventually holds every estimate, and the errors fall with connectivity: muscle-flow RMSE 0.9917\,L/min on the ring against 0.8723 on the fully connected graph, and total-flow RMSE 0.3939 against 0.2986. The disconnected original sparse graph has three components. The apparently low muscle-flow RMSE there (0.3673) is averaged over only the two agents next to the seeder, while three of five agents never receive the quantity (coverage 0.400), and no agent ever holds a cardiac-output estimate. It is therefore \emph{not} evidence of better estimation. The pre-exercise fallback is 0.0\,s on every graph, because the main scenario starts fully hydrated.
+\textbf{Interpretation.} Connectivity determines \emph{who can know what}; a disconnected graph is a structural failure of estimation that an average RMSE hides. On the original sparse graph the hub never obtains a budget estimate, so \mode{Cooperating} falls back to passing requests through, which explains its 0.0\,s of S1 violation there (see H1b).
+
+% --------------------------------------------------------------------------------------------------------
+\subsection{H1b: dehydrated start and the price of the uncertainty margin}\label{sec:h1b}
+\textbf{Question.} Does H1 change when the body starts dehydrated, and why does the disconnected graph give the best S1 outcome?
+\textbf{Method.} H1 repeated on the dehydrated scenario (10 seeds per graph), plus a diagnostic on the ring graph comparing the independent allocator with ADMM with and without the uncertainty margin.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{H1b: dehydrated scenario, \mode{Cooperating} by graph (top) and allocator diagnostic on the ring graph (bottom), $n = 10$.}\label{tab:h1b}
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccccc}
+\toprule
+Graph & RMSE $Q_m$ [L/min] & RMSE $CO$ [L/min] & Pre-exercise fallback\,s & S1\,s & Peak $T$ [\degC]\\
+\midrule
+Original sparse & $0.5105\pm0.0019$ (0.400) & -- (0.000) & $0.0\pm0.0$ & $0.0\pm0.0$ & $38.362\pm0.008$\\
+Ring & $1.3815\pm0.0041$ (0.999) & $1.3133\pm0.0155$ (0.996) & $0.0\pm0.0$ & $11.7\pm1.2$ & $38.694\pm0.080$\\
+Fully connected & $1.2091\pm0.0038$ (1.000) & $1.1464\pm0.0140$ (0.998) & $0.0\pm0.0$ & $12.7\pm0.8$ & $38.720\pm0.084$\\
+\midrule
+Allocator (ring) & Peak $T$ [\degC] & S1\,s & S3\,s & S5\,s & $\min\gO$ [mL/min]\\
+\midrule
+Independent (\mode{Communicating}) & $38.353\pm0.010$ & $0.0\pm0.0$ & $0.0\pm0.0$ & $1758.5\pm70.7$ & $56.6\pm0.7$\\
+ADMM, no margin & $38.478\pm0.045$ & $0.1\pm0.2$ & $100.3\pm3.0$ & $937.2\pm62.1$ & $5.8\pm3.3$\\
+ADMM, $2\sigma$ margin (\mode{Cooperating}) & $38.694\pm0.080$ & $11.7\pm1.2$ & $313.0\pm169.3$ & $14.8\pm2.1$ & $-20.2\pm3.2$\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\textbf{Finding.} The pre-exercise fallback is again 0.0\,s on every graph: with the dehydration term in the heart-rate law, the resting budget already exceeds the resting flows without cardiac support, so the body compensates at rest without coordination. On the original sparse graph all 541 of 541 allocation calls have no budget estimate, so requests pass through. The ring graph with the independent allocator reproduces that outcome (S1 0.0\,s, peak $T$ 38.353 against 38.362\,\degC) at the price of 1758.5\,s of budget (S5) violation. ADMM without a margin cuts S5 to 937.2\,s; with the $2\sigma$ margin S5 falls to 14.8\,s, but S1 rises to 11.7\,s and S3 to 313.0\,s.
+\textbf{Interpretation.} The safety specifications trade off against each other. Honouring the budget (S5) means someone receives less blood. The margin makes the hub conservative about a budget it cannot observe, and the shortfall falls on muscle and kidney. The better S1 on the disconnected graph comes from \emph{not} enforcing the budget (overcommitment absorbed by the physical fallback), not from better estimation.
+
+% --------------------------------------------------------------------------------------------------------
+\subsection{H2: the cost of estimation and the cost of distribution}\label{sec:h2}
+\textbf{Question.} How much does allocating on the hub's estimated budget cost relative to the true budget, and how much does solving it with hub-based ADMM cost relative to a centralised solve on the same estimate?
+\textbf{Method.} \mode{Cooperating}'s agents on the main scenario (fully connected graph, 10 seeds) with six allocator--margin cells; differences paired by seed.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{H2: allocation on the main scenario ($n = 10$). The independent allocator is the \mode{Communicating} mode.}\label{tab:h2}
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llcccccccc}
+\toprule
+Allocator & Margin & S1\,s & S3\,s & S5\,s & $\min\gO$ & ADMM it. & Rel.\ gap & Abs.\ gap & Msgs ADMM\\
+\midrule
+Independent & none & $0.0\pm0.0$ & $0.0\pm0.0$ & $96.0\pm1.0$ & $45.2\pm0.7$ & 0.0 & -- & -- & 0\\
+Central, true $B$ & none & $10.2\pm0.7$ & $62.0\pm0.3$ & $4.9\pm0.5$ & $-12.4\pm0.7$ & 0.0 & -- & -- & 0\\
+Central, $\hat B$ & none & $7.9\pm2.7$ & $62.2\pm0.9$ & $20.5\pm5.6$ & $-12.3\pm3.4$ & 0.0 & -- & -- & 0\\
+Central, $\hat B$ & $2\sigma$ & $19.3\pm0.6$ & $68.9\pm1.0$ & $4.2\pm0.6$ & $-38.1\pm3.2$ & 0.1 & -- & -- & 0\\
+ADMM, $\hat B$ & none & $8.8\pm2.5$ & $62.2\pm0.9$ & $19.5\pm5.8$ & $-13.4\pm3.5$ & 6.3 & 0.0031 & 0.00851 & 22575\\
+ADMM, $\hat B$ & $2\sigma$ & $19.4\pm0.8$ & $68.9\pm1.0$ & $4.2\pm0.6$ & $-39.2\pm3.2$ & 6.8 & 0.0025 & 0.00922 & 24663\\
+\midrule
+\multicolumn{2}{l}{Paired difference} & $\Delta$S1\,s & $\Delta$S3\,s & $\Delta$S5\,s & $\Delta\min\gO$ & \multicolumn{4}{l}{}\\
+\midrule
+\multicolumn{2}{l}{estimated (none) $-$ true} & $-2.3\pm2.3$ & $0.2\pm0.9$ & $15.6\pm5.4$ & $0.1\pm3.1$ & \multicolumn{4}{l}{}\\
+\multicolumn{2}{l}{estimated ($2\sigma$) $-$ true} & $9.1\pm0.8$ & $6.9\pm1.0$ & $-0.7\pm0.6$ & $-25.7\pm2.9$ & \multicolumn{4}{l}{}\\
+\multicolumn{2}{l}{ADMM (none) $-$ estimated (none)} & $0.9\pm1.0$ & $0.0\pm0.0$ & $-1.0\pm0.7$ & $-1.1\pm0.1$ & \multicolumn{4}{l}{}\\
+\multicolumn{2}{l}{ADMM ($2\sigma$) $-$ estimated ($2\sigma$)} & $0.1\pm0.2$ & $0.0\pm0.0$ & $0.0\pm0.0$ & $-1.1\pm0.1$ & \multicolumn{4}{l}{}\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.86\linewidth]{h2_allocators.pdf}
+\caption{H2: allocator comparison (main scenario, mean and 95\,\% CI).}\label{fig:h2}
+\end{figure}
+
+\textbf{Finding.} Peak temperature is $38.239\pm0.003$\,\degC{} in every cell. The cost of estimation without a margin is $15.6\pm5.4$\,s more budget violation per run (S3 $0.2\pm0.9$\,s). The $2\sigma$ margin removes it (S5 $-0.7\pm0.6$\,s against the true budget) but costs $9.1\pm0.8$\,s of S1 and $25.7\pm2.9$\,mL/min of minimum muscle-oxygen margin. The cost of distribution is small: ADMM differs from the centralised solve on the same estimate by $0.0\pm0.0$\,s of S5 with the margin, with a mean relative optimality gap of 0.0025 on binding calls, at 24663 ADMM messages per run. With the margin, ADMM's S5 violation falls from 19.5\,s to 4.2\,s.
+\textbf{Interpretation.} Not knowing the budget costs more than distributing the decision. Hub-based ADMM matches the centralised solution closely at a moderate message cost; the uncertainty margin converts budget violations into muscle-oxygen shortfalls rather than removing the conflict.
+
+% --------------------------------------------------------------------------------------------------------
+\subsection{H3: comparison of the coordination modes}\label{sec:h3}
+\textbf{Question.} How do the modes compare on the safety specifications, physiology and cost?
+\textbf{Method.} Every mode on each scenario (10 seeds; 5 for the predictive modes on the mild and heat-at-rest scenarios).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{H3: main scenario, $n = 10$. S4 is the fraction of seeds satisfying thermal recovery.}\label{tab:h3}
+\setlength{\tabcolsep}{3.2pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccccccc}
+\toprule
+Mode & S1\,s & S2\,s & S3\,s & S4 & S5\,s & Peak $T$ [\degC] & $\min\gO$ [mL/min] & Water deficit [\% BM]\\
+\midrule
+\mode{Passive} & $3738.4\pm0.4$ & $3312.8\pm8.5$ & $0.0\pm0.0$ & 0.00 & $0.0\pm0.0$ & $42.000\pm0.000$ & $-1376.1\pm0.4$ & $0.323\pm0.361$\\
+\mode{Independent} & $0.0\pm0.0$ & $0.0\pm0.0$ & $0.0\pm0.0$ & 0.00 & $3354.3\pm6.5$ & $38.267\pm0.004$ & $45.2\pm0.7$ & $2.093\pm0.360$\\
+\mode{Cooperating} & $19.4\pm0.8$ & $0.0\pm0.0$ & $68.9\pm1.0$ & 0.00 & $4.2\pm0.6$ & $38.239\pm0.003$ & $-39.2\pm3.2$ & $2.065\pm0.358$\\
+\mode{Predictive} & $25.9\pm1.2$ & $0.0\pm0.0$ & $36.8\pm0.9$ & 1.00 & $0.6\pm1.1$ & $37.211\pm0.009$ & $-57.4\pm3.5$ & $2.299\pm0.356$\\
+\mode{Knowledge-aware} & $25.2\pm0.9$ & $0.0\pm0.0$ & $36.5\pm0.7$ & 1.00 & $0.6\pm1.1$ & $37.225\pm0.007$ & $-56.1\pm3.6$ & $2.312\pm0.356$\\
+\midrule
+ & \multicolumn{5}{c}{Robustness: S1 [mL/min], S2 [\degC], S3 [L/min], S4 [\degC], S5 [L/min]} & Effort [s] & Messages & MPC ms\\
+\midrule
+\mode{Passive} & $-1376.1\pm0.4$ & $-3.000\pm0.000$ & $0.500\pm0.000$ & $-4.487\pm0.002$ & $0.295\pm0.001$ & $0\pm0$ & 0 & --\\
+\mode{Independent} & $45.2\pm0.7$ & $0.733\pm0.004$ & $0.082\pm0.000$ & $-0.100\pm0.009$ & $-10.754\pm0.012$ & $3942\pm31$ & 0 & --\\
+\mode{Cooperating} & $-39.2\pm3.2$ & $0.761\pm0.003$ & $-0.298\pm0.000$ & $-0.092\pm0.009$ & $-0.638\pm0.022$ & $4917\pm69$ & 42683 & --\\
+\mode{Predictive} & $-57.4\pm3.5$ & $1.789\pm0.009$ & $-0.272\pm0.004$ & $0.485\pm0.006$ & $0.034\pm0.036$ & $6568\pm113$ & 78384 & 225.3\\
+\mode{Knowledge-aware} & $-56.1\pm3.6$ & $1.775\pm0.007$ & $-0.270\pm0.005$ & $0.471\pm0.009$ & $0.035\pm0.036$ & $6583\pm113$ & 78300 & 217.6\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{H3: other scenarios (peak $T$ [\degC], S1\,s, S3\,s, S5\,s, S4 fraction). $n = 10$, predictive modes $n = 5$ on mild and heat at rest.}\label{tab:h3-other}
+\setlength{\tabcolsep}{3.2pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccccc}
+\toprule
+Mode & Peak $T$ & S1\,s & S3\,s & S5\,s & S4\\
+\midrule
+\multicolumn{6}{l}{\emph{Drinking (50\,\% of sweat replaced)}}\\
+\mode{Passive} & $42.000\pm0.000$ & $3738.4\pm0.4$ & $0.0\pm0.0$ & $0.0\pm0.0$ & 0.00\\
+\mode{Independent} & $38.262\pm0.004$ & $0.0\pm0.0$ & $0.0\pm0.0$ & $3350.4\pm6.6$ & 0.00\\
+\mode{Cooperating} & $38.239\pm0.003$ & $19.4\pm0.8$ & $68.9\pm1.0$ & $3.8\pm0.5$ & 0.00\\
+\mode{Predictive} & $37.211\pm0.009$ & $26.1\pm1.2$ & $36.8\pm0.9$ & $0.6\pm1.1$ & 1.00\\
+\mode{Knowledge-aware} & $37.225\pm0.007$ & $25.2\pm0.9$ & $36.5\pm0.7$ & $0.6\pm1.1$ & 1.00\\
+\multicolumn{6}{l}{\emph{Mild (22\,\degC)}}\\
+\mode{Passive} & $40.867\pm0.024$ & $1945.4\pm0.4$ & $0.0\pm0.0$ & $0.0\pm0.0$ & 0.00\\
+\mode{Independent} & $38.050\pm0.007$ & $0.0\pm0.0$ & $0.0\pm0.0$ & $1578.5\pm6.7$ & 1.00\\
+\mode{Cooperating} & $38.017\pm0.007$ & $29.7\pm1.0$ & $86.2\pm1.3$ & $4.3\pm0.9$ & 1.00\\
+\mode{Predictive} & $37.235\pm0.015$ & $31.8\pm1.6$ & $52.8\pm2.7$ & $0.0\pm0.0$ & 1.00\\
+\mode{Knowledge-aware} & $37.248\pm0.013$ & $31.8\pm1.6$ & $52.2\pm2.2$ & $0.0\pm0.0$ & 1.00\\
+\multicolumn{6}{l}{\emph{Heat at rest (35\,\degC)}}\\
+\mode{Passive} & $37.807\pm0.018$ & $0.0\pm0.0$ & $0.0\pm0.0$ & $0.0\pm0.0$ & --\\
+\mode{Independent} & $37.328\pm0.006$ & $0.0\pm0.0$ & $0.0\pm0.0$ & $0.0\pm0.0$ & --\\
+\mode{Cooperating} & $37.328\pm0.006$ & $0.0\pm0.0$ & $0.0\pm0.0$ & $0.0\pm0.0$ & --\\
+\mode{Predictive} & $37.065\pm0.004$ & $0.0\pm0.0$ & $0.0\pm0.0$ & $0.0\pm0.0$ & --\\
+\mode{Knowledge-aware} & $37.102\pm0.015$ & $0.0\pm0.0$ & $0.0\pm0.0$ & $0.0\pm0.0$ & --\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.49\linewidth]{h3_temperature.pdf}\hfill
+\includegraphics[width=0.49\linewidth]{h3_gO2.pdf}
+\caption{H3, main scenario: core temperature (left) and muscle-oxygen margin $\gO$ (right) per mode, mean $\pm$ 1 SD over seeds.}\label{fig:h3-traces}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.58\linewidth]{h3_flows_budget.pdf}\hfill
+\includegraphics[width=0.41\linewidth]{h3_robustness.pdf}
+\caption{H3, main scenario: commanded flows against the true budget for \mode{Independent}, \mode{Cooperating} and \mode{Predictive} (left); STL robustness per specification and mode (right, mean and 95\,\% CI).}\label{fig:h3-flows}
+\end{figure}
+
+\textbf{Finding.} Without control (\mode{Passive}) the body overheats to the model's ceiling of 42.000\,\degC{} and muscles are short of oxygen for 3738.4\,s. \mode{Independent} keeps S1, S2 and S3 at 0.0\,s but violates the budget for 3354.3\,s: the organs simply ask for more than exists, and the physical fallback absorbs the excess. \mode{Cooperating} respects the budget (4.2\,s) at the cost of short onset windows of muscle-oxygen and kidney shortfall (19.4\,s and 68.9\,s). The predictive modes give the lowest peak temperature (37.211 and 37.225\,\degC{} against 38.239\,\degC{} for \mode{Cooperating}), the only thermal recovery after exercise (S4 1.00), the smallest S3 and S5 violations among the budget-respecting modes, but \emph{more} muscle-oxygen violation (25.9 and 25.2\,s) and a lower minimum margin ($-57.4$ and $-56.1$\,mL/min). They also use more control effort and more messages (78384 and 78300 per run, against 42683 for \mode{Cooperating}). The ranking is the same with drinking; on the mild scenario the predictive modes again have the lowest peak temperature (37.235\,\degC) and zero budget violation; at rest in the heat no mode violates S1, S3 or S5.
+\textbf{Interpretation.} Planning ahead with the budget as a constraint shifts blood toward cooling and kidney perfusion early, which pays off in temperature and recovery. The predictive controllers deliberately operate closer to the muscle-oxygen limit. Their S1 constraint is soft, and the short onset windows come from the 60\,s heart-rate lag against the faster rise of oxygen uptake. No mode dominates on every specification: the comparison is a trade-off between specifications, which the STL robustness makes explicit.
+
+% --------------------------------------------------------------------------------------------------------
+\subsection{H4: knowledge and the cost of not knowing}\label{sec:h4}
+\textbf{Question.} What does the epistemic guard cost, and does the query reduce the time the nervous agent does not know whether the muscles are safe?
+\textbf{Method.} Main scenario, fully connected graph, 10 seeds: \mode{Predictive}, \mode{Knowledge-aware} with the guard only, and \mode{Knowledge-aware} with guard and query.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{H4: knowledge of the nervous agent (main scenario, $n = 10$).}\label{tab:h4}
+\setlength{\tabcolsep}{3.2pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccccccc}
+\toprule
+Variant & Guard active\,s & Does not know\,s & Knows\,s & Queries & S4 & Robustness S4 [\degC] & Peak $T$ [\degC] & S1\,s\\
+\midrule
+\mode{Predictive} & -- & $838.5\pm7.9$ & $3624.5\pm8.0$ & 0.0 & 1.00 & $0.485\pm0.006$ & $37.211\pm0.009$ & $25.9\pm1.2$\\
+Guard only & $876.1\pm8.0$ & $838.3\pm7.8$ & $3624.9\pm8.0$ & 0.0 & 1.00 & $0.473\pm0.009$ & $37.394\pm0.015$ & $25.2\pm0.9$\\
+Guard + query & $721.5\pm10.8$ & $704.5\pm10.4$ & $3779.5\pm10.8$ & 59.6 & 1.00 & $0.471\pm0.009$ & $37.225\pm0.007$ & $25.2\pm0.9$\\
+\midrule
+\multicolumn{9}{l}{Interval coverage of the true $\gO$ per agent (target $\approx 0.95$ for $z = 2$) and budget coverage ($\hat B - 2\sigma_B \le B$):}\\
+\multicolumn{9}{l}{\mode{Predictive}: cardiovascular 0.693, metabolic 0.850, nervous 0.850, renal 0.850, respiratory 0.784; budget 0.999}\\
+\multicolumn{9}{l}{Guard only: 0.685, 0.844, 0.844, 0.844, 0.778; budget 0.999}\\
+\multicolumn{9}{l}{Guard + query: 0.692, 0.849, 0.860, 0.849, 0.783; budget 0.999}\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.86\linewidth]{h4_cost_of_not_knowing.pdf}
+\caption{H4: the cost of not knowing (main scenario, mean and 95\,\% CI).}\label{fig:h4}
+\end{figure}
+
+\textbf{Finding.} Over 30 runs the knowledge of muscle safety is factive: 0 ticks in which any agent knew the muscles were safe while $\gO < 0$. The guard alone blocks risky skin-flow requests for 876.1\,s per run and raises peak temperature to 37.394\,\degC. Adding the query reduces the nervous agent's does-not-know-whether time by $133.8\pm5.5$\,s per run (paired), the guard-active time by $154.6\pm6.0$\,s and peak temperature by $0.169\pm0.011$\,\degC, at 59.6 queries per run, and S4 robustness changes by only $-0.002\pm0.002$\,\degC. Interval coverage is below the nominal level (0.685--0.860), while the budget margin covers the true budget in 0.999 of the calls.
+\textbf{Interpretation.} Requiring knowledge before a risky action has a measurable cost (higher temperature), and the right information at the right time recovers most of it. Factivity held despite under-coverage. This is not guaranteed in general: the intervals are overconfident mainly during flow ramps at exercise onset, when the consensus estimate of muscle flow lags.
+
+% --------------------------------------------------------------------------------------------------------
+\subsection{H5: sensitivity to assumed parameters}\label{sec:h5}
+\textbf{Question.} Is the ranking of \mode{Independent}, \mode{Cooperating} and \mode{Predictive} on peak temperature, S1 and S3 preserved when one assumed parameter changes by $\pm25$\,\%?
+\textbf{Method.} Main scenario; one-at-a-time factors 0.75 and 1.25 on $a_{sv}$, $k_c$, $Q_{\mathrm{skin,sat}}$, $E_{\max}$ and $k_T$ ($n = 10$, 10 and 5). The perturbation changes the plant and every agent's internal model together, so it tests the robustness of the conclusions to the assumptions, not plant--model mismatch.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{H5: ranking preserved? (Baseline: peak $T$ \mode{Predictive} $<$ \mode{Cooperating} $<$ \mode{Independent}; S1\,s \mode{Independent} $<$ \mode{Cooperating} $<$ \mode{Predictive}; S3\,s \mode{Independent} $<$ \mode{Predictive} $<$ \mode{Cooperating}.)}\label{tab:h5}
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llcccc}
+\toprule
+Parameter & Value ($\times0.75$ / $\times1.25$) & Peak $T$ & S1\,s & S3\,s & $\Delta$S3\,s \mode{Cooperating} / \mode{Predictive} at $\times0.75$\\
+\midrule
+$a_{sv}$ & 0.1500 / 0.2500 & yes / yes & yes / yes & yes / yes & 13.2 / 12.8\\
+$k_c$ & 13.5000 / 22.5000 & yes / yes & yes / yes & yes / yes & 7.0 / 4.0\\
+$Q_{\mathrm{skin,sat}}$ & 1.1250 / 1.8750 & yes / yes & yes / yes & yes / yes & 0.0 / 0.2\\
+$E_{\max}$ & 0.5625 / 0.9375 & no / no & no / no & yes / yes & 3515.2 / 1261.0\\
+$k_T$ & 6.0000 / 10.0000 & yes / yes & yes / yes & yes / yes & 0.4 / 0.2\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.86\linewidth]{h5_ranking.pdf}
+\caption{H5: ranking under one-at-a-time perturbations (green: identical to the unperturbed ranking on the same seeds; red: changed).}\label{fig:h5}
+\end{figure}
+
+\textbf{Finding.} The ranking is preserved in 26 of 30 (perturbation $\times$ metric) comparisons. The conclusions are robust to $a_{sv}$, $k_c$, $Q_{\mathrm{skin,sat}}$ and $k_T$, and sensitive only to $E_{\max}$. At $E_{\max}\times0.75 = 0.5625$ the peak-temperature ranking reverses (\mode{Independent} $<$ \mode{Cooperating} $<$ \mode{Predictive}) with partly separated confidence intervals, and S3 violations explode (3515.2\,s for \mode{Cooperating}, 1261.0\,s for \mode{Predictive}). At $\times1.25 = 0.9375$ every flipped pair has overlapping intervals.
+\textbf{Interpretation.} $E_{\max}$ sets how much blood the muscles need for a given oxygen demand, and so how tight the budget conflict is. The study uses $E_{\max} = 0.75$, an approximate textbook value classified as an assumption. This value is conservative: in a sourced measurement, control-leg fractional O$_2$ extraction at maximal exercise was $85\pm3$\,\%~\cite{calbet2006}, and leg O$_2$ extraction approaches about 90--95\,\% in people with a high maximal oxygen uptake~\cite{apha2020}. The lower perturbation ($0.5625$) lies below these values; the upper one ($0.9375$) is within the range reported for highly fit people, and there the ranking changes only within overlapping intervals. A higher, better-sourced $E_{\max}$ would make the muscle-oxygen constraint less binding for all modes.
+
+% --------------------------------------------------------------------------------------------------------
+\subsection{Validation against the literature}\label{sec:validation}
+Single-seed runs on the ring graph (noise on) were compared with literature values (Table~\ref{tab:validation}). The analytic rise of cardiac output per unit of oxygen uptake without cardiac support is 5.18\,L/L, and the heart rate predicted from heart-rate reserve at $E = 0.62$ is 146.8\,bpm.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Validation (seed 1, ring graph). Temperature and heart-rate rises per 1\,\% body-mass loss compare no drinking with 50\,\% replacement at the end of exercise.}\label{tab:validation}
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccccc}
+\toprule
+Mode & $\Delta CO/\Delta\dot V_{\mathrm{O_2}}$ [L/L] & HR end of exercise & $\Delta T$ per 1\,\% [\degC] & $\Delta$HR per 1\,\% [bpm] & $P_{a\mathrm{CO_2}}$ exercise [mmHg] & VE/VCO2\\
+ & lit.\ 5--6 & [bpm] & lit.\ 0.12--0.25 & lit.\ 3--5 & isocapnia $\approx 40$ & typical 25--30\\
+\midrule
+\mode{Independent} & 6.75 & 171.3 & 0.009 & 3.01 & 42.15 (41.69--42.62) & 25.61\\
+\mode{Cooperating} & 7.60 & 176.4 & 0.000 & 3.67 & 42.15 (41.69--42.62) & 25.61\\
+\mode{Predictive} & 7.39 & 170.7 & 0.000 & 3.64 & 42.15 (41.69--42.62) & 25.61\\
+\mode{Knowledge-aware} & 7.39 & 170.7 & 0.000 & 3.64 & 42.15 (41.69--42.62) & 25.61\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+The heart-rate response to dehydration lies within the literature range (3.01--3.67\,bpm per \%), and arterial CO$_2$ stays near isocapnia (mean 42.15\,mmHg). Cardiac output rises more steeply than the literature value (6.75--7.60 against 5--6\,L/L) because cardiac support, heat and dehydration terms add to the exercise response. The temperature response to dehydration is far below the literature range (0.000--0.009\,\degC{} per \%), because no mechanism in the model reduces sweating or skin flow with dehydration. VE/VCO2 is reported but nearly tautological in this model, and its typical range is unsourced.

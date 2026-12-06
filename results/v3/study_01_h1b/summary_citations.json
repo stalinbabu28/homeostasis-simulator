@@ -1,0 +1,1341 @@
+{
+ "sources": {
+  "aggregate": "aggregate/aggregate.json",
+  "timing": "aggregate/timing.json",
+  "derived": "report_derived.json"
+ },
+ "cites": [
+  {
+   "offset": 175,
+   "path": [
+    "runCount"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "30"
+  },
+  {
+   "offset": 191,
+   "path": [
+    "requestedRuns"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "30"
+  },
+  {
+   "offset": 712,
+   "path": [
+    "caps",
+    "admmNotConvergedCalls"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "370"
+  },
+  {
+   "offset": 720,
+   "path": [
+    "caps",
+    "admmRunsWithNotConverged"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "20"
+  },
+  {
+   "offset": 813,
+   "path": [
+    "caps",
+    "mpcMaxIterDecisions"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "0"
+  },
+  {
+   "offset": 818,
+   "path": [
+    "caps",
+    "mpcDecisions"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "0"
+  },
+  {
+   "offset": 824,
+   "path": [
+    "caps",
+    "mpcRunsWithMaxIter"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "0"
+  },
+  {
+   "offset": 906,
+   "path": [
+    "caps",
+    "mpcS2RowActiveDecisions"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "0"
+  },
+  {
+   "offset": 1290,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "n"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "10"
+  },
+  {
+   "offset": 1428,
+   "path": [
+    "H1",
+    "samples"
+   ],
+   "decimals": 0,
+   "source": "derived",
+   "text": "2701"
+  },
+  {
+   "offset": 1911,
+   "path": [
+    "blocks",
+    "H1",
+    "rows",
+    0,
+    "lambda2L"
+   ],
+   "decimals": 3,
+   "source": "aggregate",
+   "text": "0.000"
+  },
+  {
+   "offset": 1919,
+   "path": [
+    "blocks",
+    "H1",
+    "rows",
+    0,
+    "spectralGapW"
+   ],
+   "decimals": 3,
+   "source": "aggregate",
+   "text": "0.000"
+  },
+  {
+   "offset": 1927,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_BV",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0118"
+  },
+  {
+   "offset": 1936,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_BV",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0005"
+  },
+  {
+   "offset": 1944,
+   "path": [
+    "H1",
+    "rows",
+    0,
+    "coverage",
+    "BV"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "0.400"
+  },
+  {
+   "offset": 1953,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_CaO2",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "17.4391"
+  },
+  {
+   "offset": 1963,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_CaO2",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.5611"
+  },
+  {
+   "offset": 1971,
+   "path": [
+    "H1",
+    "rows",
+    0,
+    "coverage",
+    "CaO2"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "0.400"
+  },
+  {
+   "offset": 1980,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_Qm",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.5105"
+  },
+  {
+   "offset": 1989,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_Qm",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0019"
+  },
+  {
+   "offset": 1997,
+   "path": [
+    "H1",
+    "rows",
+    0,
+    "coverage",
+    "Qm"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "0.400"
+  },
+  {
+   "offset": 2006,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_CO",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "–"
+  },
+  {
+   "offset": 2009,
+   "path": [
+    "H1",
+    "rows",
+    0,
+    "coverage",
+    "CO"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "0.000"
+  },
+  {
+   "offset": 2018,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_sumQ",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "11.5730"
+  },
+  {
+   "offset": 2028,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_sumQ",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0216"
+  },
+  {
+   "offset": 2036,
+   "path": [
+    "H1",
+    "rows",
+    0,
+    "coverage",
+    "sumQ"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "1.000"
+  },
+  {
+   "offset": 2045,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_sumR",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "12.3922"
+  },
+  {
+   "offset": 2055,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_sumR",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0021"
+  },
+  {
+   "offset": 2063,
+   "path": [
+    "H1",
+    "rows",
+    0,
+    "coverage",
+    "sumR"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "1.000"
+  },
+  {
+   "offset": 2072,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "fallbackPreExercise",
+    "mean"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "0.0"
+  },
+  {
+   "offset": 2078,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "fallbackPreExercise",
+    "halfWidth95"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "0.0"
+  },
+  {
+   "offset": 2084,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "viol_S1",
+    "mean"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "0.0"
+  },
+  {
+   "offset": 2090,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "viol_S1",
+    "halfWidth95"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "0.0"
+  },
+  {
+   "offset": 2096,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "peakTemperature",
+    "mean"
+   ],
+   "decimals": 3,
+   "source": "aggregate",
+   "text": "38.362"
+  },
+  {
+   "offset": 2105,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "peakTemperature",
+    "halfWidth95"
+   ],
+   "decimals": 3,
+   "source": "aggregate",
+   "text": "0.008"
+  },
+  {
+   "offset": 2122,
+   "path": [
+    "blocks",
+    "H1",
+    "rows",
+    1,
+    "lambda2L"
+   ],
+   "decimals": 3,
+   "source": "aggregate",
+   "text": "1.382"
+  },
+  {
+   "offset": 2130,
+   "path": [
+    "blocks",
+    "H1",
+    "rows",
+    1,
+    "spectralGapW"
+   ],
+   "decimals": 3,
+   "source": "aggregate",
+   "text": "0.461"
+  },
+  {
+   "offset": 2138,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_BV",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0086"
+  },
+  {
+   "offset": 2147,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_BV",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0006"
+  },
+  {
+   "offset": 2155,
+   "path": [
+    "H1",
+    "rows",
+    1,
+    "coverage",
+    "BV"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "0.999"
+  },
+  {
+   "offset": 2164,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_CaO2",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "17.5600"
+  },
+  {
+   "offset": 2174,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_CaO2",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.5772"
+  },
+  {
+   "offset": 2182,
+   "path": [
+    "H1",
+    "rows",
+    1,
+    "coverage",
+    "CaO2"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "0.999"
+  },
+  {
+   "offset": 2191,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_Qm",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "1.3815"
+  },
+  {
+   "offset": 2200,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_Qm",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0041"
+  },
+  {
+   "offset": 2208,
+   "path": [
+    "H1",
+    "rows",
+    1,
+    "coverage",
+    "Qm"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "0.999"
+  },
+  {
+   "offset": 2217,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_CO",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "1.3133"
+  },
+  {
+   "offset": 2226,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_CO",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0155"
+  },
+  {
+   "offset": 2234,
+   "path": [
+    "H1",
+    "rows",
+    1,
+    "coverage",
+    "CO"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "0.996"
+  },
+  {
+   "offset": 2243,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_sumQ",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.5418"
+  },
+  {
+   "offset": 2252,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_sumQ",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0010"
+  },
+  {
+   "offset": 2260,
+   "path": [
+    "H1",
+    "rows",
+    1,
+    "coverage",
+    "sumQ"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "1.000"
+  },
+  {
+   "offset": 2269,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_sumR",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "1.2589"
+  },
+  {
+   "offset": 2278,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_sumR",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0002"
+  },
+  {
+   "offset": 2286,
+   "path": [
+    "H1",
+    "rows",
+    1,
+    "coverage",
+    "sumR"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "1.000"
+  },
+  {
+   "offset": 2295,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "fallbackPreExercise",
+    "mean"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "0.0"
+  },
+  {
+   "offset": 2301,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "fallbackPreExercise",
+    "halfWidth95"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "0.0"
+  },
+  {
+   "offset": 2307,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "viol_S1",
+    "mean"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "11.7"
+  },
+  {
+   "offset": 2314,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "viol_S1",
+    "halfWidth95"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "1.2"
+  },
+  {
+   "offset": 2320,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "peakTemperature",
+    "mean"
+   ],
+   "decimals": 3,
+   "source": "aggregate",
+   "text": "38.694"
+  },
+  {
+   "offset": 2329,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "peakTemperature",
+    "halfWidth95"
+   ],
+   "decimals": 3,
+   "source": "aggregate",
+   "text": "0.080"
+  },
+  {
+   "offset": 2346,
+   "path": [
+    "blocks",
+    "H1",
+    "rows",
+    2,
+    "lambda2L"
+   ],
+   "decimals": 3,
+   "source": "aggregate",
+   "text": "5.000"
+  },
+  {
+   "offset": 2354,
+   "path": [
+    "blocks",
+    "H1",
+    "rows",
+    2,
+    "spectralGapW"
+   ],
+   "decimals": 3,
+   "source": "aggregate",
+   "text": "1.000"
+  },
+  {
+   "offset": 2362,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_BV",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0085"
+  },
+  {
+   "offset": 2371,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_BV",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0006"
+  },
+  {
+   "offset": 2379,
+   "path": [
+    "H1",
+    "rows",
+    2,
+    "coverage",
+    "BV"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "1.000"
+  },
+  {
+   "offset": 2388,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_CaO2",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "17.5636"
+  },
+  {
+   "offset": 2398,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_CaO2",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.5764"
+  },
+  {
+   "offset": 2406,
+   "path": [
+    "H1",
+    "rows",
+    2,
+    "coverage",
+    "CaO2"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "1.000"
+  },
+  {
+   "offset": 2415,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_Qm",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "1.2091"
+  },
+  {
+   "offset": 2424,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_Qm",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0038"
+  },
+  {
+   "offset": 2432,
+   "path": [
+    "H1",
+    "rows",
+    2,
+    "coverage",
+    "Qm"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "1.000"
+  },
+  {
+   "offset": 2441,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_CO",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "1.1464"
+  },
+  {
+   "offset": 2450,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_CO",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0140"
+  },
+  {
+   "offset": 2458,
+   "path": [
+    "H1",
+    "rows",
+    2,
+    "coverage",
+    "CO"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "0.998"
+  },
+  {
+   "offset": 2467,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_sumQ",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.3962"
+  },
+  {
+   "offset": 2476,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_sumQ",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0015"
+  },
+  {
+   "offset": 2484,
+   "path": [
+    "H1",
+    "rows",
+    2,
+    "coverage",
+    "sumQ"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "1.000"
+  },
+  {
+   "offset": 2493,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_sumR",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "1.0871"
+  },
+  {
+   "offset": 2502,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_sumR",
+    "halfWidth95"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0001"
+  },
+  {
+   "offset": 2510,
+   "path": [
+    "H1",
+    "rows",
+    2,
+    "coverage",
+    "sumR"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "1.000"
+  },
+  {
+   "offset": 2519,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "fallbackPreExercise",
+    "mean"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "0.0"
+  },
+  {
+   "offset": 2525,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "fallbackPreExercise",
+    "halfWidth95"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "0.0"
+  },
+  {
+   "offset": 2531,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "viol_S1",
+    "mean"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "12.7"
+  },
+  {
+   "offset": 2538,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "viol_S1",
+    "halfWidth95"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "0.8"
+  },
+  {
+   "offset": 2544,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "peakTemperature",
+    "mean"
+   ],
+   "decimals": 3,
+   "source": "aggregate",
+   "text": "38.720"
+  },
+  {
+   "offset": 2553,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "peakTemperature",
+    "halfWidth95"
+   ],
+   "decimals": 3,
+   "source": "aggregate",
+   "text": "0.084"
+  },
+  {
+   "offset": 2841,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_Qm",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "1.2091"
+  },
+  {
+   "offset": 2872,
+   "path": [
+    "H1",
+    "rows",
+    2,
+    "coverage",
+    "Qm"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "1.000"
+  },
+  {
+   "offset": 2883,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_Qm",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "1.3815"
+  },
+  {
+   "offset": 2908,
+   "path": [
+    "H1",
+    "rows",
+    1,
+    "coverage",
+    "Qm"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "0.999"
+  },
+  {
+   "offset": 2938,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_Qm",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.5105"
+  },
+  {
+   "offset": 2973,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "agentsWithEstimate_Qm",
+    "mean"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "2"
+  },
+  {
+   "offset": 3016,
+   "path": [
+    "H1",
+    "rows",
+    0,
+    "neverCount",
+    "Qm"
+   ],
+   "decimals": 0,
+   "source": "derived",
+   "text": "3"
+  },
+  {
+   "offset": 3058,
+   "path": [
+    "H1",
+    "rows",
+    0,
+    "coverage",
+    "Qm"
+   ],
+   "decimals": 3,
+   "source": "derived",
+   "text": "0.400"
+  },
+  {
+   "offset": 3132,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "rmse_BV",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0085"
+  },
+  {
+   "offset": 3140,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "rmse_BV",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0086"
+  },
+  {
+   "offset": 3151,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "rmse_BV",
+    "mean"
+   ],
+   "decimals": 4,
+   "source": "aggregate",
+   "text": "0.0118"
+  },
+  {
+   "offset": 3220,
+   "path": [
+    "cells",
+    "H1|full",
+    "stats",
+    "fallbackPreExercise",
+    "mean"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "0.0"
+  },
+  {
+   "offset": 3235,
+   "path": [
+    "cells",
+    "H1|ring",
+    "stats",
+    "fallbackPreExercise",
+    "mean"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "0.0"
+  },
+  {
+   "offset": 3253,
+   "path": [
+    "cells",
+    "H1|original_sym",
+    "stats",
+    "fallbackPreExercise",
+    "mean"
+   ],
+   "decimals": 1,
+   "source": "aggregate",
+   "text": "0.0"
+  },
+  {
+   "offset": 5065,
+   "path": [
+    "caps",
+    "admmNotConvergedCalls"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "370"
+  },
+  {
+   "offset": 5106,
+   "path": [
+    "caps",
+    "admmRunsWithNotConverged"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "20"
+  },
+  {
+   "offset": 5158,
+   "path": [
+    "caps",
+    "mpcMaxIterDecisions"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "0"
+  },
+  {
+   "offset": 5163,
+   "path": [
+    "caps",
+    "mpcDecisions"
+   ],
+   "decimals": 0,
+   "source": "aggregate",
+   "text": "0"
+  },
+  {
+   "offset": 5180,
+   "path": [
+    "caps",
+    "mpcMaxIterPercent"
+   ],
+   "decimals": 1,
+   "source": "derived",
+   "text": "–"
+  }
+ ]
+}

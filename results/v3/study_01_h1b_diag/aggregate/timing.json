@@ -1,0 +1,51 @@
+{
+ "cells": {
+  "H2|admm|none": {
+   "wallClockSeconds": {
+    "ci95": [
+     0.5783226190835538,
+     0.6416773809164464
+    ],
+    "halfWidth95": 0.03167738091644639,
+    "max": 0.673,
+    "mean": 0.6100000000000001,
+    "min": 0.55,
+    "n": 10,
+    "nMissing": 0,
+    "std": 0.044281925081108314
+   }
+  },
+  "H2|admm|sigma": {
+   "wallClockSeconds": {
+    "ci95": [
+     0.5438331996237404,
+     0.5915668003762597
+    ],
+    "halfWidth95": 0.023866800376259677,
+    "max": 0.639,
+    "mean": 0.5677000000000001,
+    "min": 0.523,
+    "n": 10,
+    "nMissing": 0,
+    "std": 0.033363486361922996
+   }
+  },
+  "H2|independent|none": {
+   "wallClockSeconds": {
+    "ci95": [
+     0.4414914720393017,
+     0.4857085279606983
+    ],
+    "halfWidth95": 0.022108527960698312,
+    "max": 0.507,
+    "mean": 0.4636,
+    "min": 0.412,
+    "n": 10,
+    "nMissing": 0,
+    "std": 0.03090559100802888
+   }
+  }
+ },
+ "cpuSecondsTotal": 16.413,
+ "note": "Wall-clock, non-deterministic (machine load, 6 parallel processes)."
+}

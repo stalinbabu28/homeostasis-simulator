@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#496e60"/></marker><marker id="arrb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#426b94"/></marker></defs>
+<rect width="100%" height="100%" fill="#fbfcfa"/>
+<text x="800" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#20352e">How five agents control one virtual body</text>
+<text x="800" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#54645d">Online control loop · environment owns and updates the shared physiological state</text>
+<rect x="490" y="82" width="620" height="76" rx="14" fill="#e7f0e9" stroke="#5f8c6d" stroke-width="3"/>
+<text x="800" y="113" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#244331">SHARED ENVIRONMENT STATE + DISTURBANCES</text>
+<text x="800" y="140" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#334b3d">global truth stays here · local observation fields go to each agent</text>
+<path d="M800 158 L800 177 M165 177 L1425 177" fill="none" stroke="#789286" stroke-width="2"/>
+<g stroke="#789286" stroke-width="2" marker-end="url(#arr)"><line x1="165" y1="177" x2="165" y2="192"/><line x1="480" y1="177" x2="480" y2="192"/><line x1="795" y1="177" x2="795" y2="192"/><line x1="1110" y1="177" x2="1110" y2="192"/><line x1="1425" y1="177" x2="1425" y2="192"/></g>
+<g font-family="Arial,sans-serif">
+<g><rect x="35" y="196" width="260" height="132" rx="12" fill="#fff" stroke="#4b7898" stroke-width="3"/><text x="165" y="229" text-anchor="middle" font-size="19" font-weight="700" fill="#24445a">Respiratory</text><text x="165" y="265" text-anchor="middle" font-size="15" fill="#33434b">Observes: PaO₂ · CO₂</text><text x="165" y="298" text-anchor="middle" font-size="15" fill="#33434b">Action: ventilation</text></g>
+<g><rect x="350" y="196" width="260" height="132" rx="12" fill="#fff" stroke="#557b9d" stroke-width="3"/><text x="480" y="229" text-anchor="middle" font-size="19" font-weight="700" fill="#24445a">Cardiovascular</text><text x="480" y="265" text-anchor="middle" font-size="15" fill="#33434b">Observes: perfusion · O₂ delivery</text><text x="480" y="298" text-anchor="middle" font-size="15" fill="#33434b">Requests: cardiac support</text></g>
+<g><rect x="665" y="196" width="260" height="132" rx="12" fill="#fff" stroke="#a98745" stroke-width="3"/><text x="795" y="229" text-anchor="middle" font-size="19" font-weight="700" fill="#5f4a20">Metabolic</text><text x="795" y="265" text-anchor="middle" font-size="15" fill="#33434b">Observes: glucose · lactate</text><text x="795" y="298" text-anchor="middle" font-size="15" fill="#33434b">Actions: insulin / glucagon</text></g>
+<g><rect x="980" y="196" width="260" height="132" rx="12" fill="#fff" stroke="#7d8c55" stroke-width="3"/><text x="1110" y="229" text-anchor="middle" font-size="19" font-weight="700" fill="#45542b">Renal</text><text x="1110" y="265" text-anchor="middle" font-size="15" fill="#33434b">Observes: hydration</text><text x="1110" y="298" text-anchor="middle" font-size="15" fill="#33434b">Action: retention</text></g>
+<g><rect x="1295" y="196" width="270" height="132" rx="12" fill="#fff" stroke="#9a6688" stroke-width="3"/><text x="1430" y="229" text-anchor="middle" font-size="18" font-weight="700" fill="#5d3c54">Nervous / Autonomic</text><text x="1430" y="265" text-anchor="middle" font-size="15" fill="#33434b">Observes: temperature · HR</text><text x="1430" y="298" text-anchor="middle" font-size="15" fill="#33434b">Actions: cooling · warming · drive</text></g>
+</g>
+<rect x="280" y="346" width="1040" height="52" rx="11" fill="#edf3f7" stroke="#7695ac" stroke-width="2"/>
+<text x="800" y="369" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#304b5d">DIRECTED MESSAGE BUS · default links: Respiratory ↔ Cardiovascular · Renal → Nervous</text>
+<text x="800" y="390" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#405460">Other topology edges may carry messages current policies ignore</text>
+<text x="800" y="416" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#52645a">Agent policies return bounded controls and requests</text>
+<rect x="70" y="422" width="650" height="82" rx="12" fill="#f3f5f0" stroke="#738776" stroke-width="2"/>
+<text x="395" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#34483a">Other bounded controls</text>
+<text x="395" y="483" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#45544a">ventilation · glucose controls · retention · warming · autonomic drive</text>
+<rect x="880" y="422" width="650" height="82" rx="12" fill="#f8f0e4" stroke="#b48a49" stroke-width="2"/>
+<text x="1205" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#62491f">Two resource requests</text>
+<text x="1205" y="483" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#594d37">cardiac support + cooling</text>
+<path d="M1205 504 L1205 522 L800 522 L800 535" fill="none" stroke="#426b94" stroke-width="2.5" marker-end="url(#arrb)"/>
+<rect x="470" y="539" width="660" height="74" rx="12" fill="#fff8e8" stroke="#b48a49" stroke-width="3"/>
+<text x="800" y="570" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#62491f">CENTRAL RESOURCE ALLOCATOR</text>
+<text x="800" y="596" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#594d37">constrained grants · not a distributed optimizer</text>
+<path d="M800 613 L800 640" fill="none" stroke="#496e60" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="420" y="642" width="760" height="76" rx="14" fill="#e7f0e9" stroke="#5f8c6d" stroke-width="3"/>
+<text x="800" y="673" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#244331">ENVIRONMENT TRANSITION</text>
+<text x="800" y="699" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#334b3d">applies controls · updates physiology · supplies next observations</text>
+<path d="M1180 680 L1555 680 L1555 120 L1110 120" fill="none" stroke="#496e60" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="1541" y="400" transform="rotate(-90 1541 400)" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#496e60">next tick</text>
+<rect x="45" y="750" width="735" height="95" rx="12" fill="#fff8e8" stroke="#c79a49" stroke-width="2"/>
+<text x="412" y="780" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#664d23">WORKED PATH · HEAT DISTURBANCE</text>
+<text x="412" y="808" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#3f4541">temperature rises → nervous observes → requests cooling</text>
+<text x="412" y="831" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#3f4541">allocator grants available amount → equations update temperature</text>
+<rect x="820" y="750" width="735" height="95" rx="12" fill="#f2f0f7" stroke="#8d80a7" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="1187" y="780" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#4d4363">OFFLINE ANALYSIS · NO CONTROL FEEDBACK</text>
+<text x="1187" y="811" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#49434f">recorded trajectory → STL robustness + epistemic analysis</text>
+<text x="800" y="880" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#66736c">Architecture from web/core/contracts.js and web/simulation/engine.js · simplified for presentation readability</text>
+</svg>

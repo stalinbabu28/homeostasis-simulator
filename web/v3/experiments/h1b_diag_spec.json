@@ -1,0 +1,2 @@
+{"study":"study_01_h1b_diag","noise":true,"defaultTopology":"ring","defaultMargin":"sigma","trajectoryResolutionSeconds":5,
+"H2":{"scenario":"exercise_heat_dehydration","variant":"R2","seeds":10,"cells":[{"allocator":"independent","budgetMargin":"none"},{"allocator":"admm","budgetMargin":"none"},{"allocator":"admm","budgetMargin":"sigma"}]}}

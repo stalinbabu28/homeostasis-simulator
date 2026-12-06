@@ -1,0 +1,219 @@
+{
+ "H1": {
+  "samples": 4501,
+  "rows": [
+   {
+    "topology": "original_sym",
+    "coverage": {
+     "BV": 0.4,
+     "CaO2": 0.4,
+     "Qm": 0.4,
+     "CO": 0,
+     "sumQ": 1,
+     "sumR": 1
+    },
+    "never": {
+     "BV": [
+      "respiratory",
+      "cardiovascular",
+      "metabolic"
+     ],
+     "CaO2": [
+      "metabolic",
+      "renal",
+      "nervous"
+     ],
+     "Qm": [
+      "metabolic",
+      "renal",
+      "nervous"
+     ],
+     "CO": [
+      "respiratory",
+      "cardiovascular",
+      "metabolic",
+      "renal",
+      "nervous"
+     ],
+     "sumQ": [],
+     "sumR": []
+    },
+    "neverCount": {
+     "BV": 3,
+     "CaO2": 3,
+     "Qm": 3,
+     "CO": 5,
+     "sumQ": 0,
+     "sumR": 0
+    }
+   },
+   {
+    "topology": "ring",
+    "coverage": {
+     "BV": 0.9995556542990447,
+     "CaO2": 0.9995556542990447,
+     "Qm": 0.9995556542990447,
+     "CO": 0.9973339257942679,
+     "sumQ": 1,
+     "sumR": 1
+    },
+    "never": {
+     "BV": [],
+     "CaO2": [],
+     "Qm": [],
+     "CO": [],
+     "sumQ": [],
+     "sumR": []
+    },
+    "neverCount": {
+     "BV": 0,
+     "CaO2": 0,
+     "Qm": 0,
+     "CO": 0,
+     "sumQ": 0,
+     "sumR": 0
+    }
+   },
+   {
+    "topology": "full",
+    "coverage": {
+     "BV": 1,
+     "CaO2": 1,
+     "Qm": 1,
+     "CO": 0.9988891357476116,
+     "sumQ": 1,
+     "sumR": 1
+    },
+    "never": {
+     "BV": [],
+     "CaO2": [],
+     "Qm": [],
+     "CO": [],
+     "sumQ": [],
+     "sumR": []
+    },
+    "neverCount": {
+     "BV": 0,
+     "CaO2": 0,
+     "Qm": 0,
+     "CO": 0,
+     "sumQ": 0,
+     "sumR": 0
+    }
+   }
+  ]
+ },
+ "H1b": {
+  "samples": 2701,
+  "rows": [
+   {
+    "topology": "original_sym",
+    "coverage": {
+     "BV": 0.4,
+     "CaO2": 0.4,
+     "Qm": 0.4,
+     "CO": 0,
+     "sumQ": 1,
+     "sumR": 1
+    },
+    "never": {
+     "BV": [
+      "respiratory",
+      "cardiovascular",
+      "metabolic"
+     ],
+     "CaO2": [
+      "metabolic",
+      "renal",
+      "nervous"
+     ],
+     "Qm": [
+      "metabolic",
+      "renal",
+      "nervous"
+     ],
+     "CO": [
+      "respiratory",
+      "cardiovascular",
+      "metabolic",
+      "renal",
+      "nervous"
+     ],
+     "sumQ": [],
+     "sumR": []
+    },
+    "neverCount": {
+     "BV": 3,
+     "CaO2": 3,
+     "Qm": 3,
+     "CO": 5,
+     "sumQ": 0,
+     "sumR": 0
+    }
+   },
+   {
+    "topology": "ring",
+    "coverage": {
+     "BV": 0.9992595335061089,
+     "CaO2": 0.9992595335061089,
+     "Qm": 0.9992595335061089,
+     "CO": 0.9955572010366531,
+     "sumQ": 1,
+     "sumR": 1
+    },
+    "never": {
+     "BV": [],
+     "CaO2": [],
+     "Qm": [],
+     "CO": [],
+     "sumQ": [],
+     "sumR": []
+    },
+    "neverCount": {
+     "BV": 0,
+     "CaO2": 0,
+     "Qm": 0,
+     "CO": 0,
+     "sumQ": 0,
+     "sumR": 0
+    }
+   },
+   {
+    "topology": "full",
+    "coverage": {
+     "BV": 1,
+     "CaO2": 1,
+     "Qm": 1,
+     "CO": 0.9981488337652721,
+     "sumQ": 1,
+     "sumR": 1
+    },
+    "never": {
+     "BV": [],
+     "CaO2": [],
+     "Qm": [],
+     "CO": [],
+     "sumQ": [],
+     "sumR": []
+    },
+    "neverCount": {
+     "BV": 0,
+     "CaO2": 0,
+     "Qm": 0,
+     "CO": 0,
+     "sumQ": 0,
+     "sumR": 0
+    }
+   }
+  ]
+ },
+ "caps": {
+  "mpcMaxIterPercent": 2.2268463469414717
+ },
+ "kc": {
+  "wall075": 712.9334,
+  "wall125": 210.5958,
+  "wallBaseline": 657.3858,
+  "ratio": 0.7024255771877032
+ }
+}

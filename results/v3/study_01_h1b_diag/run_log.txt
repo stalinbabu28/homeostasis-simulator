@@ -1,0 +1,32 @@
+[2026-11-11T16:09:11.552Z] start: 30 runs, 0 complete (skipped), 30 to run, 0 invalid; 6 workers
+[1 s] 1/30 done exercise_heat_dehydration_R2_admm_ring_none_seed10_2cba4beff8099185.json 0.6s
+[1 s] 2/30 done exercise_heat_dehydration_R2_admm_ring_none_seed1_bd15d34df67ce335.json 0.7s
+[1 s] 3/30 done exercise_heat_dehydration_R2_admm_ring_none_seed2_0efaa38ed7324128.json 0.6s
+[1 s] 4/30 done exercise_heat_dehydration_R2_admm_ring_none_seed4_ad60860cd9bcc667.json 0.6s
+[1 s] 5/30 done exercise_heat_dehydration_R2_admm_ring_none_seed3_688be0e40323a7aa.json 0.7s
+[1 s] 6/30 done exercise_heat_dehydration_R2_admm_ring_none_seed5_17e2b461ca917103.json 0.7s
+[1 s] 7/30 done exercise_heat_dehydration_R2_admm_ring_none_seed6_410fdc6ceb8c332f.json 0.6s
+[2 s] 8/30 done exercise_heat_dehydration_R2_admm_ring_none_seed7_96aebf3d5628a7e0.json 0.6s
+[2 s] 9/30 done exercise_heat_dehydration_R2_admm_ring_none_seed8_acbbd2e2331003f7.json 0.6s
+[2 s] 10/30 done exercise_heat_dehydration_R2_admm_ring_sigma_seed1_96ab5c7387ad2886.json 0.6s
+[2 s] 11/30 done exercise_heat_dehydration_R2_admm_ring_none_seed9_38f9bb7059d7f744.json 0.6s
+[2 s] 12/30 done exercise_heat_dehydration_R2_admm_ring_sigma_seed10_a7847eb7bcedcd16.json 0.6s
+[2 s] 13/30 done exercise_heat_dehydration_R2_admm_ring_sigma_seed2_4ea984077fa59441.json 0.6s
+[2 s] 14/30 done exercise_heat_dehydration_R2_admm_ring_sigma_seed3_7f7d77b35d4894aa.json 0.6s
+[2 s] 15/30 done exercise_heat_dehydration_R2_admm_ring_sigma_seed4_374263a8c26129b2.json 0.5s
+[2 s] 16/30 done exercise_heat_dehydration_R2_admm_ring_sigma_seed5_5435df445b97749c.json 0.6s
+[2 s] 17/30 done exercise_heat_dehydration_R2_admm_ring_sigma_seed6_246f0d32cc01b586.json 0.6s
+[3 s] 18/30 done exercise_heat_dehydration_R2_admm_ring_sigma_seed7_ff126faf7ec0e10e.json 0.5s
+[3 s] 19/30 done exercise_heat_dehydration_R2_admm_ring_sigma_seed8_5d6777261a7521e6.json 0.5s
+[3 s] 20/30 done exercise_heat_dehydration_R2_admm_ring_sigma_seed9_8940192f3e79beda.json 0.6s
+[3 s] 21/30 done exercise_heat_dehydration_R2_independent_ring_none_seed1_69c225c2063f7616.json 0.5s
+[3 s] 22/30 done exercise_heat_dehydration_R2_independent_ring_none_seed10_279f4cd8fbc73aac.json 0.5s
+[3 s] 23/30 done exercise_heat_dehydration_R2_independent_ring_none_seed2_ffbc84ebed7bb089.json 0.5s
+[3 s] 24/30 done exercise_heat_dehydration_R2_independent_ring_none_seed3_ce8fd7e18ade2d87.json 0.5s
+[3 s] 25/30 done exercise_heat_dehydration_R2_independent_ring_none_seed4_d866af024d0e1f4b.json 0.5s
+[3 s] 26/30 done exercise_heat_dehydration_R2_independent_ring_none_seed5_561a64f6c0949b56.json 0.4s
+[4 s] 27/30 done exercise_heat_dehydration_R2_independent_ring_none_seed6_cf344e8cfeed1f8a.json 0.5s
+[4 s] 28/30 done exercise_heat_dehydration_R2_independent_ring_none_seed7_d775d2093b49c7b7.json 0.5s
+[4 s] 29/30 done exercise_heat_dehydration_R2_independent_ring_none_seed8_959439b89ba05b52.json 0.4s
+[4 s] 30/30 done exercise_heat_dehydration_R2_independent_ring_none_seed9_4d2d8b543da12dd5.json 0.4s
+[2026-11-11T16:09:15.259Z] end: completed 30, failed 0, skipped 0, invalid 0, wall 4 s

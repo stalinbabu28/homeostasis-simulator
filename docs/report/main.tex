@@ -1,0 +1,72 @@
+% Final project report. Build: tectonic main.tex  (or latexmk -pdf main.tex; Overleaf: pdfLaTeX).
+% Every number in the results sections is copied from the study files named in Appendix C.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,multirow,longtable,array}
+\usepackage{xcolor}
+\usepackage{adjustbox}
+\usepackage{caption,subcaption}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,backgrounds}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black!70!green,citecolor=black!70!green,urlcolor=black!60!blue]{hyperref}
+\usepackage{lastpage}
+
+% ---- Names (edit here before submission) ----
+\newcommand{\groupname}{\textless\textless GROUP NAME\textgreater\textgreater}
+\newcommand{\projectname}{\textless\textless PROJECT NAME\textgreater\textgreater}
+\newcommand{\githuburl}{https://github.com/harsh241082/HomeoSim}
+
+% ---- Notation ----
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Bhat}{\hat B}
+\newcommand{\gO}{g_{\mathrm{O_2}}}
+\newcommand{\Qcmd}{Q^{\mathrm{cmd}}}
+\newcommand{\Qphys}{Q^{\mathrm{phys}}}
+\newcommand{\mode}[1]{\textsc{#1}}
+\newcommand{\G}{\mathbf{G}}
+\newcommand{\F}{\mathbf{F}}
+\newcommand{\K}{\mathsf{K}}
+\newcommand{\degC}{\ensuremath{^{\circ}}C}
+\newcommand{\pmci}{\ensuremath{\pm}}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.12}
+\graphicspath{{figures/}}
+
+\begin{document}
+\input{sections/titlepage}
+\input{sections/abstract}
+\tableofcontents
+\clearpage
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/problem}
+\input{sections/model}
+\input{sections/architecture}
+\input{sections/methodology}
+\input{sections/results}
+\input{sections/application}
+\input{sections/discussion}
+\input{sections/conclusion}
+\input{sections/aiuse}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix_params}
+\input{sections/appendix_repro}
+\input{sections/appendix_provenance}
+\input{sections/contributions}
+\end{document}

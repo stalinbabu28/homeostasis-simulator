@@ -1,0 +1,33 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Motivation}
+Homeostasis is the body's ability to keep internal quantities such as core temperature, blood oxygen and fluid balance within safe ranges while the demands on it change. No single organ achieves this alone: the heart supplies blood, the lungs load it with oxygen, the skin sheds heat with it, the kidneys need it to filter, and working muscles consume it. During exercise in the heat these demands collide. Muscles need more blood to obtain oxygen, the skin needs more blood to lose heat, and the kidneys still need a minimum flow, but the heart can deliver only a limited cardiac output, of which the brain, heart muscle and gut take their share first. The remainder is a shared budget, and the organs must split it.
+
+This makes homeostasis a natural multi-agent problem. Each organ system can be seen as an agent with its own local goal, partial and noisy information about the body, and actions that affect the others through a shared physical state and a shared resource. The questions of the course appear directly: how should agents estimate quantities that none of them observes, how should they divide a coupled resource, how far ahead should they plan under safety constraints, and how should they act when they do not know whether an action is safe?
+
+\subsection{Research question}
+\emph{When organ-system agents share a limited blood-flow budget during exercise in the heat, how much do communication (shared estimates), negotiation of the budget, planning ahead with safety constraints and reasoning about uncertainty improve safety, compared with organs that act on their own?}
+
+We make ``safety'' precise with five specifications in signal temporal logic (STL): muscle oxygen supply, core temperature, kidney perfusion, thermal recovery after exercise, and respect of the shared budget (Section~\ref{sec:problem}). We then measure each coordination mode by how long and by how much it violates them.
+
+\subsection{Contributions}
+\begin{enumerate}
+\item A reduced-order physiological environment for exercise in the heat, with literature-sourced parameters where sources exist and every remaining parameter labelled as an assumption (Section~\ref{sec:model}, Appendix~\ref{app:params}).
+\item A formulation of the organ-coordination problem as a multi-agent system with partial, noisy observations and a coupling constraint $\sum_i Q_i \le B(t)$ (Section~\ref{sec:problem}).
+\item Four coordination mechanisms implemented and tested against known answers: consensus estimation with innovation and dynamic average consensus; hub-based ADMM allocation of the budget with an uncertainty margin; local model predictive control (MPC) with STL constraints; and an epistemic guard with an information query and covariance-intersection fusion (Section~\ref{sec:arch}).
+\item A controlled study of 510 unique noisy runs testing five hypotheses (H1--H5), including a sensitivity analysis of the conclusions to assumed parameters (Sections~\ref{sec:method}--\ref{sec:results}).
+\item An interactive browser application that plays back runs on an animated body with plain-language narration and a side-by-side comparison of modes (Section~\ref{sec:app}).
+\end{enumerate}
+
+\subsection{Relation to the proposal}
+The proposal planned three configurations: \emph{independent} agents using local information, \emph{communicating} agents exchanging physiological information, and \emph{cooperating} agents coordinating their responses. These are kept as the modes \mode{Independent}, \mode{Communicating} and \mode{Cooperating}. We add a \mode{Passive} baseline (no control) and extend \mode{Cooperating} with two modes that use course material on distributed MPC with formal specifications and on epistemic logic: \mode{Predictive} and \mode{Knowledge-aware}. Table~\ref{tab:modes} lists the six modes.
+
+\subsection{Deviations from the proposal}\label{sec:deviations}
+\begin{itemize}
+\item \textbf{Disturbance experiments.} The proposal planned organ-impairment and communication-delay experiments. An earlier phase of the project ran an organ-impairment study that disabled one agent's controller at a time; it is kept in the repository history, but the final phase reported here did not repeat it. Communication delays and packet loss were scoped out of the final phase: the message bus runs with zero delay and every message is delivered (project Decision~4).
+\item \textbf{Metrics.} The proposal planned deviation from the homeostatic state, recovery time and stability. A fixed-reference deviation penalises correct exercise responses (heart rate and muscle flow \emph{should} rise during exercise), so it was replaced by STL violation time and robustness against explicit safety thresholds. Thermal recovery is kept as the STL specification S4.
+\item \textbf{Dashboard.} The proposal's 2D human-body dashboard is delivered as the interactive application of Section~\ref{sec:app}.
+\end{itemize}
+
+\subsection{Roadmap}
+Section~\ref{sec:background} summarises the course concepts used. Section~\ref{sec:problem} states the problem. Section~\ref{sec:model} describes the physiological environment and Section~\ref{sec:arch} the agents and algorithms. Section~\ref{sec:method} gives the study design and Section~\ref{sec:results} the results. Section~\ref{sec:app} presents the application, Section~\ref{sec:discussion} discusses validity and limitations, and Section~\ref{sec:conclusion} concludes. The appendices list every parameter, the reproduction commands and the provenance of every reported number.

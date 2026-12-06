@@ -1,0 +1,318 @@
+{
+ "version": "homeosim-v3-p2",
+ "restRates": {
+  "paO2": 0,
+  "co2": 0,
+  "heartRate": 0,
+  "glucose": 0,
+  "insulinEffect": 0,
+  "temperature": 0,
+  "lactate": 0,
+  "hemoglobin": 0,
+  "waterDeficit": 0,
+  "qMuscle": 0,
+  "qSkin": 0,
+  "qKidney": 0,
+  "vo2Muscle": 0
+ },
+ "restRuns": [
+  {
+   "controller": "R0",
+   "maxDeviation": {
+    "paO2": 0,
+    "co2": 0,
+    "heartRate": 0,
+    "glucose": 0,
+    "insulinEffect": 0,
+    "temperature": 0,
+    "lactate": 0,
+    "hemoglobin": 0,
+    "waterDeficit": 0,
+    "qMuscle": 0,
+    "qSkin": 0,
+    "qKidney": 0,
+    "vo2Muscle": 0
+   }
+  },
+  {
+   "controller": "R1",
+   "maxDeviation": {
+    "paO2": 0,
+    "co2": 0,
+    "heartRate": 0,
+    "glucose": 0,
+    "insulinEffect": 0,
+    "temperature": 0,
+    "lactate": 0,
+    "hemoglobin": 0,
+    "waterDeficit": 0,
+    "qMuscle": 0,
+    "qSkin": 0,
+    "qKidney": 0,
+    "vo2Muscle": 0
+   }
+  }
+ ],
+ "integrator": {
+  "tolerance": {
+   "paO2": 0.5,
+   "co2": 0.25,
+   "heartRate": 0.5,
+   "glucose": 1,
+   "insulinEffect": 0.01,
+   "temperature": 0.025,
+   "lactate": 0.05,
+   "hemoglobin": 0.05,
+   "waterDeficit": 0.025,
+   "qMuscle": 0.025,
+   "qSkin": 0.015,
+   "qKidney": 0.015,
+   "vo2Muscle": 1
+  },
+  "rows": [
+   {
+    "scenario": "exercise_heat_dehydration",
+    "controller": "R0",
+    "substeps": 10,
+    "maxDev": {
+     "paO2": 6.963318810448982e-13,
+     "co2": 4.831690603168681e-13,
+     "heartRate": 0.0088570951771203,
+     "glucose": 0.007732557097781978,
+     "insulinEffect": 0,
+     "temperature": 0.000047445586474736956,
+     "lactate": 0.0089922508392839,
+     "hemoglobin": 0,
+     "waterDeficit": 0,
+     "qMuscle": 0,
+     "qSkin": 0,
+     "qKidney": 0,
+     "vo2Muscle": 3.5925040720030665e-11
+    },
+    "worstVariable": "lactate",
+    "worstRatio": 0.179845016785678,
+    "pass": true
+   },
+   {
+    "scenario": "exercise_heat_dehydration",
+    "controller": "R1",
+    "substeps": 10,
+    "maxDev": {
+     "paO2": 3.410605131648481e-13,
+     "co2": 3.197442310920451e-13,
+     "heartRate": 0.006707957183664348,
+     "glucose": 0.0022925613574074077,
+     "insulinEffect": 0,
+     "temperature": 0.0001809385730240365,
+     "lactate": 0.00038745767807668585,
+     "hemoglobin": 0,
+     "waterDeficit": 0.000048146997412068515,
+     "qMuscle": 7.993605777301127e-14,
+     "qSkin": 0.00013242244376376888,
+     "qKidney": 0,
+     "vo2Muscle": 3.5925040720030665e-11
+    },
+    "worstVariable": "heartRate",
+    "worstRatio": 0.013415914367328696,
+    "pass": true
+   },
+   {
+    "scenario": "exercise_only",
+    "controller": "R0",
+    "substeps": 10,
+    "maxDev": {
+     "paO2": 6.963318810448982e-13,
+     "co2": 4.831690603168681e-13,
+     "heartRate": 0.007775391521562369,
+     "glucose": 0.007732557097781978,
+     "insulinEffect": 0,
+     "temperature": 0.00004027131653572269,
+     "lactate": 0.009601608718192711,
+     "hemoglobin": 0,
+     "waterDeficit": 0,
+     "qMuscle": 0,
+     "qSkin": 0,
+     "qKidney": 0,
+     "vo2Muscle": 3.5925040720030665e-11
+    },
+    "worstVariable": "lactate",
+    "worstRatio": 0.19203217436385422,
+    "pass": true
+   },
+   {
+    "scenario": "exercise_only",
+    "controller": "R1",
+    "substeps": 10,
+    "maxDev": {
+     "paO2": 3.410605131648481e-13,
+     "co2": 3.197442310920451e-13,
+     "heartRate": 0.005943014368199329,
+     "glucose": 0.0022925613574074077,
+     "insulinEffect": 0,
+     "temperature": 0.00021791057292830374,
+     "lactate": 0.00038745767807668585,
+     "hemoglobin": 0,
+     "waterDeficit": 0.0000573203838545866,
+     "qMuscle": 7.993605777301127e-14,
+     "qSkin": 0.00015946418795231843,
+     "qKidney": 0,
+     "vo2Muscle": 3.5925040720030665e-11
+    },
+    "worstVariable": "heartRate",
+    "worstRatio": 0.011886028736398657,
+    "pass": true
+   },
+   {
+    "scenario": "heat_only",
+    "controller": "R0",
+    "substeps": 10,
+    "maxDev": {
+     "paO2": 0,
+     "co2": 0,
+     "heartRate": 0.0010939403655783053,
+     "glucose": 0,
+     "insulinEffect": 0,
+     "temperature": 0.000008319484656738041,
+     "lactate": 0,
+     "hemoglobin": 0,
+     "waterDeficit": 0,
+     "qMuscle": 0,
+     "qSkin": 0,
+     "qKidney": 0,
+     "vo2Muscle": 0
+    },
+    "worstVariable": "heartRate",
+    "worstRatio": 0.0021878807311566106,
+    "pass": true
+   },
+   {
+    "scenario": "heat_only",
+    "controller": "R1",
+    "substeps": 10,
+    "maxDev": {
+     "paO2": 0,
+     "co2": 0,
+     "heartRate": 0.000988745818915504,
+     "glucose": 0,
+     "insulinEffect": 0,
+     "temperature": 0.000015067560362069798,
+     "lactate": 0,
+     "hemoglobin": 0,
+     "waterDeficit": 0.000007974772727237234,
+     "qMuscle": 0,
+     "qSkin": 0.000011045099709505735,
+     "qKidney": 0,
+     "vo2Muscle": 0
+    },
+    "worstVariable": "heartRate",
+    "worstRatio": 0.001977491637831008,
+    "pass": true
+   },
+   {
+    "scenario": "headline_mc",
+    "controller": "R0",
+    "substeps": 10,
+    "maxDev": {
+     "paO2": 7.048583938740194e-12,
+     "co2": 5.7553961596568115e-12,
+     "heartRate": 0.007802055632851079,
+     "glucose": 0.006848836286863502,
+     "insulinEffect": 0,
+     "temperature": 0.000051835009209355576,
+     "lactate": 0.008949746544704373,
+     "hemoglobin": 0,
+     "waterDeficit": 0,
+     "qMuscle": 0,
+     "qSkin": 0,
+     "qKidney": 0,
+     "vo2Muscle": 3.5925040720030665e-11
+    },
+    "worstVariable": "lactate",
+    "worstRatio": 0.17899493089408747,
+    "pass": true
+   },
+   {
+    "scenario": "headline_mc",
+    "controller": "R1",
+    "substeps": 10,
+    "maxDev": {
+     "paO2": 3.126388037344441e-13,
+     "co2": 2.5579538487363607e-13,
+     "heartRate": 0.00586291417494067,
+     "glucose": 0.002030554345225255,
+     "insulinEffect": 0,
+     "temperature": 0.00017372995070985553,
+     "lactate": 0.00034317680058237876,
+     "hemoglobin": 0,
+     "waterDeficit": 0.00005457649325268932,
+     "qMuscle": 7.993605777301127e-14,
+     "qSkin": 0.0001271949081516066,
+     "qKidney": 0,
+     "vo2Muscle": 3.5925040720030665e-11
+    },
+    "worstVariable": "heartRate",
+    "worstRatio": 0.01172582834988134,
+    "pass": true
+   },
+   {
+    "scenario": "headline_mc_drink50",
+    "controller": "R0",
+    "substeps": 10,
+    "maxDev": {
+     "paO2": 7.048583938740194e-12,
+     "co2": 5.7553961596568115e-12,
+     "heartRate": 0.007802055632851079,
+     "glucose": 0.006848836286863502,
+     "insulinEffect": 0,
+     "temperature": 0.000051835009209355576,
+     "lactate": 0.008949746544704373,
+     "hemoglobin": 0,
+     "waterDeficit": 0,
+     "qMuscle": 0,
+     "qSkin": 0,
+     "qKidney": 0,
+     "vo2Muscle": 3.5925040720030665e-11
+    },
+    "worstVariable": "lactate",
+    "worstRatio": 0.17899493089408747,
+    "pass": true
+   },
+   {
+    "scenario": "headline_mc_drink50",
+    "controller": "R1",
+    "substeps": 10,
+    "maxDev": {
+     "paO2": 3.126388037344441e-13,
+     "co2": 2.5579538487363607e-13,
+     "heartRate": 0.005822391801302729,
+     "glucose": 0.002030554345225255,
+     "insulinEffect": 0,
+     "temperature": 0.0001736110092878107,
+     "lactate": 0.00034317680058237876,
+     "hemoglobin": 0,
+     "waterDeficit": 0.000026941152469706076,
+     "qMuscle": 7.993605777301127e-14,
+     "qSkin": 0.0001271060128196222,
+     "qKidney": 0,
+     "vo2Muscle": 3.5925040720030665e-11
+    },
+    "worstVariable": "heartRate",
+    "worstRatio": 0.011644783602605457,
+    "pass": true
+   }
+  ]
+ },
+ "design": {
+  "restPaCO2": 40,
+  "restPaO2": 95,
+  "restRR": 12.328571428571427,
+  "VArest": 4.3149999999999995,
+  "AaGrest": 4.72999999999999,
+  "vco2E062": 1806.42,
+  "vaNeededE062": 38.9735115,
+  "vNeededE062": 0.45793104974565635,
+  "veVco2At40E062": 26.96875,
+  "lowOxygenPaO2": 68.04860000000001,
+  "lowOxygenPaO2v21": 82.14285714285714
+ }
+}

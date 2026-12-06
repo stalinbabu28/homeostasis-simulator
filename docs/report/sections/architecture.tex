@@ -1,0 +1,145 @@
+\section{Multi-agent architecture}\label{sec:arch}
+
+\subsection{Agents, decision loop and timing}
+The five agents of Table~\ref{tab:agents} run in a synchronous loop (Figure~\ref{fig:arch}). Every second each agent receives its noisy observations. Rule-based agents decide every second; predictive agents decide every $\Delta = 5$\,s and hold their actions in between. Every 5\,s the flow-owning agents (cardiovascular for muscle, nervous for skin, renal for kidney) submit a request $r_i$ and urgency $w_i$, an allocator returns commanded flows $\Qcmd_i$, and these are held for 5\,s. Each rule-based agent uses a belief filter on a normalised error, $b \leftarrow b + (1-e^{-\Delta t/20})(\operatorname{clip}(e,0,1) - b)$, and maps it to its action. For example, the nervous agent sweats $0.025\,b$\,L/min and requests skin flow $0.4 + 1.1\,b$\,L/min when $T > 37$\,\degC{} (all gains are assumptions; contract \S5.3).
+
+\paragraph{Channels.} Three separate channels carry messages, and their counts are reported separately:
+\begin{enumerate}
+\item the \textbf{consensus graph} (undirected; topologies \emph{full}, \emph{ring} and the disconnected \emph{original sparse} graph), one round every 5\,s, $2|\mathcal E|$ messages per round;
+\item the \textbf{MPC plan channel}: the three predictive agents share the budget constraint, so they are coupled and exchange planned input sequences all-to-all (6 messages per decision). This coupling graph is distinct from the consensus graph;
+\item the \textbf{query channel}: a point-to-point request from the nervous to the cardiovascular agent, outside both graphs.
+\end{enumerate}
+ADMM messages between the hub and its workers are counted as well (4 per iteration).
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[font=\small, >=Stealth, box/.style={draw, rounded corners, align=center, minimum height=0.85cm, fill=white}]
+\node[box, minimum width=13.6cm, minimum height=1.0cm, fill=gray!8] (env) {\textbf{Environment (body)}: state $x$, exact-lag physics every 1\,s, physical fallback $\sum Q^{\mathrm{phys}} \le B$, STL monitor S1--S5 (post-run)};
+\node[box, above=1.3cm of env.north west, anchor=south west, minimum width=2.4cm] (resp) {Respiratory\\ventilation};
+\node[box, right=0.35cm of resp, minimum width=2.4cm, fill=green!8] (cv) {Cardiovascular\\$c$, $r_m$ (hub)};
+\node[box, right=0.35cm of cv, minimum width=2.4cm] (met) {Metabolic\\insulin, glucagon};
+\node[box, right=0.35cm of met, minimum width=2.4cm] (ren) {Renal\\retention, $r_k$};
+\node[box, right=0.35cm of ren, minimum width=2.4cm] (nerv) {Nervous\\sweat, $r_s$};
+\draw[->] ([xshift=-0.6cm]env.north -| resp) -- node[left, font=\scriptsize]{noisy obs.} (resp.south);
+\foreach \a in {cv,met,ren,nerv} \draw[->] ([xshift=-0.4cm]env.north -| \a) -- ([xshift=-0.4cm]\a.south);
+\foreach \a in {resp,cv,met,ren,nerv} \draw[->] ([xshift=0.4cm]\a.south) -- ([xshift=0.4cm]env.north -| \a);
+\node[draw, dashed, rounded corners, fit=(resp)(nerv), inner sep=0.25cm, label={[font=\scriptsize]above left:consensus graph (one round / 5\,s)}] (cons) {};
+\node[box, above=1.5cm of met, minimum width=4.6cm, fill=violet!6] (alloc) {\textbf{Allocator} (every 5\,s)\\independent \,|\, ADMM on $\hat B - z\sigma_B$};
+\node[box, left=0.9cm of alloc, fill=blue!5] (mpc) {\textbf{Local MPC}\\cv, nervous, renal\\STL rows, $H = 12$};
+\node[box, right=0.9cm of alloc, fill=orange!8] (guard) {\textbf{Epistemic guard}\\nervous: $r_s \le 0.4$\\unless $\K(\gO\ge 0)$};
+\draw[->, violet] (cv.north) -- node[left, font=\scriptsize]{$r_i, w_i$} (alloc.south west);
+\draw[->, violet] (ren.north) -- (alloc.south);
+\draw[->, violet] (nerv.north) -- (alloc.south east);
+\draw[->, violet, thick] (alloc.east) -- ++(4.6,0) |- node[pos=0.2, right, font=\scriptsize]{$Q^{\mathrm{cmd}}$} ([yshift=0.2cm]env.east);
+\draw[<->, blue!60!black] (mpc.south) -- node[left, font=\scriptsize, align=right]{plan channel\\(coupling graph)} (cv.north west);
+\draw[<->, orange!70!black] (guard.south) -- (nerv.north);
+\draw[->, orange!70!black, dashed] (nerv.north west) to[bend right=25] node[above, font=\scriptsize]{query} (cv.north east);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Architecture. Agents act on the environment through their actions and, for the three flow owners, through the allocator. Consensus, the MPC plan channel and the query channel are separate. Which blocks are active depends on the mode (Table~\ref{tab:modes}).}\label{fig:arch}
+\end{figure}
+
+\subsection{Consensus estimation}
+The agents estimate six shared quantities (contract \S5.4). Four have a single seeder and use consensus with innovation: blood volume (renal), arterial O$_2$ content (respiratory), muscle flow and cardiac output (cardiovascular). Two are sums tracked by dynamic average consensus: the total flow in use $\sum Q$ and the total requested flow $\sum r$. An agent that has received no information has no estimate (estimate null, $\hat\sigma = \infty$); uninformed agents do not mix, so information travels one hop per round. Each estimate carries an uncertainty $\hat\sigma_{x,i} = \sqrt{\sigma_{\mathrm{sensor},x}^2 + (\kappa_x a_i)^2 + \delta_i^2}$, combining the sensor noise, a drift allowance growing with the age $a_i$ of the newest seed information, and the agent's largest disagreement $\delta_i$ with a neighbour.
+
+\begin{algorithm}[htbp]
+\caption{Consensus round for agent $i$ (every 5\,s; $K = 0.5$, Metropolis weights $W$).}\label{alg:consensus}
+\begin{algorithmic}[1]
+\For{each single-seeder quantity $x$}
+  \State $S_i \gets \{i\text{ if it has an estimate}\} \cup \{j\in\mathcal N_i : j\text{'s payload holds one}\}$
+  \If{$S_i = \emptyset$} \State $\hat x_i \gets$ null; $\hat\sigma_i \gets \infty$; \textbf{continue} \EndIf
+  \State $m_i \gets \sum_{j\in S_i} W_{ij}\hat x_j \big/ \sum_{j\in S_i} W_{ij}$ \Comment{renormalised mixing}
+  \State $\hat x_i \gets (1-K)\,m_i + K z_i$ if $i$ is the seeder, else $\hat x_i \gets m_i$
+  \State seed time $\gets$ newest seed time among $S_i$; update $\hat\sigma_i$ from age and disagreement
+\EndFor
+\For{each sum quantity with local signal $\varphi_i$ (own flow or own previous request)}
+  \State $x_i \gets \sum_j W_{ij}x_j + \varphi_i(k+1) - \varphi_i(k)$;\quad estimate $\gets N x_i$
+\EndFor
+\State send the estimate vector to every neighbour
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{ADMM allocation of the budget}
+The allocator solves, every 5\,s,
+\begin{equation}\label{eq:alloc}
+\min_{Q}\ \sum_{i\in\{m,s,k\}} w_i\,(Q_i - r_i)^2\quad\text{s.t.}\quad \sum_i Q_i \le B_a,\quad q_{\min,i} \le Q_i \le q_{\max,i}.
+\end{equation}
+The true budget is unobserved. The cardiovascular agent (the hub) estimates it from its observed heart rate and its consensus blood volume, $\hat B = CO - Q_{\mathrm{other}}$ with $CO = R_{\mathrm{obs}}\,SV(\widehat{BV}, c, E_{\mathrm{eff}})/1000$. First-order propagation of the heart-rate sensor noise and the blood-volume uncertainty gives $\sigma_B$. With the uncertainty margin switched on, the hub allocates $B_a = \hat B - z\sigma_B$ with $z = 2$ (assumption), i.e.\ only what it is confident exists. Problem~\eqref{eq:alloc} is solved by ADMM in sharing form~\cite{boyd2011} with the hub as server (Algorithm~\ref{alg:admm}). An exact centralised water-filling solver on the same inputs is the reference for the optimality gap.
+
+\begin{algorithm}[htbp]
+\caption{Hub-based ADMM (sharing form; $N = 3$ workers, $\rho = 1$, warm start).}\label{alg:admm}
+\begin{algorithmic}[1]
+\State hub broadcasts $(\bar x, \bar z, u)$; budget $B_a \gets \hat B - z\sigma_B$ (or $\hat B$ without margin)
+\Repeat
+  \State each worker $i$: $v_i \gets x_i - \bar x + \bar z - u$;\ \ $x_i \gets \operatorname{clip}\!\big((2w_ir_i + \rho v_i)/(2w_i + \rho),\, q_{\min,i},\, q_{\max,i}\big)$
+  \State hub: $\bar x \gets \tfrac1N\sum_i x_i$;\ \ $\bar z \gets \min(B_a/N,\ u + \bar x)$;\ \ $u \gets u + \bar x - \bar z$
+  \State primal residual $\sqrt N\,|\bar x - \bar z|$; dual residual $\rho\,\|z^{k+1} - z^k\|_2$
+\Until{both residuals $\le 10^{-4}$ L/min or 200 iterations}
+\State if $\sum_i x_i > B_a$: scale above the floors (feasibility repair); return $\Qcmd = x$, price $\lambda = \rho u$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Local MPC with STL constraints}
+In the predictive modes the cardiovascular, nervous and renal agents each solve a local MPC problem every $\Delta = 5$\,s over a horizon of $H = 12$ steps (60\,s). The prediction model is the linearisation of the environment's own 1\,s step map around the agent's current estimated state, composed to $\Delta$ and re-linearised at every decision. Each agent keeps its own safety specification as soft constraints (S1 for cardiovascular, S2 for nervous, S3 for renal), and the hub also holds the budget row S5:
+\begin{equation}
+\frac{h_\varphi(\hat x_k) - \text{bound}}{m_{\mathrm{ref}}} + s_k \ge 0,\qquad s_k \ge 0,\qquad \text{cost } p_{\mathrm{lin}}\,s_k + p_{\mathrm{quad}}\,s_k^2 .
+\end{equation}
+The penalties follow a hierarchy (assumptions): STL safety rows $10^4$, the agent's own margin targets $10^3$, the hub's budget row $10^2$ per L/min. S4 (thermal recovery) enters as a terminal-window penalty, because a finite horizon cannot enforce a property about the far future. A hard rate limit $c(k) - c(k-1) \ge -\delta_c$, $\delta_c = 1 - e^{-\Delta/\tau_Q} \approx 0.393$, prevents the hub from removing cardiac support faster than the flows can follow. The urgency sent to the allocator is $w_i = 1 + 9u/(1+u)$, with $u$ the largest normalised margin shortfall over the plan. The QPs are solved by our own OSQP-style ADMM solver~\cite{stellato2020}.
+
+\begin{algorithm}[htbp]
+\caption{Local MPC step of a predictive agent $i$ (every 5\,s).}\label{alg:mpc}
+\begin{algorithmic}[1]
+\State operating point from own noisy observations and consensus estimates; known $E$ and ambient conditions
+\State linearise the 1\,s step map; compose to $A_\Delta = A^5$, $B_\Delta = \sum_{j<5} A^j B$
+\State neighbours' last plans (plan channel) $\to$ known inputs, shifted by the elapsed steps
+\State build the condensed QP: tracking and effort costs, hard input boxes, rate limit (hub), soft STL rows with slacks
+\If{knowledge-aware nervous agent} \State bound $r_s \le 0.4$ unless $\K_{\mathrm{nerv}}(\gO \ge 0)$ (Algorithm~\ref{alg:epistemic}) \EndIf
+\State solve the QP (warm start); apply the first input; send $(r_i, w_i)$ to the allocator; publish the plan
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Epistemic knowledge, the guard and the query}
+Each agent that holds consensus estimates of muscle flow and oxygen content computes an estimate of the muscle-oxygen margin and its uncertainty,
+\begin{equation}
+\hat g_i = \hat Q_{m,i}\,\hat C_{a\mathrm{O_2},i}\,E_{\max} - \hat V_i,\qquad \hat\sigma_{g,i} = E_{\max}\sqrt{(\hat C\hat\sigma_{Q_m})^2 + (\hat Q_m\hat\sigma_C)^2},
+\end{equation}
+where $\hat V_i$ is the agent's model of muscle oxygen uptake. This model is exact, because $E$ is known and the uptake has no process noise. The agent's information set is the set of worlds whose true $\gO$ lies in $I_i = [\hat g_i - z\hat\sigma_{g,i},\ \hat g_i + z\hat\sigma_{g,i}]$, $z = 2$. Knowledge is set containment:
+\begin{equation}
+\K_i(\gO \ge 0) \iff \hat g_i - z\hat\sigma_{g,i} \ge 0,\qquad \K_i(\gO < 0) \iff \hat g_i + z\hat\sigma_{g,i} < 0,
+\end{equation}
+and otherwise agent $i$ does not know whether. This is confidence-based knowledge, not the exact S5 knowledge of Kripke structures: it is factive only if the interval covers the truth, which we check empirically (Section~\ref{sec:h4}). Raising skin flow is \emph{risky for the muscles}, because it takes blood from the shared budget. The knowledge-aware nervous agent therefore requests more than its resting 0.4\,L/min only when it knows the muscles are safe (the guard). While it does not know, it may ask the cardiovascular agent for a fresh reading (the query). The reply ages and is fused by covariance intersection~\cite{julier1997}. Both estimates derive from the same muscle-flow sensor, so their errors are correlated; inverse-variance fusion would therefore be overconfident. In the scalar case covariance intersection selects the estimate with the smaller current $\sigma$.
+
+\begin{algorithm}[htbp]
+\caption{Epistemic guard with information query (nervous agent, knowledge-aware mode).}\label{alg:epistemic}
+\begin{algorithmic}[1]
+\State $(\hat g, \hat\sigma) \gets$ consensus-based estimate of $\gO$
+\If{a reply $(\hat g_r, \sigma_r, t_r)$ is held and younger than 30\,s}
+  \State age it: $\sigma_r \gets \sqrt{\sigma_r^2 + (E_{\max}\hat C\,\kappa_{Q_m}(t - t_r))^2}$
+  \State covariance intersection: keep the estimate with the smaller $\sigma$
+\EndIf
+\If{$\hat g - 2\hat\sigma \ge 0$} \State knows safe: $r_s$ bound $\gets Q_{\mathrm{skin,sat}}$
+\Else \State guard: $r_s$ bound $\gets 0.4$\,L/min
+  \If{$\hat g + 2\hat\sigma \ge 0$ (does not know whether) and no query in the last 15\,s} \State send \texttt{info\_request} to the cardiovascular agent \EndIf
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{The six modes}
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Coordination modes. Prose uses the mode names; the controller codes R0--R4 appear only in this legend and in the study files.}\label{tab:modes}
+\begin{tabularx}{\linewidth}{>{\raggedright}p{2.3cm}>{\raggedright}p{1.7cm}>{\raggedright}X>{\raggedright}p{1.6cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+Mode & Code & Agents & Estimation & Allocation\\
+\midrule
+\mode{Passive} & R0 & no reaction; resting requests & none & independent\\
+\mode{Independent} & R1 & rule-based, local information & none & independent (requests passed through)\\
+\mode{Communicating} & R2 + independent allocator & rule-based; budget-aware cardiac support & consensus & independent\\
+\mode{Cooperating} & R2 & rule-based; budget-aware cardiac support & consensus & hub ADMM on $\hat B - 2\sigma_B$\\
+\mode{Predictive} & R3 & local MPC with STL rows (cv, nervous, renal); rules for the others & consensus & hub ADMM on $\hat B - 2\sigma_B$\\
+\mode{Knowledge-aware} & R4 & \mode{Predictive} + epistemic guard + query & consensus & hub ADMM on $\hat B - 2\sigma_B$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\mode{Independent}, \mode{Communicating} and \mode{Cooperating} correspond to the proposal's three configurations. The study of Section~\ref{sec:results} evaluates \mode{Communicating} as the ``independent allocator'' cell of hypothesis H2 and in the H1b diagnostic; the controller comparison (H3) uses the other five modes.

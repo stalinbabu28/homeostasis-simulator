@@ -1,0 +1,86 @@
+{
+ "format": "homeosim-v3-demo-index-1",
+ "spec": {
+  "scenario": "headline_mc",
+  "seed": 1,
+  "topology": "full",
+  "resolution": 5,
+  "sig": 5
+ },
+ "runs": [
+  {
+   "rung": "R0",
+   "file": "headline_mc_R0_seed1_full.json",
+   "scenario": "headline_mc",
+   "controller": "R0",
+   "seed": 1,
+   "topology": "full",
+   "allocator": "independent",
+   "budgetMargin": "none",
+   "bytes": 459324,
+   "sha256": "e4a10282344ad14d04e5096d0bd8899f923477c5169468bf131bffd4e253c874"
+  },
+  {
+   "rung": "R1",
+   "file": "headline_mc_R1_seed1_full.json",
+   "scenario": "headline_mc",
+   "controller": "R1",
+   "seed": 1,
+   "topology": "full",
+   "allocator": "independent",
+   "budgetMargin": "none",
+   "bytes": 546905,
+   "sha256": "407285f83ec8020efc1e6aae3fc957f66250ee1ce1b0c9ced91f5ba6a825e33b"
+  },
+  {
+   "rung": "R2",
+   "file": "headline_mc_R2_seed1_full.json",
+   "scenario": "headline_mc",
+   "controller": "R2",
+   "seed": 1,
+   "topology": "full",
+   "allocator": "admm",
+   "budgetMargin": "sigma",
+   "bytes": 879297,
+   "sha256": "195a20bee05b5b1c734c5f476cd1c1c0ea5b396a1cf121b3f47fe55dce3aef2c"
+  },
+  {
+   "rung": "R3",
+   "file": "headline_mc_R3_seed1_full.json",
+   "scenario": "headline_mc",
+   "controller": "R3",
+   "seed": 1,
+   "topology": "full",
+   "allocator": "admm",
+   "budgetMargin": "sigma",
+   "bytes": 2206814,
+   "sha256": "7883e90830f0d06d491107b9ffb3a504c1786f11e53c2fcc20c382e935d3e35a"
+  },
+  {
+   "rung": "R4",
+   "file": "headline_mc_R4_seed1_full.json",
+   "scenario": "headline_mc",
+   "controller": "R4",
+   "seed": 1,
+   "topology": "full",
+   "allocator": "admm",
+   "budgetMargin": "sigma",
+   "bytes": 2302202,
+   "sha256": "133ba95f94a367d997493c1d850ca5990dc9f969deda827c57999ed1604b2728"
+  }
+ ],
+ "study": {
+  "source": "results/v3/study_01",
+  "files": [
+   "summary.md",
+   "figures/h1_rmse_vs_gap.svg",
+   "figures/h2_allocators.svg",
+   "figures/h3_flows_budget.svg",
+   "figures/h3_gO2.svg",
+   "figures/h3_robustness.svg",
+   "figures/h3_temperature.svg",
+   "figures/h4_cost_of_not_knowing.svg",
+   "figures/h5_ranking.svg"
+  ]
+ }
+}
