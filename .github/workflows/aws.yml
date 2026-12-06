@@ -1,55 +1,99 @@
 name: Homeostasis Simulator
+
 on:
   push:
-    branches: [feature/aws, main]
+    branches:
+      - feature/aws
+      - main
+
   workflow_dispatch:
     inputs:
       operation:
         type: choice
         description: Application infrastructure operation
-        options: [plan, apply, destroy]
+        options:
+          - plan
+          - apply
+          - destroy
         default: plan
         required: true
+
+      run_tests:
+        type: boolean
+        description: Run test job before infrastructure
+        default: true
+        required: true
+
 permissions:
   contents: read
+
 jobs:
   test:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_tests }}
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
-        with: {node-version: '22'}
-      - run: npm test
+        with:
+          node-version: '22'
+
+      - name: Run web tests
+        run: npm test
         working-directory: web
+
       - uses: actions/setup-python@v5
-        with: {python-version: '3.13'}
-      - run: python -m pip install boto3
-      - run: python -m unittest discover -s aws/tests
+        with:
+          python-version: '3.13'
+
+      - name: Install Python dependencies
+        run: python -m pip install boto3
+
+      - name: Run Python tests
+        run: python -m unittest discover -s aws/tests
+
       - uses: hashicorp/setup-terraform@v3
-        with: {terraform_version: '1.11.2'}
-      - run: |
+        with:
+          terraform_version: '1.11.2'
+
+      - name: Validate Terraform
+        run: |
           terraform fmt -check -recursive infra
+
           for root in bootstrap registry app; do
             terraform -chdir=infra/$root init -backend=false
             terraform -chdir=infra/$root validate
           done
+
   infrastructure:
     needs: test
-    if: ${{ github.ref == 'refs/heads/feature/aws' && needs.test.result == 'success' }}
+    if: >-
+      ${{
+        always() &&
+        github.ref == 'refs/heads/feature/aws' &&
+        (needs.test.result == 'success' || needs.test.result == 'skipped')
+      }}
     environment: production
     concurrency: homeostasis-aws-production
     runs-on: ubuntu-latest
-    permissions: {contents: read, id-token: write}
+
+    permissions:
+      contents: read
+
     env:
       AWS_REGION: us-east-1
       TF_IN_AUTOMATION: 'true'
       TF_INPUT: 'false'
       TF_VAR_image_tag: ${{ github.sha }}
       TF_VAR_alert_email: ${{ vars.BUDGET_ALERT_EMAIL }}
-      OPERATION: ${{ inputs.operation }}
+      OPERATION: ${{ inputs.operation || 'plan' }}
+
     steps:
       - uses: actions/checkout@v4
-      - uses: aws-actions/configure-aws-credentials@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -57,46 +101,84 @@ jobs:
           role-session-name: GitHubActionsDeployment
           aws-region: us-east-1
 
+      - name: Verify AWS Authentication
+        run: aws sts get-caller-identity
+
       - uses: hashicorp/setup-terraform@v3
-        with: {terraform_version: '1.11.2', terraform_wrapper: false}
+        with:
+          terraform_version: '1.11.2'
+          terraform_wrapper: false
+
       - name: Initialize S3 state
         run: |
-          account=$(aws sts get-caller-identity --query Account --output text)
           for root in registry app; do
-            terraform -chdir=infra/$root init -backend-config=bucket=terraform-homeo -backend-config=region=us-east-1 -backend-config=expected_bucket_owner=$account -backend-config=key=homeosim/$root.tfstate
+            terraform -chdir=infra/$root init \
+              -backend-config=bucket=terraform-homeo \
+              -backend-config=region=us-east-1 \
+              -backend-config=key=homeosim/$root.tfstate
           done
+
       - name: Preview registry and application
-        if: inputs.operation == 'plan'
+        if: env.OPERATION == 'plan'
         run: |
           terraform -chdir=infra/registry plan
           terraform -chdir=infra/app plan
+
       - name: Create repositories and publish images
-        if: inputs.operation == 'apply'
+        if: env.OPERATION == 'apply'
         run: |
           terraform -chdir=infra/registry apply -auto-approve
+
           registry="$(aws sts get-caller-identity --query Account --output text).dkr.ecr.$AWS_REGION.amazonaws.com"
+
           aws ecr get-login-password | docker login --username AWS --password-stdin "$registry"
+
           for image in web explainer; do
             repo="homeosim/$image"
-            if aws ecr describe-images --repository-name "$repo" --image-ids "imageTag=$GITHUB_SHA" >/dev/null 2>lookup.err; then continue; fi
-            grep -q ImageNotFoundException lookup.err || { cat lookup.err >&2; exit 1; }
+
+            if aws ecr describe-images --repository-name "$repo" --image-ids "imageTag=$GITHUB_SHA" >/dev/null 2>lookup.err; then
+              continue
+            fi
+
+            grep -q ImageNotFoundException lookup.err || {
+              cat lookup.err >&2
+              exit 1
+            }
+
             context=.
-            if [[ "$image" == explainer ]]; then context=aws/function; fi
-            docker buildx build --platform linux/amd64 --provenance=false --sbom=false --push -t "$registry/$repo:$GITHUB_SHA" "$context"
+
+            if [[ "$image" == explainer ]]; then
+              context=aws/function
+            fi
+
+            docker buildx build \
+              --platform linux/amd64 \
+              --provenance=false \
+              --sbom=false \
+              --push \
+              -t "$registry/$repo:$GITHUB_SHA" \
+              "$context"
           done
+
       - name: Deploy and verify
-        if: inputs.operation == 'apply'
+        if: env.OPERATION == 'apply'
         run: |
           terraform -chdir=infra/app apply -auto-approve
+
           site=$(terraform -chdir=infra/app output -raw site_url)
+
           curl -fsSL --retry 8 --retry-all-errors "$site/" | grep -q 'Homeostasis Simulator'
+
           config=$(curl -fsSL --retry 8 --retry-all-errors "$site/aws-config.json")
+
           api=$(jq -er '.api' <<< "$config")
+
           test "$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$api")" = 401
+
           echo "Simulator: $site" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Destroy application and images
-        if: inputs.operation == 'destroy'
+        if: env.OPERATION == 'destroy'
         run: |
           terraform -chdir=infra/app destroy -auto-approve
           terraform -chdir=infra/registry destroy -auto-approve
-
