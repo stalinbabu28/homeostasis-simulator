@@ -10,7 +10,7 @@ The [GitHub Actions workflow](.github/workflows/aws.yml) deploys the Node image 
 
 The pipeline uses the manually managed S3 bucket `terraform-homeo` in `ap-southeast-2` for Terraform state and lock files. The deployment identity needs bucket-list access, state read/write access and permission to create and delete lock objects.
 
-Configure the existing deployment IAM user's credentials as GitHub secrets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` available to the **production** environment. The workflow uses that user to assume the existing `GitHubActionsDeployRole`. The user needs `sts:AssumeRole` permission, and the role must trust the user and have the permissions needed for state and application deployment. Set the production environment variable `BUDGET_ALERT_EMAIL` and allow deployment from `feature/aws`.
+Configure the existing deployment IAM user's credentials as GitHub secrets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` available to the **production** environment. The workflow uses that user to assume the existing `GitHubActionsDeployRole`. The user needs `sts:AssumeRole` permission, and the role must trust the user and have the permissions needed for state and application deployment. Allow deployment from `feature/aws`. The workflow supplies the budget alert recipient by default. To change it, set the production environment variable `BUDGET_ALERT_EMAIL`.
 
 The application uses the default VPC with public subnets in at least two Sydney Availability Zones and the Bedrock model `amazon.nova-lite-v1:0`.
 

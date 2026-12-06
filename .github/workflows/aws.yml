@@ -87,7 +87,7 @@ jobs:
       TF_IN_AUTOMATION: 'true'
       TF_INPUT: 'false'
       TF_VAR_image_tag: ${{ github.sha }}
-      TF_VAR_alert_email: ${{ vars.BUDGET_ALERT_EMAIL }}
+      TF_VAR_alert_email: ${{ vars.BUDGET_ALERT_EMAIL || 'stalinbabu.nakka@gmail.com' }}
       OPERATION: ${{ inputs.operation || 'plan' }}
 
     steps:
@@ -165,7 +165,7 @@ jobs:
       TF_IN_AUTOMATION: 'true'
       TF_INPUT: 'false'
       TF_VAR_image_tag: ${{ github.sha }}
-      TF_VAR_alert_email: ${{ vars.BUDGET_ALERT_EMAIL }}
+      TF_VAR_alert_email: ${{ vars.BUDGET_ALERT_EMAIL || 'stalinbabu.nakka@gmail.com' }}
       OPERATION: ${{ inputs.operation || 'plan' }}
 
     steps:

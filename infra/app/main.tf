@@ -15,7 +15,14 @@ provider "aws" {
   region = "ap-southeast-2"
 }
 variable "image_tag" { type = string }
-variable "alert_email" { type = string }
+variable "alert_email" {
+  type     = string
+  nullable = false
+  validation {
+    condition     = can(regex("^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$", trimspace(var.alert_email)))
+    error_message = "Set BUDGET_ALERT_EMAIL in the GitHub production environment to the billing alert recipient's email address."
+  }
+}
 data "aws_caller_identity" "current" {}
 locals {
   name     = "homeosim"
@@ -59,7 +66,10 @@ resource "aws_ecs_express_gateway_service" "web" {
       name  = "CONFIG_ENDPOINT"
       value = "${aws_apigatewayv2_api.app.api_endpoint}/config"
     }
-    aws_logs_configuration { log_group = aws_cloudwatch_log_group.web.name }
+    aws_logs_configuration {
+      log_group         = aws_cloudwatch_log_group.web.name
+      log_stream_prefix = "web"
+    }
   }
   scaling_target {
     min_task_count = 1
@@ -192,7 +202,7 @@ resource "aws_budgets_budget" "monthly" {
     threshold                  = 80
     threshold_type             = "PERCENTAGE"
     notification_type          = "ACTUAL"
-    subscriber_email_addresses = [var.alert_email]
+    subscriber_email_addresses = [trimspace(var.alert_email)]
   }
 }
 output "site_url" { value = local.site }
