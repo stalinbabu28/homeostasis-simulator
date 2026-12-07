@@ -659,6 +659,8 @@ jobs:
 
   apply:
     name: AWS Deployment
+    outputs:
+      site_url: ${{ steps.deploy.outputs.site_url }}
     needs: [plan, approval, build_scan]
     if: >-
       ${{
@@ -723,19 +725,6 @@ jobs:
           echo "Simulator: $site" >> "$GITHUB_STEP_SUMMARY"
           echo "site_url=$site" >> "$GITHUB_OUTPUT"
 
-      - name: Run BrowserStack navigation test
-        if: ${{ inputs.run_browserstack && inputs.operation == 'apply' }}
-        continue-on-error: true
-        env:
-          SIMULATOR_URL: ${{ steps.deploy.outputs.site_url }}
-          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
-          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
-        run: |
-          python3 -m venv "$RUNNER_TEMP/browserstack-venv"
-          python="$RUNNER_TEMP/browserstack-venv/bin/python"
-          "$python" -m pip install 'selenium>=4.10,<5'
-          "$python" -m unittest discover -v -s e2e -p test_browserstack.py
-
       # --------------------------------------------------------
       # DESTROY INFRASTRUCTURE
       # --------------------------------------------------------
@@ -745,3 +734,29 @@ jobs:
         run: |
           terraform -chdir=infra/app apply review.tfplan
           terraform -chdir=infra/registry apply review.tfplan
+
+  post_deployment_tests:
+    name: Post-deployment tests
+    needs: apply
+    if: ${{ !cancelled() && needs.apply.result == 'success' && inputs.operation == 'apply' && inputs.run_browserstack }}
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+    env:
+      SIMULATOR_URL: ${{ needs.apply.outputs.site_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run BrowserStack navigation test
+        continue-on-error: true
+        env:
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browserstack-venv"
+          python="$RUNNER_TEMP/browserstack-venv/bin/python"
+          "$python" -m pip install 'selenium>=4.10,<5'
+          "$python" -m unittest discover -v -s e2e -p test_browserstack.py
