@@ -38,6 +38,12 @@ on:
         default: false
         required: false
 
+      run_k6:
+        type: boolean
+        description: Run the Grafana Cloud k6 performance test after deployment
+        default: false
+        required: false
+
 permissions:
   contents: read
 
@@ -738,7 +744,7 @@ jobs:
   post_deployment_tests:
     name: Post-deployment tests
     needs: apply
-    if: ${{ !cancelled() && needs.apply.result == 'success' && inputs.operation == 'apply' && inputs.run_browserstack }}
+    if: ${{ !cancelled() && needs.apply.result == 'success' && inputs.operation == 'apply' && (inputs.run_browserstack || inputs.run_k6) }}
     runs-on: ubuntu-latest
     environment: production
     permissions:
@@ -751,6 +757,7 @@ jobs:
           persist-credentials: false
 
       - name: Run BrowserStack navigation test
+        if: ${{ inputs.run_browserstack }}
         continue-on-error: true
         env:
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
@@ -760,3 +767,22 @@ jobs:
           python="$RUNNER_TEMP/browserstack-venv/bin/python"
           "$python" -m pip install 'selenium>=4.10,<5'
           "$python" -m unittest discover -v -s e2e -p test_browserstack.py
+
+      - name: Set up k6
+        id: setup_k6
+        if: ${{ inputs.run_k6 }}
+        continue-on-error: true
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run Grafana Cloud k6 performance test
+        if: ${{ inputs.run_k6 && steps.setup_k6.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          K6_CLOUD_TOKEN: ${{ secrets.K6_CLOUD_TOKEN }}
+          K6_CLOUD_STACK_ID: ${{ secrets.K6_CLOUD_STACK_ID }}
+          K6_CLOUD_PROJECT_ID: ${{ secrets.K6_CLOUD_PROJECT_ID }}
+        run: |
+          : "${K6_CLOUD_TOKEN:?Configure the repository secret K6_CLOUD_TOKEN}"
+          : "${K6_CLOUD_STACK_ID:?Configure the repository secret K6_CLOUD_STACK_ID}"
+          : "${K6_CLOUD_PROJECT_ID:?Configure the repository secret K6_CLOUD_PROJECT_ID}"
+          k6 cloud run -e "SIMULATOR_URL=$SIMULATOR_URL" e2e/performance.k6.js
