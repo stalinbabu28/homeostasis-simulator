@@ -29,6 +29,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ inputs.operation == 'plan' && github.run_id || 'homeostasis-aws-production' }}
+  cancel-in-progress: false
+
 jobs:
 
   # ============================================================
@@ -126,6 +130,18 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Analyze with SonarQube Cloud
+        id: sonarqube_cloud
+        continue-on-error: true
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >-
+            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ secrets.SONAR_PROJECTKEY }}
+            -Dsonar.host.url=https://sonarcloud.io
 
       # --------------------------------------------------------
       # SAST: CODEQL
@@ -461,23 +477,18 @@ jobs:
         run: echo "GitHub Environment approval granted."
 
   # ============================================================
-  # JOB 5: AWS DEPLOYMENT
-  # Apply or destroy
+  # JOB 5: BUILD AND SCAN IMAGES
   # ============================================================
 
-  apply:
-    name: AWS Deployment
+  build_scan:
+    name: Build and scan Docker images
     needs: [plan, approval]
-
-    concurrency:
-      group: homeostasis-aws-production
-      cancel-in-progress: false
 
     if: >-
       ${{
         !cancelled() &&
         needs.plan.result == 'success' &&
-        needs.approval.result == 'success'
+        needs.approval.result == 'success' && inputs.operation == 'apply'
       }}
 
     environment: production
@@ -495,9 +506,11 @@ jobs:
       OPERATION: ${{ inputs.operation }}
 
     steps:
-      - uses: actions/checkout@v4
+      - &checkout
+        uses: actions/checkout@v4
 
-      - name: Configure AWS Credentials
+      - &aws_credentials
+        name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -506,15 +519,18 @@ jobs:
           role-session-name: GitHubActionsDeployment
           aws-region: ap-southeast-2
 
-      - name: Verify AWS Authentication
+      - &verify_identity
+        name: Verify AWS Authentication
         run: aws sts get-caller-identity
 
-      - uses: hashicorp/setup-terraform@v3
+      - &setup_terraform
+        uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: '1.11.2'
           terraform_wrapper: false
 
-      - name: Initialize S3 state
+      - &init_state
+        name: Initialize S3 state
         run: |
           for root in registry app; do
             terraform -chdir=infra/$root init \
@@ -523,14 +539,16 @@ jobs:
               -backend-config=key=homeosim/$root.tfstate
           done
 
-      - name: Download reviewed plans
+      - &download_plans
+        name: Download reviewed plans
         uses: actions/download-artifact@v4
         with:
           artifact-ids: ${{ needs.plan.outputs.artifact_id }}
           merge-multiple: true
           path: infra
 
-      - name: Verify reviewed plans are present
+      - &verify_plans
+        name: Verify reviewed plans are present
         run: |
           test -s infra/registry/review.tfplan
           test -s infra/app/review.tfplan
@@ -541,12 +559,10 @@ jobs:
 
       - name: Install Trivy
         continue-on-error: true
-        if: ${{ env.OPERATION == 'apply' }}
         uses: aquasecurity/setup-trivy@v0.3.1
 
       - name: Install Syft
         continue-on-error: true
-        if: ${{ env.OPERATION == 'apply' }}
         uses: anchore/sbom-action/download-syft@v0
 
       # --------------------------------------------------------
@@ -554,12 +570,10 @@ jobs:
       # --------------------------------------------------------
 
       - name: Create ECR repositories
-        if: ${{ env.OPERATION == 'apply' }}
         run: |
           terraform -chdir=infra/registry apply review.tfplan
 
       - name: Authenticate Docker to ECR
-        if: ${{ env.OPERATION == 'apply' }}
         run: |
           registry="$(aws sts get-caller-identity \
             --query Account --output text).dkr.ecr.$AWS_REGION.amazonaws.com"
@@ -574,11 +588,9 @@ jobs:
       # --------------------------------------------------------
 
       - name: Setup Docker Buildx
-        if: ${{ env.OPERATION == 'apply' }}
         uses: docker/setup-buildx-action@v3
 
       - name: Build, scan and publish images
-        if: ${{ env.OPERATION == 'apply' }}
         run: |
           for image in web explainer; do
 
@@ -630,6 +642,48 @@ jobs:
           path: '*-sbom.spdx.json'
           if-no-files-found: ignore
           retention-days: 30
+
+
+  apply:
+    name: AWS Deployment
+    needs: [plan, approval, build_scan]
+    if: >-
+      ${{
+        !cancelled() &&
+        needs.plan.result == 'success' &&
+        needs.approval.result == 'success' &&
+        ((inputs.operation == 'apply' && needs.build_scan.result == 'success') ||
+         (inputs.operation == 'destroy' && needs.build_scan.result == 'skipped'))
+      }}
+
+    environment: production
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    env:
+      AWS_REGION: ap-southeast-2
+      TF_IN_AUTOMATION: 'true'
+      TF_INPUT: 'false'
+      TF_VAR_image_tag: ${{ github.sha }}
+      TF_VAR_alert_email: *budget_email
+      OPERATION: ${{ inputs.operation }}
+
+    steps:
+      - *checkout
+
+      - *aws_credentials
+
+      - *verify_identity
+
+      - *setup_terraform
+
+      - *init_state
+
+      - *download_plans
+
+      - *verify_plans
 
       # --------------------------------------------------------
       # DEPLOY APPLICATION
