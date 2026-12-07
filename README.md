@@ -16,7 +16,7 @@ The application uses the default VPC with public subnets in at least two Sydney 
 
 ### Operate from GitHub Actions
 
-Tests run when you select **Run test job before infrastructure** on a manual run. The workflow starts only on manual dispatch. To manage AWS, select **Actions → Homeostasis Simulator → Run workflow**, select **feature/aws**, and choose an operation.
+Tests, security analysis, and deployment have independent checkboxes and default to off. For a checks-only run, select the tests or scans you want. To manage AWS, select **feature/aws**, check **Run the selected AWS infrastructure operation**, and choose an operation below.
 
 | Operation | Result |
 | --- | --- |

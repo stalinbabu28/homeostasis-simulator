@@ -26,11 +26,17 @@ on:
         default: false
         required: false
 
+      run_deployment:
+        type: boolean
+        description: Run the selected AWS infrastructure operation
+        default: false
+        required: false
+
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ inputs.operation == 'plan' && github.run_id || 'homeostasis-aws-production' }}
+  group: ${{ (!inputs.run_deployment || inputs.operation == 'plan') && github.run_id || 'homeostasis-aws-production' }}
   cancel-in-progress: false
 
 jobs:
@@ -374,6 +380,7 @@ jobs:
     if: >-
       ${{
         !cancelled() &&
+        inputs.run_deployment &&
         github.ref == 'refs/heads/feature/aws'
       }}
 
