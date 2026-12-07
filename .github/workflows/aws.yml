@@ -44,6 +44,12 @@ on:
         default: false
         required: false
 
+      run_zap:
+        type: boolean
+        description: Run ZAP passive baseline against the deployed site
+        default: false
+        required: false
+
 permissions:
   contents: read
 
@@ -744,7 +750,7 @@ jobs:
   post_deployment_tests:
     name: Post-deployment tests
     needs: apply
-    if: ${{ !cancelled() && needs.apply.result == 'success' && inputs.operation == 'apply' && (inputs.run_browserstack || inputs.run_k6) }}
+    if: ${{ !cancelled() && needs.apply.result == 'success' && inputs.operation == 'apply' && (inputs.run_browserstack || inputs.run_k6 || inputs.run_zap) }}
     runs-on: ubuntu-latest
     environment: production
     permissions:
@@ -786,3 +792,31 @@ jobs:
           : "${K6_CLOUD_STACK_ID:?Configure the repository secret K6_CLOUD_STACK_ID}"
           : "${K6_CLOUD_PROJECT_ID:?Configure the repository secret K6_CLOUD_PROJECT_ID}"
           k6 cloud run -e "SIMULATOR_URL=$SIMULATOR_URL" e2e/performance.k6.js
+
+      - name: Run ZAP passive baseline
+        if: ${{ inputs.run_zap }}
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          mkdir -m 777 "$RUNNER_TEMP/zap-reports"
+          status=0
+          docker run --rm -v "$RUNNER_TEMP/zap-reports:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
+            -t "$SIMULATOR_URL" -m 1 -T 5 -r baseline.html -J baseline.json || status=$?
+          case "$status" in
+            0) result="Completed without alerts" ;;
+            1|2) result="Completed with findings; review the report" ;;
+            *) result="Scanner error; inspect the step log" ;;
+          esac
+          echo "ZAP baseline: $result (exit $status)" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+      - name: Upload ZAP reports
+        if: ${{ !cancelled() && inputs.run_zap }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/zap-reports/baseline.*
+          if-no-files-found: warn
+          retention-days: 14
