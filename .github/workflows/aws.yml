@@ -32,6 +32,12 @@ on:
         default: false
         required: false
 
+      run_browserstack:
+        type: boolean
+        description: Run the BrowserStack navigation test after deployment
+        default: false
+        required: false
+
 permissions:
   contents: read
 
@@ -697,6 +703,7 @@ jobs:
       # --------------------------------------------------------
 
       - name: Deploy and verify
+        id: deploy
         if: ${{ env.OPERATION == 'apply' }}
         run: |
           terraform -chdir=infra/app apply review.tfplan
@@ -714,6 +721,20 @@ jobs:
             -X POST "$api")" = 401
 
           echo "Simulator: $site" >> "$GITHUB_STEP_SUMMARY"
+          echo "site_url=$site" >> "$GITHUB_OUTPUT"
+
+      - name: Run BrowserStack navigation test
+        if: ${{ inputs.run_browserstack && inputs.operation == 'apply' }}
+        continue-on-error: true
+        env:
+          SIMULATOR_URL: ${{ steps.deploy.outputs.site_url }}
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browserstack-venv"
+          python="$RUNNER_TEMP/browserstack-venv/bin/python"
+          "$python" -m pip install 'selenium>=4.10,<5'
+          "$python" -m unittest discover -v -s e2e -p test_browserstack.py
 
       # --------------------------------------------------------
       # DESTROY INFRASTRUCTURE
